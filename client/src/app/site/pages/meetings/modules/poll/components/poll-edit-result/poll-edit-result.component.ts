@@ -79,6 +79,8 @@ export class PollEditResultComponent {
         total_ballots: null
     });
 
+    private currentModelBase: string;
+
     private optionSchema = schema<OptionFormEntry>(option => {
         min(option.value.yes, 0, { message: _(`Value must not be negative.`) });
         min(option.value.no, 0, { message: _(`Value must not be negative.`) });
@@ -121,6 +123,18 @@ export class PollEditResultComponent {
 
     public constructor() {
         effect(() => {
+            const modelBase = JSON.stringify({
+                options: this.options()?.map(opt => opt.key),
+                configType: this.configType(),
+                result: this.pollData().result,
+                abstain: this.showAbstain()
+            });
+            if (this.currentModelBase === modelBase) {
+                return;
+            } else {
+                this.currentModelBase = modelBase;
+            }
+
             const result = this.pollData().result ? JSON.parse(this.pollData().result) : (this.serializeResult() ?? {});
             const builtOptions =
                 this.configType() === 'approval'

@@ -193,6 +193,10 @@ export class PollFormComponent extends BaseComponent {
             additional = this.methodForm().getSerialzedAdditionalData();
         }
 
+        if (this.data().getUpdatedModelData) {
+            return this.data().getUpdatedModelData({ ...this.serializeForm(), ...additional });
+        }
+
         return { ...this.data(), ...this.serializeForm(), ...additional };
     }
 
