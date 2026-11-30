@@ -53,6 +53,8 @@ export class PollCollectionComponent<C extends PollContentObject> extends BaseCo
                 return null;
             }
 
+            // TODO: The last item of the array might not always be the last published poll
+            //       polls can be created in advance and started in an arbitrary order.
             return params.projection.polls$.pipe(
                 map(polls => polls.filter((p: ViewPoll) => p.isFinished).reverse()),
                 map(polls => (polls?.length ? polls[0] : null)),

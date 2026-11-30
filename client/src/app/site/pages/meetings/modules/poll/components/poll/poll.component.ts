@@ -93,6 +93,7 @@ export class PollComponent extends BaseMeetingComponent {
     });
 
     public getDetailLink = computed(() => {
+        // TODO: Link type should be annnounced to screenreader
         if (this.navigateTo() === `poll`) {
             return `/${this.poll().meeting_id}/polls/${this.poll().id}`;
         } else if (this.navigateTo() === `content_object`) {

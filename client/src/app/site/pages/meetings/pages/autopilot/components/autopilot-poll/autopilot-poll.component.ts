@@ -42,6 +42,7 @@ export class AutopilotPollComponent extends BaseMeetingComponent {
     });
 
     public getDetailLink = computed(() => {
+        // TODO: Link type should be annnounced to screenreader
         if (this.poll().isMotionPoll) {
             return `/${this.poll().meeting_id}/motions/${this.poll().content_object.sequential_number}`;
         } else if (this.poll().isAssignmentPoll) {
