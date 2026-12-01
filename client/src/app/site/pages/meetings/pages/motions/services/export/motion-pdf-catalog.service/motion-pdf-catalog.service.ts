@@ -39,7 +39,7 @@ export class MotionPdfCatalogService {
     public motionListToDocDef(motions: ViewMotion[], exportInfo: MotionExportInfo): Content {
         let doc = [];
         const motionDocList = [];
-        const motionDocTitles: string[] = [];
+        const motionDocTitles = new Map<ViewMotion, string>();
         const printToc = exportInfo.pdfOptions?.includes(MOTION_PDF_OPTIONS.Toc);
         const hasContinuousText = exportInfo.pdfOptions?.includes(MOTION_PDF_OPTIONS.ContinuousText);
         // Do not enforce page breaks when continuous text is selected.
@@ -63,7 +63,7 @@ export class MotionPdfCatalogService {
                 // add id field to the first page of a motion to make it findable over TOC
                 motionDocDef[0].id = `${motions[motionIndex].id}`;
                 // removes the 'Motion ##: ' prefix set by `motionToDocDef()`
-                motionDocTitles.push(motionDocDef[0]['text'].split(': ')[1]);
+                motionDocTitles.set(motions[motionIndex], motionDocDef[0]['text'].split(': ')[1]);
 
                 motionDocList.push(motionDocDef);
 
@@ -100,10 +100,10 @@ export class MotionPdfCatalogService {
      * Considers sorting by categories and no sorting.
      *
      * @param motions The motions to add in the TOC
-     * @param motionDocTitles Array of strings containing the motion titles according to recoMode
+     * @param motionDocTitles Motion titles according to recoMode, not the motion original titles
      * @returns the table of contents as document definition
      */
-    private createToc(motions: ViewMotion[], motionDocTitles: string[]): Content {
+    private createToc(motions: ViewMotion[], motionDocTitles: Map<ViewMotion, string>): Content {
         const toc = [];
         const categories = this.categoryRepo.getViewModelList();
 
@@ -143,12 +143,12 @@ export class MotionPdfCatalogService {
                     });
 
                     const tocBody = [];
-                    for (const [index, motion] of motionToCurrentCat.entries()) {
+                    for (const motion of motionToCurrentCat) {
                         if (exportSubmitterRecommendation) {
                             tocBody.push(
                                 this.appendSubmittersAndRecommendation(
                                     motion,
-                                    motionDocTitles[index],
+                                    motionDocTitles.get(motion),
                                     StyleType.CATEGORY_SECTION
                                 )
                             );
@@ -156,7 +156,7 @@ export class MotionPdfCatalogService {
                             tocBody.push(
                                 this.pdfService.createTocLine({
                                     identifier: `${motion.number ? motion.number : ``}`,
-                                    title: motionDocTitles[index],
+                                    title: motionDocTitles.get(motion),
                                     pageReference: `${motion.id}`,
                                     style: StyleType.CATEGORY_SECTION
                                 })
@@ -202,14 +202,14 @@ export class MotionPdfCatalogService {
         } else {
             // all motions in the same table
             const tocBody = [];
-            for (const [index, motion] of motions.entries()) {
+            for (const motion of motions) {
                 if (exportSubmitterRecommendation) {
-                    tocBody.push(this.appendSubmittersAndRecommendation(motion, motionDocTitles[index]));
+                    tocBody.push(this.appendSubmittersAndRecommendation(motion, motionDocTitles.get(motion)));
                 } else {
                     tocBody.push(
                         this.pdfService.createTocLine({
                             identifier: `${motion.number ? motion.number : ``}`,
-                            title: motionDocTitles[index],
+                            title: motionDocTitles.get(motion),
                             pageReference: `${motion.id}`
                         })
                     );
