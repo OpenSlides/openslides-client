@@ -1,8 +1,9 @@
 import { inject, Injectable } from '@angular/core';
 import { ViewPoll } from '@app/site/pages/meetings/pages/polls/view-models';
 import { TranslateService } from '@ngx-translate/core';
-import { Content, StyleDictionary, TDocumentDefinitions } from 'pdfmake/interfaces';
+import { Content } from 'pdfmake/interfaces';
 
+import { ViewAssignment } from '../../../pages/assignments';
 import { ViewPollConfigApproval } from '../../../pages/polls/view-models/poll-config-approval';
 import { ViewPollConfigRatingApproval } from '../../../pages/polls/view-models/poll-config-rating-approval';
 import { ViewPollConfigRatingScore } from '../../../pages/polls/view-models/poll-config-rating-score';
@@ -43,61 +44,11 @@ export class PollBallotPdfService {
      * @param filename the name of the file to use
      */
     private downloadWithBallotPaper(docDefinition: Content, filename: string): void {
-        this.pdfExport.downloadWaitableDoc(filename, () => this.getBallotPaper(docDefinition));
-    }
-
-    /**
-     * Overall document definition and styles for blank PDF documents
-     * (e.g. ballots)
-     *
-     * @param documentContent the content of the pdf as object
-     * @returns the pdf document definition ready to export
-     */
-    private async getBallotPaper(documentContent: Content): Promise<TDocumentDefinitions> {
-        return {
-            pageSize: `A4`,
-            defaultStyle: {
-                font: `PdfFont`,
-                fontSize: 10
-            },
-            content: documentContent,
-            styles: this.getBlankPaperStyles()
+        const metadata = {
+            title: filename
         };
-    }
 
-    protected getBlankPaperStyles(): StyleDictionary {
-        return {
-            committee_name: {
-                fontSize: 16,
-                bold: true
-            },
-            meeting_name: {
-                fontSize: 12,
-                bold: true
-            },
-            poll_name: {
-                fontSize: 16,
-                decoration: ['underline'],
-                bold: true,
-                margin: [0, 50]
-            },
-            poll_options: {
-                fontSize: 14,
-                bold: true
-            },
-            poll_option: {
-                margin: [0, 5]
-            },
-            poll_option_score: {
-                fontSize: 12,
-                margin: [0, 5]
-            },
-            meta_info: {
-                marginTop: 20,
-                fontSize: 10,
-                bold: true
-            }
-        };
+        this.pdfExport.download({ docDefinition, filename, metadata });
     }
 
     private approvalBallotForm(config: ViewPollConfigApproval): Content {
@@ -110,6 +61,7 @@ export class PollBallotPdfService {
         if (config.allow_abstain) {
             options.push(this.createBallotOption(this.translate.instant(`Abstain`)));
         }
+        options.push(this.horizontalLine());
 
         if (poll.options.length) {
             return [
@@ -120,118 +72,122 @@ export class PollBallotPdfService {
                             stack: [
                                 {
                                     ol: poll.options.map(o => ({
-                                        style: 'poll_option',
                                         text: o.getTitle()
                                     }))
                                 }
-                            ],
-                            style: 'poll_options'
-                        },
-                        {
-                            width: '*',
-                            stack: options
+                            ]
                         }
                     ],
                     columnGap: 20
+                },
+                {
+                    stack: options
                 }
             ];
         }
 
-        return [options];
+        return [options, this.horizontalLine()];
     }
 
     private selectionBallotForm(config: ViewPollConfigSelection): Content {
         const content = [];
         const poll = config.poll;
+        content.push(this.getMeta(config.poll));
         for (const option of poll.options) {
             content.push(this.createBallotOption(option.getOptionTitleShort()));
         }
 
-        content.push(this.getMeta(config.poll));
+        content.push(this.horizontalLine());
+
         return content;
     }
 
     private ratingApprovalBallotForm(config: ViewPollConfigRatingApproval): Content {
         const content = [];
         const poll = config.poll;
+        content.push(this.getMeta(config.poll));
         content.push({
             columns: [
                 {
-                    width: `70%`,
+                    width: `*`,
                     text: ``
                 },
                 {
-                    width: 40,
+                    width: 50,
                     text: this.translate.instant(`Yes`),
                     alignment: `center`
                 },
                 {
-                    width: 40,
+                    width: 50,
                     text: this.translate.instant(`No`),
                     alignment: `center`
                 },
                 config.allow_abstain
                     ? {
-                          width: 40,
+                          width: 50,
                           text: this.translate.instant(`Abstain`),
                           alignment: `center`
                       }
                     : []
             ],
-            columnGap: 20
+            columnGap: 20,
+            margin: [0, 6, 0, 0]
         });
         for (const option of poll.options) {
             const BallotCircleDimensions = { yDistance: 6, size: 8 };
+            content.push(this.horizontalLine());
             content.push({
-                margin: [0, 10, 0, 0],
+                margin: [0, 6, 0, 2],
                 columns: [
                     {
-                        width: `70%`,
+                        width: `*`,
                         text: option.getOptionTitleShort(),
                         style: `poll_option_score`
                     },
                     {
-                        width: 40,
+                        width: 50,
                         canvas: this.drawCircle(BallotCircleDimensions.yDistance, BallotCircleDimensions.size),
                         alignment: `center`
                     },
                     {
-                        width: 40,
+                        width: 50,
                         canvas: this.drawCircle(BallotCircleDimensions.yDistance, BallotCircleDimensions.size),
                         alignment: `center`
                     },
                     config.allow_abstain
                         ? {
-                              width: 40,
+                              width: 50,
                               canvas: this.drawCircle(BallotCircleDimensions.yDistance, BallotCircleDimensions.size),
                               alignment: `center`
                           }
                         : []
                 ],
-                style: `poll_options`,
                 columnGap: 20
             });
         }
 
-        content.push(this.getMeta(config.poll));
+        content.push(this.horizontalLine());
         return content;
     }
 
     private ratingScoreBallotForm(config: ViewPollConfigRatingScore): Content {
         const content = [];
         const poll = config.poll;
+        content.push(this.getMeta(config.poll));
         for (const option of poll.options) {
             const BoxDimensions = { yDistance: 0, size: 22 };
+            content.push(this.horizontalLine());
             content.push({
-                margin: [0, 10, 0, 0],
+                margin: [0, 8, 0, 4],
                 columns: [
                     {
-                        width: `70%`,
+                        width: `*`,
                         text: option.getOptionTitleShort(),
-                        style: `poll_option_score`
+                        fontSize: 12,
+                        margin: [0, 5]
                     },
                     {
-                        width: BoxDimensions.size * 2 + 20,
+                        width: BoxDimensions.size * 2,
                         canvas: [
                             {
                                 type: `rect`,
@@ -244,30 +200,40 @@ export class PollBallotPdfService {
                         ]
                     }
                 ],
-                style: `poll_options`,
                 columnGap: 20
             });
         }
 
-        content.push(this.getMeta(config.poll));
+        content.push(this.horizontalLine());
         return content;
     }
 
     private getHeader(poll: ViewPoll): Content {
-        return [
+        const header: Content = [
             {
-                text: poll.meeting.committee.name || ``,
-                style: 'committee_name'
+                text: this.translate.instant(`Ballot paper`),
+                style: 'title'
             },
             {
-                text: poll.meeting.name || ``,
-                style: 'meeting_name'
+                text: poll.getContentObjectTitle() || ``,
+                style: 'heading1',
+                margin: [0, 0, 0, 0]
             },
             {
                 text: poll.title || ``,
-                style: 'poll_name'
+                style: 'heading2'
             }
         ];
+
+        const co = poll.getContentObject();
+        if (co instanceof ViewAssignment && co.default_poll_description) {
+            header.push({
+                text: co.default_poll_description,
+                style: 'headerText'
+            });
+        }
+
+        return header;
     }
 
     private getMeta(poll: ViewPoll): Content {
@@ -326,11 +292,29 @@ export class PollBallotPdfService {
 
             return {
                 text: text.map(t => t + `\n`),
-                style: ['meta_info']
+                alignment: `right`,
+                style: ['boldText']
             };
         }
 
         return [];
+    }
+
+    private horizontalLine(): Content {
+        return {
+            canvas: [
+                {
+                    type: 'line',
+                    x1: 0,
+                    y1: 0,
+                    x2: 595.28 - this.pdfExport.pageMarginPointsLeft - this.pdfExport.pageMarginPointsRight,
+                    y2: 0,
+                    lineWidth: 1,
+                    lineColor: '#cccccc'
+                }
+            ],
+            margin: [0, 8, 0, 8]
+        };
     }
 
     /**
@@ -340,19 +324,22 @@ export class PollBallotPdfService {
      */
     private createBallotOption(decision?: string): Content {
         const BallotCircleDimensions = { yDistance: 6, size: 8 };
-        return {
-            margin: [BallotCircleDimensions.size, 10, 0, 0],
-            columns: [
-                {
-                    width: 15,
-                    canvas: this.drawCircle(BallotCircleDimensions.yDistance, BallotCircleDimensions.size)
-                },
-                {
-                    width: `auto`,
-                    text: decision || ``
-                }
-            ]
-        };
+        return [
+            this.horizontalLine(),
+            {
+                margin: [BallotCircleDimensions.size, 10, 0, 6],
+                columns: [
+                    {
+                        width: `*`,
+                        text: decision || ``
+                    },
+                    {
+                        width: 15,
+                        canvas: this.drawCircle(BallotCircleDimensions.yDistance, BallotCircleDimensions.size)
+                    }
+                ]
+            }
+        ];
     }
 
     /**
