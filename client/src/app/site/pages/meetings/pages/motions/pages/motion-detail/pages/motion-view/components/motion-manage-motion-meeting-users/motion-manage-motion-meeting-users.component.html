@@ -85,7 +85,6 @@
                     <mat-form-field>
                         <mat-label>{{ secondSelectorLabel }}</mat-label>
                         <os-list-search-selector
-                            [disableOptionWhenFn]="getDisabledFn()"
                             [formControl]="secondSelectorFormControl"
                             [inputListValues]="secondSelectorValues"
                             (openedChange)="openedChange($event)"
