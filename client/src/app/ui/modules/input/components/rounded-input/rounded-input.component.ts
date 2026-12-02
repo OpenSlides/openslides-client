@@ -190,6 +190,10 @@ export class RoundedInputComponent extends BaseFormControlComponent<string> impl
     public blur(): void {
         if (this.keepFocus) {
             this.focus();
+        } else if (!this.osInput.nativeElement.value.trim()) {
+            this.keepFocus = false;
+            this.clear();
+            this.clickIcon.emit();
         }
     }
 
