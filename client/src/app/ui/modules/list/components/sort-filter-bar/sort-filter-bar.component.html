@@ -132,7 +132,7 @@
             <os-rounded-input
                 #searchField
                 iconName="manage_search"
-                [autofocus]="!((vp.isMobileSubject | async) === false) && searchEdit"
+                [autofocus]="isMobile && searchEdit"
                 [fullWidth]="false"
                 [keepFocus]="searchFieldInput.trim() && isMobile"
                 [placeholder]="'Search' | translate"
