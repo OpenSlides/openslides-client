@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
-import { FormControl, FormGroup } from '@angular/forms';
 import { Selectable } from '@app/domain/interfaces';
 import { objectToFormattedString } from '@app/infrastructure/utils';
 import { createEmailValidator } from '@app/infrastructure/utils/validators/email';
@@ -11,25 +10,6 @@ import { ViewOrganization } from '@app/site/pages/organization/view-models/view-
 import { OperatorService } from '@app/site/services/operator.service';
 import { TimeZoneService } from '@app/site/services/time-zone.service';
 import { _ } from '@ngx-translate/core';
-
-enum MappingItemType {
-    STRUCTURE_LEVEL = `structure_level`,
-    NUMBER = `number`,
-    VOTE_WEIGHT = `vote_weight`,
-    PRESENT = `present`,
-    COMMENT = `comment`
-}
-
-/**
- * Determine type for Mapping Choices items
- */
-const MappingTypeChoices = [
-    { key: MappingItemType.STRUCTURE_LEVEL, name: _(`Structure level`) },
-    { key: MappingItemType.NUMBER, name: _(`Participant number`) },
-    { key: MappingItemType.VOTE_WEIGHT, name: _(`Vote weight`) },
-    { key: MappingItemType.PRESENT, name: _(`Present Status`) },
-    { key: MappingItemType.COMMENT, name: _(`Comment`) }
-];
 
 @Component({
     selector: `os-organization-settings`,
@@ -48,29 +28,6 @@ export class OrganizationSettingsComponent extends BaseComponent {
         end: `End`,
         inter: `Between`
     };
-
-    public mappingChoices = MappingTypeChoices;
-
-    public mapperForm = new FormGroup({
-        id: new FormControl<number | null>(null),
-        group_external_ids: new FormControl<string[]>([``]),
-        weight: new FormControl<number | null>(null)
-    });
-
-    public conditionForm = new FormGroup({
-        mapper_id: new FormControl<number | null>(null),
-        idm_field: new FormControl<string>(``),
-        regex: new FormControl<string>(``)
-    });
-
-    public mappingForm = new FormGroup({
-        mapper_id: new FormControl<number | null>(null),
-        idm_field: new FormControl<string>(``),
-        os_field: new FormControl<MappingItemType | null>(null),
-        default_value: new FormControl<string>(``),
-        allow_update: new FormControl<boolean>(false),
-        override_default: new FormControl<boolean>(false)
-    });
 
     public orgaSettingsForm: UntypedFormGroup | null = null;
 
