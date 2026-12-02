@@ -54,7 +54,7 @@ export class OrganizationSettingsComponent extends BaseComponent {
     public mapperForm = new FormGroup({
         id: new FormControl<number | null>(null),
         group_external_ids: new FormControl<string[]>([``]),
-        weight: new FormControl<number | null>(null),
+        weight: new FormControl<number | null>(null)
     });
 
     public conditionForm = new FormGroup({
