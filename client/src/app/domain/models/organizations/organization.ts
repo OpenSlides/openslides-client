@@ -34,6 +34,9 @@ export class OrganizationSetting {
 
     public saml_enabled!: boolean; // default: false
     public saml_login_button_text!: string;
+    public idm_identity_key: string;
+    public idm_committee_management_key!: string;
+    public idm_organization_management_key!: string;
     public saml_attr_mapping!: unknown;
     public saml_metadata_idp!: string;
     public saml_metadata_sp!: string;
@@ -56,6 +59,7 @@ export class Organization extends BaseModel<Organization> {
     public template_meeting_ids!: Id[]; // (meeting/template_for_organization_id)[];
     public mediafile_ids!: Id[];
     public gender_ids!: Id[]; // (gender/organization_id);
+    public idm_mapper_ids!: Id[]; // (idm_mapper/organization_id)[];
     public published_mediafile_ids!: Id[];
     public time_zone!: string;
 
@@ -89,6 +93,10 @@ export class Organization extends BaseModel<Organization> {
         `saml_metadata_idp`,
         `saml_metadata_sp`,
         `saml_private_key`,
+        `idm_identity_key`,
+        `idm_organization_management_key`,
+        `idm_committee_management_key`,
+        `idm_mapper_ids`,
         `committee_ids`,
         `active_meeting_ids`,
         `archived_meeting_ids`,
