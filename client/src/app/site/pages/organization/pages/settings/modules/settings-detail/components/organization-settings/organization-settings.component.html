@@ -223,16 +223,6 @@
                                     <input formControlName="group_external_ids" matInput />
                                     <mat-hint>Separate group ids with comma</mat-hint>
                                 </mat-form-field>
-                                <mat-form-field>
-                                    <mat-label>{{ 'Committee Admin Mapping Attribute' | translate }}</mat-label>
-                                    <input formControlName="idm_committee_management_key" matInput />
-                                </mat-form-field>
-                                <mat-form-field>
-                                    <mat-label>
-                                        {{ 'Organizationadmin or Accountadmin Mapping Attribute' | translate }}
-                                    </mat-label>
-                                    <input formControlName="idm_organization_management_key" matInput />
-                                </mat-form-field>
                                 <!-- Condition -->
                                 <mat-card-header class="accent">
                                     {{ 'Condition' | translate }}
@@ -294,6 +284,20 @@
                                 </form>
                             </form>
                         </mat-card>
+                    </section>
+                    <section>
+                                <mat-form-field>
+                                    <mat-label>{{ 'Committee Admin Mapping Attribute' | translate }}</mat-label>
+                                    <input formControlName="idm_committee_management_key" matInput />
+                                </mat-form-field>
+                    </section>
+                    <section>
+                                <mat-form-field>
+                                    <mat-label>
+                                        {{ 'Organizationadmin or Accountadmin Mapping Attribute' | translate }}
+                                    </mat-label>
+                                    <input formControlName="idm_organization_management_key" matInput />
+                                </mat-form-field>
                     </section>
                     <section>
                         <mat-form-field>

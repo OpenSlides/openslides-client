@@ -55,8 +55,6 @@ export class OrganizationSettingsComponent extends BaseComponent {
         id: new FormControl<number | null>(null),
         group_external_ids: new FormControl<string[]>([``]),
         weight: new FormControl<number | null>(null),
-        idm_committee_management_key: new FormControl<string>(``),
-        idm_organization_management_key: new FormControl<string>(``)
     });
 
     public conditionForm = new FormGroup({
@@ -179,6 +177,8 @@ export class OrganizationSettingsComponent extends BaseComponent {
                 ],
                 restrict_edit_forward_committees: [this._currentOrgaSettings.restrict_edit_forward_committees ?? false],
                 saml_login_button_text: [this._currentOrgaSettings.saml_login_button_text],
+                idm_committee_management_key: [this._currentOrgaSettings.idm_committee_management_key],
+                idm_organization_management_key: [this._currentOrgaSettings.idm_organization_management_key],
                 saml_attr_mapping: [
                     this._currentOrgaSettings.saml_attr_mapping &&
                     typeof this._currentOrgaSettings.saml_attr_mapping !== `string`

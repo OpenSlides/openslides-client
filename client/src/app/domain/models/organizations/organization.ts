@@ -34,6 +34,9 @@ export class OrganizationSetting {
 
     public saml_enabled!: boolean; // default: false
     public saml_login_button_text!: string;
+    public idm_identity_key: string;
+    public idm_committee_management_key!: string;
+    public idm_organization_management_key!: string;
     public saml_attr_mapping!: unknown;
     public saml_metadata_idp!: string;
     public saml_metadata_sp!: string;
@@ -83,6 +86,8 @@ export class Organization extends BaseModel<Organization> {
         `require_duplicate_from`,
         `enable_anonymous`,
         `restrict_editing_same_level_committee_admins`,
+        `idm_committee_management_key`,
+        `idm_organization_management_key`,
         `saml_enabled`,
         `saml_login_button_text`,
         `saml_attr_mapping`,
