@@ -82,8 +82,6 @@ export class DetailViewComponent implements OnInit {
                 }
             );
         });
-
-        this.activeMeetingService.switchToMeetingLang().then();
     }
 
     private parseSequentialNumber(params: { id?: string }): void {

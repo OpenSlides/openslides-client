@@ -64,6 +64,7 @@ export class ActiveMeetingService {
 
     public async ensureActiveMeetingIsAvailable(): Promise<ViewMeeting | null> {
         if (this.meetingId) {
+            this.switchToMeetingLang();
             return await firstValueFrom(
                 this.meetingObservable.pipe(first(meeting => !!meeting && !!meeting.group_ids))
             );
@@ -89,7 +90,7 @@ export class ActiveMeetingService {
         }
     }
 
-    public async switchToMeetingLang(): Promise<void> {
+    private async switchToMeetingLang(): Promise<void> {
         await firstValueFrom(this.translate.reloadLang(this.meeting?.language));
     }
 
