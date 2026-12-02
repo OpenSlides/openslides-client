@@ -90,7 +90,7 @@ export class ActiveMeetingService {
     }
 
     public async switchToMeetingLang(): Promise<void> {
-        await firstValueFrom(this.translate.reloadLang(this.meeting.language));
+        await firstValueFrom(this.translate.reloadLang(this.meeting?.language));
     }
 
     private setupActiveMeeting(meeting: ViewMeeting | null): void {

@@ -183,7 +183,6 @@ export class AmendmentCreateWizardComponent extends BaseMeetingComponent impleme
         const submitterMeetingUserId = this.operator.isInMeeting(this.activeMeetingId)
             ? [this.operator.user.getMeetingUser(this.activeMeetingId)?.id]
             : [];
-        await this.activeMeetingService.switchToMeetingLang();
         const title = this.translate.instant('Amendment to', undefined, this.activeMeeting.language);
         const motionCreate = {
             ...this.contentForm.value,
