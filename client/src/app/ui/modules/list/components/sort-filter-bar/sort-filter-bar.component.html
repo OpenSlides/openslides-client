@@ -22,24 +22,26 @@
                     </button>
                 </div>
             }
-            @for (filter of filterService?.filterStack || []; track filter.option) {
-                <div>
-                    <button
-                        mat-stroked-button
-                        (click)="removeFilterFromStack(filter)"
-                        (mouseup)="removeFilterFromStack(filter)"
-                    >
-                        <os-icon-container class="active-filter" icon="close">
-                            <span class="active-filter">
-                                @if (filter.option.skipTranslate) {
-                                    {{ filter.option.label }}
-                                } @else {
-                                    {{ filter.option.label | translate }}
-                                }
-                            </span>
-                        </os-icon-container>
-                    </button>
-                </div>
+            @if ((vp.isMobileSubject | async) === false) {
+                @for (filter of filterService?.filterStack || []; track filter.option) {
+                    <div>
+                        <button
+                            mat-stroked-button
+                            (click)="removeFilterFromStack(filter)"
+                            (mouseup)="removeFilterFromStack(filter)"
+                        >
+                            <os-icon-container class="active-filter" icon="close">
+                                <span class="active-filter">
+                                    @if (filter.option.skipTranslate) {
+                                        {{ filter.option.label }}
+                                    } @else {
+                                        {{ filter.option.label | translate }}
+                                    }
+                                </span>
+                            </os-icon-container>
+                        </button>
+                    </div>
+                }
             }
         </div>
     }
@@ -121,6 +123,7 @@
         }
 
         <!-- Search bar -->
+        @let isMobile = !((vp.isMobileSubject | async) === false);
         @if (showSearchIconOnly) {
             <button mat-button (click)="toggleSearchEdit()">
                 <mat-icon>manage_search</mat-icon>
@@ -129,7 +132,9 @@
             <os-rounded-input
                 #searchField
                 iconName="manage_search"
+                [autofocus]="!((vp.isMobileSubject | async) === false) && searchEdit"
                 [fullWidth]="false"
+                [keepFocus]="searchFieldInput.trim() && isMobile"
                 [placeholder]="'Search' | translate"
                 [size]="'small'"
                 [(ngModel)]="searchFieldInput"

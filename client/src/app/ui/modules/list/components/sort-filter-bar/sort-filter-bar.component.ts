@@ -304,6 +304,12 @@ export class SortFilterBarComponent<V extends Identifiable> implements OnDestroy
         this._searchFieldComponent?.clear();
     }
 
+    public onSearchBlur(): void {
+        if (!this.searchFieldInput?.trim()) {
+            this.searchEdit = false;
+        }
+    }
+
     @HostListener(`document:keydown`, [`$event`]) public onKeyDown(event: KeyboardEvent): void {
         if ((event.ctrlKey || event.metaKey) && event.key === `f`) {
             event.preventDefault();
