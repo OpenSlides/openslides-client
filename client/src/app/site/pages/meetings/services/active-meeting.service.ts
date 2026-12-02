@@ -64,7 +64,6 @@ export class ActiveMeetingService {
 
     public async ensureActiveMeetingIsAvailable(): Promise<ViewMeeting | null> {
         if (this.meetingId) {
-            this.switchToMeetingLang();
             return await firstValueFrom(
                 this.meetingObservable.pipe(first(meeting => !!meeting && !!meeting.group_ids))
             );
@@ -83,15 +82,13 @@ export class ActiveMeetingService {
                             error: this.translate.instant(`Meeting not found`)
                         }
                     });
+                } else if (data[`meeting`][this.meetingId]?.language) {
+                    this.translate.reloadLang(data[`meeting`][this.meetingId]?.language);
                 }
             });
         } else {
             this.setupActiveMeeting(null);
         }
-    }
-
-    private async switchToMeetingLang(): Promise<void> {
-        await firstValueFrom(this.translate.reloadLang(this.meeting?.language));
     }
 
     private setupActiveMeeting(meeting: ViewMeeting | null): void {
