@@ -59,6 +59,7 @@ export class Organization extends BaseModel<Organization> {
     public template_meeting_ids!: Id[]; // (meeting/template_for_organization_id)[];
     public mediafile_ids!: Id[];
     public gender_ids!: Id[]; // (gender/organization_id);
+    public idm_mapper_ids!: Id[]; // (idm_mapper/organization_id)[];
     public published_mediafile_ids!: Id[];
     public time_zone!: string;
 
@@ -95,6 +96,7 @@ export class Organization extends BaseModel<Organization> {
         `idm_identity_key`,
         `idm_organization_management_key`,
         `idm_committee_management_key`,
+        `idm_mapper_ids`,
         `committee_ids`,
         `active_meeting_ids`,
         `archived_meeting_ids`,

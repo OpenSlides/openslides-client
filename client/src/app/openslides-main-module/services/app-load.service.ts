@@ -1,6 +1,7 @@
 import { inject, Injector, Service, Type } from '@angular/core';
 import { ActionWorkerAppConfig } from '@app/gateways/repositories/action-worker/action-worker.config';
 import { BaseRepository } from '@app/gateways/repositories/base-repository';
+import { IdmAppConfig } from '@app/gateways/repositories/idm/idm.config';
 import { MeetingUserAppConfig } from '@app/gateways/repositories/meeting_user/meeting-user-config';
 import { AppConfig } from '@app/infrastructure/definitions/app-config';
 import { OnAfterAppsLoaded } from '@app/infrastructure/definitions/hooks/after-apps-loaded';
@@ -57,7 +58,8 @@ const appConfigs: AppConfig[] = [
     ChatAppConfig,
     ActionWorkerAppConfig,
     MeetingUserAppConfig,
-    GendersAppConfig
+    GendersAppConfig,
+    IdmAppConfig
 ];
 
 @Service()
