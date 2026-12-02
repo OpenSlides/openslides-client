@@ -265,24 +265,6 @@ export class VideoPlayerComponent implements AfterViewInit, OnDestroy {
 
     private async initVjs(): Promise<void> {
         await this.isUrlReachable();
-
-        /*
-        if (!this.vjsPlayer && this.usingVjs && this.vjsPlayerElementRef) {
-            const videojs = (await import(`video.js`)).default;
-            const vjsEl = this.vjsPlayerElementRef().nativeElement;
-            if (!vjsEl?.isConnected) {
-                return;
-            }
-            this.vjsPlayer = videojs(vjsEl, {
-                textTrackSettings: { persistTextTrackSettings: false },
-                fluid: true,
-                autoplay: `any`,
-                liveui: true,
-                poster: this.posterUrl
-            });
-        }
-        this.playVjsVideo();
-        */
     }
 
     private playVjsVideo(): void {
