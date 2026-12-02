@@ -137,14 +137,10 @@ export class MotionMetaDataComponent extends BaseMotionDetailChildComponent impl
     public originTreeData = signal<ViewMotion[][]>([]);
 
     public refreshOriginMotions(): void {
-        const futureList: ViewMotion[] = [];
-        if (this.displayFutureForward() && this.motion.all_derived_motions) {
-            futureList.push(...this.motion.all_derived_motions);
-        }
-        const pastList: ViewMotion[] = [];
-        if (this.displayFutureForward() || this.motion.origin_id) {
-            pastList.push(...this.motion.all_origins);
-        }
+        const futureList: ViewMotion[] =
+            this.displayFutureForward() && this.motion.all_derived_motions ? [...this.motion.all_derived_motions] : [];
+        const pastList: ViewMotion[] =
+            this.displayFutureForward() || this.motion.origin_id ? [...this.motion.all_origins] : [];
 
         if (this.displayFutureForward()) {
             if (futureList.length > 0 || pastList.length > 0) {
@@ -460,8 +456,10 @@ export class MotionMetaDataComponent extends BaseMotionDetailChildComponent impl
             for (const leaf of leaves) {
                 const branch: ViewMotion[] = [];
                 let currentId: number | null = leaf.id;
+                const visited = new Set<number>();
 
-                while (currentId !== null) {
+                while (currentId !== null && !visited.has(currentId)) {
+                    visited.add(currentId);
                     const motion = list.find(m => m.id === currentId);
                     if (!motion) break;
 
