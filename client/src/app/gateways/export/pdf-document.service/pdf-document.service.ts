@@ -978,6 +978,11 @@ export class PdfDocumentService {
             smallText: {
                 fontSize: 8
             },
+            heading1: {
+                fontSize: pageSize === `A5` ? 14 : 16,
+                margin: [0, 0, 0, 10],
+                bold: true
+            },
             heading2: {
                 fontSize: pageSize === `A5` ? 12 : 14,
                 margin: [0, 0, 0, 10],
