@@ -9,7 +9,7 @@ import { ViewMotion } from '@app/site/pages/meetings/pages/motions';
 import { OperatorService } from '@app/site/services/operator.service';
 import { PromptService } from '@app/ui/modules/prompt-dialog';
 import { TranslateService } from '@ngx-translate/core';
-import { Subscription } from 'rxjs';
+import { firstValueFrom, Subscription } from 'rxjs';
 
 import { AmendmentParagraphs } from '../../../../../../../../../../../domain/models/motions/motion';
 import { AmendmentControllerService } from '../../../../../../services/common/amendment-controller.service/amendment-controller.service';
