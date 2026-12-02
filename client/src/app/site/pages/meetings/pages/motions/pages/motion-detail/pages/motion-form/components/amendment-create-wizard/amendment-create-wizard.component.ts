@@ -9,7 +9,7 @@ import { ViewMotion } from '@app/site/pages/meetings/pages/motions';
 import { OperatorService } from '@app/site/services/operator.service';
 import { PromptService } from '@app/ui/modules/prompt-dialog';
 import { TranslateService } from '@ngx-translate/core';
-import { firstValueFrom, Subscription } from 'rxjs';
+import { Subscription } from 'rxjs';
 
 import { AmendmentParagraphs } from '../../../../../../../../../../../domain/models/motions/motion';
 import { AmendmentControllerService } from '../../../../../../services/common/amendment-controller.service/amendment-controller.service';
@@ -183,7 +183,7 @@ export class AmendmentCreateWizardComponent extends BaseMeetingComponent impleme
         const submitterMeetingUserId = this.operator.isInMeeting(this.activeMeetingId)
             ? [this.operator.user.getMeetingUser(this.activeMeetingId)?.id]
             : [];
-        const title = await firstValueFrom(this.translate.get('Amendment to', undefined, this.activeMeeting.language));
+        const title = this.translate.instant('Amendment to', undefined, this.activeMeeting.language);
         const motionCreate = {
             ...this.contentForm.value,
             title: title + ` ` + this.motion.getNumberOrTitle(),
