@@ -39,6 +39,7 @@ export class MotionPdfCatalogService {
     public motionListToDocDef(motions: ViewMotion[], exportInfo: MotionExportInfo): Content {
         let doc = [];
         const motionDocList = [];
+        const motionDocTitles = new Map<ViewMotion, string>();
         const printToc = exportInfo.pdfOptions?.includes(MOTION_PDF_OPTIONS.Toc);
         const hasContinuousText = exportInfo.pdfOptions?.includes(MOTION_PDF_OPTIONS.ContinuousText);
         // Do not enforce page breaks when continuous text is selected.
@@ -61,6 +62,8 @@ export class MotionPdfCatalogService {
 
                 // add id field to the first page of a motion to make it findable over TOC
                 motionDocDef[0].id = `${motions[motionIndex].id}`;
+                // removes the 'Motion ##: ' prefix set by `motionToDocDef()`
+                motionDocTitles.set(motions[motionIndex], motionDocDef[0]['text'].split(': ')[1]);
 
                 motionDocList.push(motionDocDef);
 
@@ -83,7 +86,7 @@ export class MotionPdfCatalogService {
             doc.push(
                 this.pdfService.createTitle(this.meetingSettingsService.instant(`motions_export_title`)!),
                 this.pdfService.createPreamble(this.meetingSettingsService.instant(`motions_export_preamble`)),
-                this.createToc(motions)
+                this.createToc(motions, motionDocTitles)
             );
         }
 
@@ -97,9 +100,10 @@ export class MotionPdfCatalogService {
      * Considers sorting by categories and no sorting.
      *
      * @param motions The motions to add in the TOC
+     * @param motionDocTitles Motion titles according to recoMode, not the motion original titles
      * @returns the table of contents as document definition
      */
-    private createToc(motions: ViewMotion[]): Content {
+    private createToc(motions: ViewMotion[], motionDocTitles: Map<ViewMotion, string>): Content {
         const toc = [];
         const categories = this.categoryRepo.getViewModelList();
 
@@ -141,12 +145,18 @@ export class MotionPdfCatalogService {
                     const tocBody = [];
                     for (const motion of motionToCurrentCat) {
                         if (exportSubmitterRecommendation) {
-                            tocBody.push(this.appendSubmittersAndRecommendation(motion, StyleType.CATEGORY_SECTION));
+                            tocBody.push(
+                                this.appendSubmittersAndRecommendation(
+                                    motion,
+                                    motionDocTitles.get(motion),
+                                    StyleType.CATEGORY_SECTION
+                                )
+                            );
                         } else {
                             tocBody.push(
                                 this.pdfService.createTocLine({
                                     identifier: `${motion.number ? motion.number : ``}`,
-                                    title: motion.title,
+                                    title: motionDocTitles.get(motion),
                                     pageReference: `${motion.id}`,
                                     style: StyleType.CATEGORY_SECTION
                                 })
@@ -194,12 +204,12 @@ export class MotionPdfCatalogService {
             const tocBody = [];
             for (const motion of motions) {
                 if (exportSubmitterRecommendation) {
-                    tocBody.push(this.appendSubmittersAndRecommendation(motion));
+                    tocBody.push(this.appendSubmittersAndRecommendation(motion, motionDocTitles.get(motion)));
                 } else {
                     tocBody.push(
                         this.pdfService.createTocLine({
                             identifier: `${motion.number ? motion.number : ``}`,
-                            title: motion.title,
+                            title: motionDocTitles.get(motion),
                             pageReference: `${motion.id}`
                         })
                     );
@@ -241,11 +251,16 @@ export class MotionPdfCatalogService {
      * Creates lines for the `Table of contents` containing submitters and recommendation.
      *
      * @param motion The motion containing the information
+     * @param motionDocTitle Motion title according by recoMode state
      * @param style Optional `StyleType`. Defaults to `tocEntry`.
      *
      * @returns {Array<Content>} An array containing the `DocDefinitions` for `pdf-make`.
      */
-    private appendSubmittersAndRecommendation(motion: ViewMotion, style: StyleType = StyleType.DEFAULT): Content[] {
+    private appendSubmittersAndRecommendation(
+        motion: ViewMotion,
+        motionDocTitle,
+        style: StyleType = StyleType.DEFAULT
+    ): Content[] {
         let state = ``;
         if (motion.state!.isFinalState) {
             state = this.motionService.getExtendedStateLabel(motion);
@@ -256,7 +271,7 @@ export class MotionPdfCatalogService {
         return this.pdfService.createTocLine(
             {
                 identifier: `${motion.number ? motion.number : ``}`,
-                title: motion.title,
+                title: motionDocTitle,
                 pageReference: `${motion.id}`,
                 style
             },
