@@ -114,7 +114,6 @@
                 <input formControlName="external_id" matInput />
             </mat-form-field>
 
-            <mat-checkbox [formControlName]="'enable_idm_matching'">{{ 'Enable idm matching' | translate }}</mat-checkbox>
             @if (isCreateView) {
                 <mat-checkbox [formControlName]="'set_as_template'">{{ 'Set as template' | translate }}</mat-checkbox>
             }
