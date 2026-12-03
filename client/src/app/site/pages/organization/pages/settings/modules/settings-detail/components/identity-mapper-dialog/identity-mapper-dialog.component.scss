@@ -1,0 +1,65 @@
+.mapper-dialog-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 560px;
+    padding-top: 8px;
+
+    mat-form-field {
+        width: 100%;
+    }
+}
+
+.dialog-section {
+    padding-top: 12px;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+
+    h3 {
+        margin: 0;
+    }
+}
+
+.condition-line {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 16px;
+    align-items: center;
+}
+
+.mapping-block {
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+
+    &:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+    }
+}
+
+.mapping-line {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr auto;
+    gap: 16px;
+    align-items: center;
+}
+
+.checkbox-row mat-checkbox {
+    margin-right: 24px;
+}
+
+.sub-set {
+    margin-left: 15px;
+}
+
+.empty-hint {
+    margin: 4px 0 8px;
+    opacity: 0.6;
+    font-style: italic;
+}

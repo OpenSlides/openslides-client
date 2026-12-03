@@ -1,0 +1,106 @@
+<h2 mat-dialog-title>
+    {{ (isEdit ? 'Edit Identity Mapper' : 'New Identity Mapper') | translate }}
+</h2>
+
+<mat-dialog-content>
+    <form class="mapper-dialog-form">
+        <mat-form-field>
+            <mat-label>{{ 'External group Title' | translate }}</mat-label>
+            <input matInput [formField]="mapperForm.group_external_ids" />
+            <mat-hint>{{ 'Separate group ids with comma' | translate }}</mat-hint>
+        </mat-form-field>
+
+        <section class="dialog-section">
+            <div class="section-header">
+                <h3>{{ 'Condition' | translate }}</h3>
+                <button mat-icon-button type="button" [aria-label]="'Add' | translate" (click)="addCondition()">
+                    <mat-icon>add</mat-icon>
+                </button>
+            </div>
+
+            @for (condition of mapperForm.conditions; track $index) {
+                <div class="condition-line">
+                    <mat-form-field>
+                        <mat-label>{{ 'IDP-Attribute' | translate }}</mat-label>
+                        <input matInput type="text" [formField]="condition.idm_field" />
+                    </mat-form-field>
+                    <mat-form-field>
+                        <mat-label>{{ 'Regular Expression' | translate }}</mat-label>
+                        <input matInput type="text" [formField]="condition.regex" />
+                    </mat-form-field>
+                    <button
+                        mat-icon-button
+                        type="button"
+                        [aria-label]="'Delete' | translate"
+                        (click)="removeCondition($index)"
+                    >
+                        <mat-icon>delete</mat-icon>
+                    </button>
+                </div>
+            } @empty {
+                <p class="empty-hint">{{ 'No conditions' | translate }}</p>
+            }
+        </section>
+
+        <section class="dialog-section">
+            <div class="section-header">
+                <h3>{{ 'Mapping' | translate }}</h3>
+                <button mat-icon-button type="button" [aria-label]="'Add' | translate" (click)="addMapping()">
+                    <mat-icon>add</mat-icon>
+                </button>
+            </div>
+
+            @for (mapping of mapperForm.mappings; track $index) {
+                <div class="mapping-block">
+                    <div class="mapping-line">
+                        <mat-form-field>
+                            <mat-label>{{ 'IDP-Attribute' | translate }}</mat-label>
+                            <input matInput type="text" [formField]="mapping.idm_field" />
+                        </mat-form-field>
+                        <mat-form-field>
+                            <mat-label>{{ 'OpenSlides Attribute' | translate }}</mat-label>
+                            <mat-select [formField]="mapping.os_field">
+                                @for (type of mappingChoices; track type.key) {
+                                    <mat-option [value]="type.key">
+                                        {{ type.name }}
+                                    </mat-option>
+                                }
+                            </mat-select>
+                        </mat-form-field>
+                        <mat-form-field>
+                            <mat-label>{{ 'Default attribute' | translate }}</mat-label>
+                            <input matInput type="text" [formField]="mapping.default_value" />
+                        </mat-form-field>
+                        <button
+                            mat-icon-button
+                            type="button"
+                            [aria-label]="'Delete' | translate"
+                            (click)="removeMapping($index)"
+                        >
+                            <mat-icon>delete</mat-icon>
+                        </button>
+                    </div>
+                    <div class="checkbox-row">
+                        <mat-checkbox [formField]="mapping.allow_update">
+                            {{ 'Allow update on login' | translate }}
+                        </mat-checkbox>
+                        <mat-checkbox [formField]="mapping.override_default">
+                            {{ 'Allow override on login' | translate }}
+                        </mat-checkbox>
+                    </div>
+                </div>
+            } @empty {
+                <p class="empty-hint">{{ 'No mappings' | translate }}</p>
+            }
+        </section>
+    </form>
+</mat-dialog-content>
+
+<mat-dialog-actions>
+    <button color="primary" mat-button type="button" [disabled]="mapperForm().invalid() || saving()" (click)="save()">
+        {{ 'Save' | translate }}
+    </button>
+    <button mat-button type="button" [mat-dialog-close]="false">
+        {{ 'Cancel' | translate }}
+    </button>
+</mat-dialog-actions>
