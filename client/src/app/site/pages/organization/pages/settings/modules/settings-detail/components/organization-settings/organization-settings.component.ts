@@ -134,6 +134,7 @@ export class OrganizationSettingsComponent extends BaseComponent {
                 ],
                 restrict_edit_forward_committees: [this._currentOrgaSettings.restrict_edit_forward_committees ?? false],
                 saml_login_button_text: [this._currentOrgaSettings.saml_login_button_text],
+                idm_identity_key: [this._currentOrgaSettings.idm_identity_key],
                 idm_committee_management_key: [this._currentOrgaSettings.idm_committee_management_key],
                 idm_organization_management_key: [this._currentOrgaSettings.idm_organization_management_key],
                 saml_attr_mapping: [

@@ -287,7 +287,6 @@ export class MeetingEditComponent extends BaseComponent implements OnInit {
             ],
             admin_ids: [[], Validators.minLength(1)],
             organization_tag_ids: [[]],
-            identity_key: [``],
             external_id: [``]
         };
 

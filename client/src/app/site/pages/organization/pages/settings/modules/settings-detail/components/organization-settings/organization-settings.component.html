@@ -217,14 +217,20 @@
                     </section>
                     <section>
                         <mat-form-field>
-                            <mat-label>{{ 'Committee Admin Mapping Attribute' | translate }}</mat-label>
+                            <mat-label>{{ 'Committee mapping attribute' | translate }}</mat-label>
+                            <input formControlName="idm_identity_key" matInput />
+                        </mat-form-field>
+                    </section>
+                    <section>
+                        <mat-form-field>
+                            <mat-label>{{ 'Committee admin mapping attribute' | translate }}</mat-label>
                             <input formControlName="idm_committee_management_key" matInput />
                         </mat-form-field>
                     </section>
                     <section>
                         <mat-form-field>
                             <mat-label>
-                                {{ 'Organizationadmin or Accountadmin Mapping Attribute' | translate }}
+                                {{ 'Organizationadmin or accountadmin mapping attribute' | translate }}
                             </mat-label>
                             <input formControlName="idm_organization_management_key" matInput />
                         </mat-form-field>
