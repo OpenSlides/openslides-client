@@ -19,16 +19,12 @@
         </mat-dialog-content>
     </ng-template>
 
-    <div *osScrollingTableCell="'title'; row as file" class="cell-slot">
-        <div *osScrollingTableCellLabel>{{ 'Title' | translate }}</div>
-        <mat-form-field subscriptSizing="dynamic">
-            <input matInput [(ngModel)]="file.title" />
-        </mat-form-field>
-    </div>
-
     <div *osScrollingTableCell="'filename'; row as file" class="cell-slot">
         <div *osScrollingTableCellLabel>{{ 'Filename' | translate }}</div>
-        {{ file.mediafile.name }}
+        @let fileName = getFileName(file);
+        <mat-form-field subscriptSizing="dynamic">
+            <input matInput [ngModel]="fileName[0]" (ngModelChange)="file.title = $event + '.' + fileName[1]" />
+        </mat-form-field>
     </div>
 
     <div *osScrollingTableCell="'information'; row as file" class="cell-slot">
