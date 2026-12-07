@@ -31,7 +31,7 @@
                         </div>
 
                         @if (config()?.min_vote_sum > 1) {
-                            <div>{{ 'At least {{num}} Votes' | translate:{num: config()?.min_vote_sum} }}</div>
+                            <div>{{ 'At least {{num}} Votes' | translate: { num: config()?.min_vote_sum } }}</div>
                         }
 
                         @if (config()?.max_options_amount > 0) {
@@ -43,13 +43,17 @@
                         }
 
                         @if (config()?.min_options_amount > 1) {
-                            <div>{{ 'At least {{num}} Options' | translate:{num: config()?.min_options_amount} }}</div>
+                            <div>
+                                {{ 'At least {{num}} Options' | translate: { num: config()?.min_options_amount } }}
+                            </div>
                         }
 
                         @if (config()?.max_votes_per_option > 0) {
                             <div>
-                                {{ 'At most {{numVotes}} votes per candidate ' | translate:{numVotes:
-                                config()?.max_votes_per_option} }}
+                                {{
+                                    'At most {{numVotes}} votes per candidate '
+                                        | translate: { numVotes: config()?.max_votes_per_option }
+                                }}
                             </div>
                         }
                     </div>

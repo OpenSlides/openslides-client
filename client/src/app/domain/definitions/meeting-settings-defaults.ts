@@ -53,6 +53,7 @@ export const meetingSettingsDefaults: Record<string, any> = {
     motions_amendments_prefix: '-Ä',
     motions_amendments_text_mode: 'paragraph',
     motions_supporters_min_amount: 0,
+    motions_enable_consultation_sequence: true,
     motions_enable_origin_motion_display: false,
     motions_origin_motion_toggle_default: false,
     assignment_poll_add_candidates_to_list_of_speakers: false,

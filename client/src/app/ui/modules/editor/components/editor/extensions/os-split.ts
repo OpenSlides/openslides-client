@@ -40,7 +40,7 @@ export const OsSplit = Extension.create({
                     if (classNames.indexOf(`os-split-`) !== -1) {
                         return false;
                     }
-                    return commands.liftListItem(name);
+                    return commands.liftListItem(name as string | NodeType);
                 }
         };
     }
