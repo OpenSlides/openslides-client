@@ -83,7 +83,6 @@ export class OrganizationSettingsComponent extends BaseComponent {
         payload.saml_attr_mapping = payload.saml_attr_mapping
             ? JSON.stringify(JSON.parse(payload.saml_attr_mapping as string))
             : null;
-        console.log(payload);
         for (const key of Object.keys(payload)) {
             if (this.orgaSettingsForm.get(key).pristine) {
                 delete payload[key];
