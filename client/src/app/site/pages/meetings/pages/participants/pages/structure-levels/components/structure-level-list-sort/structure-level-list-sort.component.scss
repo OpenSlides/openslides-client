@@ -1,0 +1,16 @@
+.row-information {
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.color {
+    display: inline-flex;
+    vertical-align: middle;
+    font-size: 18px;
+    width: 20px;
+    height: 20px;
+    margin-left: auto;
+    margin-right: 18px;
+    flex-shrink: 0;
+}
