@@ -200,7 +200,7 @@
                 <div class="saml-settings-form">
                     <h2>{{ 'Single Sign-On settings' | translate }}</h2>
                     <!-- IdM enabled -->
-                    <section>
+                    <section *osOmlPerms="OML.superadmin">
                         <mat-checkbox formControlName="saml_enabled">
                             {{ 'Enable SSO via SAML' | translate }}
                         </mat-checkbox>
