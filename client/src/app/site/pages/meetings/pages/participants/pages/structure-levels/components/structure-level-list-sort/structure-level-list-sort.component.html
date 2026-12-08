@@ -5,10 +5,6 @@
     </div>
 </os-head-bar>
 <div class="custom-table-header sort-header">
-    <div class="button-menu left">
-        <button mat-button (click)="onStateChange(true)">{{ 'Expand all' | translate }}</button>
-        <button mat-button (click)="onStateChange(false)">{{ 'Collapse all' | translate }}</button>
-    </div>
     @if (hasActiveFilter) {
         <div class="current-filters">
             <div>
@@ -18,33 +14,35 @@
             <div>
                 <button mat-button (click)="resetFilters()">
                     <mat-icon>cancel</mat-icon>
-                    <span>{{ 'Visibility' | translate }}</span>
+                    <span>{{ 'Color' | translate }}</span>
                 </button>
             </div>
         </div>
     }
-    <!-- <div class="button-menu right">
+    <div class="button-menu right">
         <button mat-button [matMenuTriggerFor]="menu">Filter</button>
         <mat-menu #menu>
-            <div class="filter-hint">{{ 'Visibility' | translate }}</div>
+            <div class="filter-hint">{{ 'Color' | translate }}</div>
             <mat-selection-list #visibilities (selectionChange)="onFilterChange(visibilities.selectedOptions.selected)">
                 @for (option of filterOptions; track option) {
                     <mat-list-option [selected]="option.state" [value]="option.id">
-                        <mat-icon matListItemIcon matTooltipPosition="left" [matTooltip]="option.label | translate">
-                            {{ getIcon(option.id) }}
-                        </mat-icon>
                         <div matListItemTitle>
-                            {{ option.label | translate }}
+                            <div
+                                class="fake-button-no-touch color"
+                                [style]="{
+                                    background: option.label
+                                }"
+                            ></div>
                         </div>
                     </mat-list-option>
                 }
             </mat-selection-list>
         </mat-menu>
-    </div> -->
+    </div>
 </div>
-<mat-card class="spacer-bottom-60">
+<mat-card>
     <mat-card-content>
-        <div class="current-nodes">
+        <div>
             {{ seenNodes[0] }}
             <span>{{ 'of' | translate }}</span>
             {{ seenNodes[1] }}
@@ -60,7 +58,7 @@
         >
             <ng-template #innerNode class="sorting-tree-node" let-item="item">
                 <div class="row-information">
-                    <span class="sort-node-title">
+                    <span>
                         {{ item.getTitle() }}
                     </span>
                     <div
