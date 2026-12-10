@@ -44,3 +44,9 @@
         @include button.custom-size-button(40px, 24px);
     }
 }
+
+.checkbox-column {
+    display: flex;
+    flex-direction: column;
+    margin-left: 5px
+}

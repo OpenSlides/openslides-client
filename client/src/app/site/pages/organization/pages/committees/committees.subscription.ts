@@ -78,6 +78,7 @@ export const getCommitteeDetailSubscriptionConfig: SubscriptionConfigGenerator =
                 fieldset: [
                     `committee_id`,
                     `enable_anonymous`,
+                    `enable_idm_matching`,
                     `end_time`,
                     `id`,
                     `is_active_in_organization_id`,

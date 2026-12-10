@@ -10,6 +10,8 @@ import { Subscription } from 'rxjs';
 
 import { ViewCommittee } from '../../view-models/view-committee';
 import { MeetingService } from '../services/meeting.service';
+import { MeetingAction } from '@app/gateways/repositories/meetings';
+import { MeetingRepositoryService } from '@app/gateways/repositories/meeting-repository.service';
 
 @Component({
     selector: `os-committee-meeting-preview`,
@@ -79,6 +81,7 @@ export class CommitteeMeetingPreviewComponent implements OnDestroy, OnInit {
 
     public operator = inject(OperatorService);
     private meetingRepo = inject(MeetingControllerService);
+    private meetingRepoService = inject(MeetingRepositoryService);
     private meetingService = inject(MeetingService);
     private promptService = inject(PromptService);
     private translate = inject(TranslateService);
@@ -182,5 +185,12 @@ export class CommitteeMeetingPreviewComponent implements OnDestroy, OnInit {
 
     public exportMeeting(): void {
         this.meetingService.exportMeeting(this.meeting);
+    }
+
+    public async setIdmSetting(meeting: ViewMeeting): Promise<void> {
+        const payload = {
+            enable_idm_matching: !meeting.enable_idm_matching
+        };
+        await this.meetingRepo.setIdmSetting(payload, meeting);
     }
 }
