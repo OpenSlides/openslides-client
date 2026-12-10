@@ -64,13 +64,11 @@ export class AmendmentControllerService {
         );
     }
 
-    public async createTextBased(partialMotion: Partial<Motion>): Promise<CreateResponse> {
-        const result = await (this.repo.createTextBased(partialMotion).resolve() as Promise<CreateResponse[]>);
-        return result[0];
+    public createTextBased(partialMotion: Partial<Motion>): Promise<CreateResponse> {
+        return this.repo.createTextBased(partialMotion);
     }
 
-    public async createParagraphBased(partialMotion: Partial<Motion>): Promise<CreateResponse> {
-        const result = await (this.repo.createParagraphBased(partialMotion).resolve() as Promise<CreateResponse[]>);
-        return result[0];
+    public createParagraphBased(partialMotion: Partial<Motion>): Promise<CreateResponse> {
+        return this.repo.createParagraphBased(partialMotion);
     }
 }

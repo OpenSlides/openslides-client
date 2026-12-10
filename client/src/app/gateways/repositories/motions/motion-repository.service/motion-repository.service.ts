@@ -54,16 +54,7 @@ export class MotionRepositoryService extends BaseAgendaItemAndListOfSpeakersCont
     public async create(...motions: NullablePartial<Motion>[]): Promise<CreateResponse[]> {
         const payload = motions.map(motion => this.getCreatePayload(motion));
         const data: CreateResponse[] = await this.sendBulkActionToBackend(MotionAction.CREATE, payload);
-        for (const entry of data) {
-            if (entry.sequential_number) {
-                await this.sequentialNumber.setSequentialNumber(
-                    ViewMotion.COLLECTION,
-                    this.activeMeetingId,
-                    entry.sequential_number,
-                    entry.id
-                );
-            }
-        }
+        await this.registerSequentialNumber(...data);
 
         return data;
     }
@@ -196,7 +187,7 @@ export class MotionRepositoryService extends BaseAgendaItemAndListOfSpeakersCont
         return this.sendBulkActionToBackend(MotionAction.FOLLOW_RECOMMENDATION, payload);
     }
 
-    public createTextBased(
+    public async createTextBased(
         partialMotion: Partial<
             Motion & {
                 workflow_id: Id;
@@ -205,7 +196,7 @@ export class MotionRepositoryService extends BaseAgendaItemAndListOfSpeakersCont
                 submitter_meeting_user_ids: Id[];
             }
         >
-    ): Action<CreateResponse> {
+    ): Promise<CreateResponse> {
         const payload = {
             meeting_id: this.activeMeetingIdService.meetingId,
             lead_motion_id: partialMotion.lead_motion_id,
@@ -223,10 +214,16 @@ export class MotionRepositoryService extends BaseAgendaItemAndListOfSpeakersCont
             supporter_meeting_user_ids: partialMotion.supporter_meeting_user_ids,
             ...createAgendaItem(partialMotion, false)
         };
-        return this.createAction(AmendmentAction.CREATE_TEXTBASED_AMENDMENT, payload);
+        const responses = (await this.createAction<CreateResponse>(
+            AmendmentAction.CREATE_TEXTBASED_AMENDMENT,
+            payload
+        ).resolve()) as CreateResponse[];
+        const entry = responses?.[0];
+        await this.registerSequentialNumber(entry);
+        return entry;
     }
 
-    public createParagraphBased(
+    public async createParagraphBased(
         partialMotion: Partial<
             Motion & {
                 workflow_id: Id;
@@ -235,7 +232,7 @@ export class MotionRepositoryService extends BaseAgendaItemAndListOfSpeakersCont
                 submitter_meeting_user_ids: Id[];
             }
         >
-    ): Action<CreateResponse> {
+    ): Promise<CreateResponse> {
         const payload = {
             meeting_id: this.activeMeetingIdService.meetingId,
             lead_motion_id: partialMotion.lead_motion_id,
@@ -258,7 +255,26 @@ export class MotionRepositoryService extends BaseAgendaItemAndListOfSpeakersCont
         if (payload.number === ``) {
             payload.number = null;
         }
-        return this.createAction(AmendmentAction.CREATE_PARAGRAPHBASED_AMENDMENT, payload);
+        const responses = (await this.createAction<CreateResponse>(
+            AmendmentAction.CREATE_PARAGRAPHBASED_AMENDMENT,
+            payload
+        ).resolve()) as CreateResponse[];
+        const entry = responses?.[0];
+        await this.registerSequentialNumber(entry);
+        return entry;
+    }
+
+    private async registerSequentialNumber(...entry: (CreateResponse | undefined)[]): Promise<void> {
+        for (const response of entry) {
+            if (response?.sequential_number) {
+                await this.sequentialNumber.setSequentialNumber(
+                    ViewMotion.COLLECTION,
+                    this.activeMeetingId,
+                    response.sequential_number,
+                    response.id
+                );
+            }
+        }
     }
 
     public getTitle = (viewMotion: ViewMotion): string => {
