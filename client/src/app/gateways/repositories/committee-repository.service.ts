@@ -30,6 +30,7 @@ export class CommitteeRepositoryService extends BaseRepository<ViewCommittee, Co
         const nameFields: TypedFieldset<Committee> = [`name`];
         const listFields: TypedFieldset<Committee> = nameFields.concat([
             `description`,
+            `identity_key`,
             `meeting_ids`,
             `forward_to_committee_ids`,
             `receive_forwardings_from_committee_ids`,
