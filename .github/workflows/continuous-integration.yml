@@ -123,7 +123,7 @@ jobs:
         working-directory: client/
 
       - name: Check generated models are up to date
-        run: npm run generate-models && git diff --exit-code -- src/app/domain/models
+        run: npm run generate-models:check
         working-directory: client/
 
       - name: Check generated defaults are up to date

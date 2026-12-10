@@ -28,7 +28,8 @@
     "ts": "ts-node -s -r tsconfig-paths/register",
     "generate-defaults": "npm run ts -- cli/generate-settings-defaults.ts && prettier --write src/app/domain/definitions/meeting-settings-defaults.ts",
     "generate-permissions": "npm run ts -- cli/generate-permissions.ts && prettier --write src/app/domain/definitions/permission*.ts",
-    "generate-models": "npm run ts -- cli/generate-models.ts && ng lint --fix --lint-file-patterns=src/app/domain/models/**/*.ts",
+    "generate-models": "npm run ts -- cli/generate-models.ts",
+    "generate-models:check": "npm run ts -- cli/generate-models.ts --check",
     "get-available-languages": "npm run ts -- cli/get-available-languages.ts"
   },
   "dependencies": {
