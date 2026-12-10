@@ -6,6 +6,7 @@ import {
     MOTION_PDF_OPTIONS,
     PERSONAL_NOTE_ID
 } from '@app/domain/models/motions/motions.constants';
+import { PollRequiredMajority } from '@app/domain/models/poll';
 import { PdfImagesService } from '@app/gateways/export/pdf-document.service/pdf-images.service';
 import { ViewMotion, ViewMotionChangeRecommendation } from '@app/site/pages/meetings/pages/motions';
 import { MeetingPdfExportService } from '@app/site/pages/meetings/services/export';
@@ -576,39 +577,100 @@ export class MotionPdfService {
                     continue;
                 }
 
-                const labels: any[] = [this.translate.instant(`Yes`), this.translate.instant(`No`)];
-                const relativeAmounts: number[] = [];
-                const amounts: number[] = [+result.yes || 0, +result.no || 0];
-                if (poll.config.onehundred_percent_base.startsWith(`yes_no`) && poll.config.onehundredPercentBaseNum) {
-                    relativeAmounts.push(
-                        Big(result.yes || 0)
-                            .div(poll.config.onehundredPercentBaseNum)
-                            .mul(100)
-                            .toNumber()
-                    );
-                    relativeAmounts.push(
-                        Big(result.no || 0)
-                            .div(poll.config.onehundredPercentBaseNum)
-                            .mul(100)
-                            .toNumber()
-                    );
+                const config = poll.config;
+                const percentBase = config.onehundredPercentBaseNum;
+                const calcPercent = (amount: number): number | null => {
+                    if (!percentBase || percentBase <= 0) {
+                        return null;
+                    }
+                    return Big(amount).div(percentBase).mul(100).toNumber();
+                };
+
+                const rows: { label: string; amount: number; percent: number | null }[] = [
+                    {
+                        label: this.translate.instant(`Yes`),
+                        amount: +result.yes || 0,
+                        percent: calcPercent(+result.yes || 0)
+                    },
+                    {
+                        label: this.translate.instant(`No`),
+                        amount: +result.no || 0,
+                        percent: calcPercent(+result.no || 0)
+                    }
+                ];
+
+                if (config.allow_abstain) {
+                    const abstainAmount = +result.abstain || 0;
+                    rows.push({
+                        label: this.translate.instant(`Abstain`),
+                        amount: abstainAmount,
+                        percent: config.onehundred_percent_base === `yes_no` ? null : calcPercent(abstainAmount)
+                    });
                 }
 
-                if (poll.config.allow_abstain) {
-                    labels.push(this.translate.instant(`Abstain`));
-                    amounts.push(+result.abstain || 0);
-                    if (
-                        poll.config.onehundred_percent_base === `yes_no_abstain` &&
-                        poll.config.onehundredPercentBaseNum
-                    ) {
-                        relativeAmounts.push(
-                            Big(result.abstain || 0)
-                                .div(poll.config.onehundredPercentBaseNum)
-                                .mul(100)
-                                .toNumber()
-                        );
+                const invalidBallots = config.invalidBallots;
+                const validBallots =
+                    config.onehundred_percent_base === `cast` && !invalidBallots ? null : config.validBallots;
+                const castedBallots =
+                    config.onehundred_percent_base !== `cast` && !invalidBallots ? null : result.total_ballots;
+
+                if (validBallots !== null) {
+                    rows.push({
+                        label: this.translate.instant(`Valid votes`),
+                        amount: validBallots,
+                        percent:
+                            config.onehundred_percent_base === `yes_no` && config.allow_abstain
+                                ? null
+                                : calcPercent(validBallots)
+                    });
+                }
+
+                if (config.onehundred_percent_base === `entitled`) {
+                    rows.push({
+                        label: this.translate.instant(`Entitled users`),
+                        amount: result.entitled_users,
+                        percent: 100
+                    });
+                } else if (config.onehundred_percent_base === `entitled_present`) {
+                    rows.push({
+                        label: this.translate.instant(`Present entitled users`),
+                        amount: result.entitled_users_present,
+                        percent: 100
+                    });
+                }
+
+                if (invalidBallots !== null) {
+                    rows.push({
+                        label: this.translate.instant(`Invalid votes`),
+                        amount: invalidBallots,
+                        percent: config.onehundred_percent_base === `cast` ? calcPercent(invalidBallots) : null
+                    });
+                }
+
+                if (castedBallots !== null) {
+                    rows.push({
+                        label: this.translate.instant(`Casted ballots`),
+                        amount: castedBallots,
+                        percent: config.onehundred_percent_base === `cast` ? 100 : null
+                    });
+                }
+
+                if (percentBase) {
+                    if (config.required_majority === PollRequiredMajority.AbsoluteMajority) {
+                        rows.push({
+                            label: this.translate.instant(`Required majority`),
+                            amount: Math.ceil(percentBase / 2 - (percentBase % 2) + 1),
+                            percent: null
+                        });
+                    } else if (config.required_majority === PollRequiredMajority.TwoThirdMajority) {
+                        rows.push({
+                            label: this.translate.instant(`Required majority`),
+                            amount: Math.ceil((percentBase * 2) / 3),
+                            percent: null
+                        });
                     }
                 }
+
                 metaTableBody.push([
                     {
                         text: poll.title,
@@ -617,18 +679,22 @@ export class MotionPdfService {
                     {
                         columns: [
                             {
-                                text: labels.join(`\n`),
+                                text: rows.map(row => row.label).join(`\n`),
                                 width: `auto`
                             },
                             {
-                                text: relativeAmounts
-                                    .map(a => `(${this.motionPollService.parseNumber(a)}%)`)
+                                text: rows
+                                    .map(row =>
+                                        row.percent !== null
+                                            ? `(${this.motionPollService.parseNumber(row.percent)}%)`
+                                            : ``
+                                    )
                                     .join(`\n`),
                                 width: `auto`,
                                 alignment: `right`
                             },
                             {
-                                text: amounts.map(n => this.motionPollService.parseNumber(n)).join(`\n`),
+                                text: rows.map(row => this.motionPollService.parseNumber(row.amount)).join(`\n`),
                                 width: `auto`,
                                 alignment: `right`
                             }
