@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, Input, OnDestroy, OnInit, ViewEncapsulation } from '@angular/core';
 import { CML, OML } from '@app/domain/definitions/organization-permission';
+import { MeetingRepositoryService } from '@app/gateways/repositories/meeting-repository.service';
 import { MeetingControllerService } from '@app/site/pages/meetings/services/meeting-controller.service';
 import { ViewMeeting } from '@app/site/pages/meetings/view-models/view-meeting';
 import { ORGANIZATION_ID } from '@app/site/pages/organization/services/organization.service';
@@ -10,8 +11,6 @@ import { Subscription } from 'rxjs';
 
 import { ViewCommittee } from '../../view-models/view-committee';
 import { MeetingService } from '../services/meeting.service';
-import { MeetingAction } from '@app/gateways/repositories/meetings';
-import { MeetingRepositoryService } from '@app/gateways/repositories/meeting-repository.service';
 
 @Component({
     selector: `os-committee-meeting-preview`,

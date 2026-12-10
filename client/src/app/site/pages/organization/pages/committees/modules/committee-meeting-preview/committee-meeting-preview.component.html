@@ -149,11 +149,7 @@
         }
         <div class="checkbox-column">
             @if (!meeting.isArchived && !isCMAndRequireDuplicateFrom && !isLockedFromInside) {
-                <mat-checkbox
-                    class="mat-menu-item"
-                    [checked]="meeting.isTemplate"
-                    (change)="toggleTemplateMeeting()"
-                >
+                <mat-checkbox class="mat-menu-item" [checked]="meeting.isTemplate" (change)="toggleTemplateMeeting()">
                     <span>{{ 'Public template' | translate }}</span>
                 </mat-checkbox>
             }
