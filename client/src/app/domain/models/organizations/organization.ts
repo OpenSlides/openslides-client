@@ -37,10 +37,23 @@ export class OrganizationSetting {
     public idm_identity_key: string;
     public idm_committee_management_key!: string;
     public idm_organization_management_key!: string;
-    public saml_attr_mapping!: unknown;
+    public saml_attr_mapping!: saml_attr_setting;
     public saml_metadata_idp!: string;
     public saml_metadata_sp!: string;
     public saml_private_key!: string;
+}
+
+interface saml_attr_setting {
+    saml_id: string;
+    title: string;
+    first_name: string;
+    last_name: string;
+    email: string;
+    gender: string;
+    pronoun: string;
+    is_active: string;
+    is_physical_person: string;
+    member_number: string;
 }
 
 export class Organization extends BaseModel<Organization> {
