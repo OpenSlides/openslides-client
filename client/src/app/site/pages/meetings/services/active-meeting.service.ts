@@ -82,6 +82,8 @@ export class ActiveMeetingService {
                             error: this.translate.instant(`Meeting not found`)
                         }
                     });
+                } else if (data[`meeting`][this.meetingId]?.language) {
+                    this.translate.reloadLang(data[`meeting`][this.meetingId]?.language);
                 }
             });
         } else {
