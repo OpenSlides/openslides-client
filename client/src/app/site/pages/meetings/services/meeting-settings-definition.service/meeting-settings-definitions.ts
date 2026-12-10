@@ -196,7 +196,7 @@ export const meetingSettings: SettingsGroup[] = fillInSettingsDefaults([
                     },
                     {
                         key: `enable_idm_matching`,
-                        label: _(`Activate automatic Identity Mapping`),
+                        label: _(`Activate automatic SSO mapping`),
                         type: `boolean`
                     }
                 ]
