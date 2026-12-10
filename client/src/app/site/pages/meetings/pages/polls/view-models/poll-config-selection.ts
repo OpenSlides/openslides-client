@@ -27,7 +27,11 @@ export class ViewPollConfigSelection extends BasePollConfigViewModel<PollConfigS
 
         switch (this.onehundred_percent_base) {
             case 'no_general':
-                return this.totalVotesNoGeneral;
+                return this.totalVotesWithoutGeneral([`nota`, `empty`]);
+            case 'no_nota':
+                return this.totalVotesWithoutGeneral([`nota`]);
+            case 'no_empty':
+                return this.totalVotesWithoutGeneral([`empty`]);
             case 'valid':
                 return this.validBallots;
             case 'cast':
@@ -59,19 +63,32 @@ export class ViewPollConfigSelection extends BasePollConfigViewModel<PollConfigS
         return total.toNumber();
     }
 
-    public get totalVotesNoGeneral(): number | null {
-        let total = Big(0);
+    private totalVotesWithoutGeneral(skipKeys: string[]): number | null {
         const result = this.parsedResult();
         if (!result) {
             return null;
         }
 
         if (this.strike_out) {
-            return this.validBallots - this.invalidBallots - Big(result.empty || 0).toNumber();
+            if (this.validBallots === null) {
+                return null;
+            }
+
+            let strikeOutTotal = Big(this.validBallots);
+            for (const key of skipKeys) {
+                strikeOutTotal = strikeOutTotal.minus(Big(+result[key] || 0));
+            }
+
+            return strikeOutTotal.toNumber();
         }
 
+        let total = Big(0);
         for (const key of Object.keys(result)) {
-            if ((!isNaN(+key) || isFqid(key) || key.startsWith(`text-`)) && !isNaN(+result[key])) {
+            if (key === `nota` || key === `empty`) {
+                if (!skipKeys.includes(key) && !isNaN(+result[key])) {
+                    total = total.plus(result[key]);
+                }
+            } else if ((!isNaN(+key) || isFqid(key) || key.startsWith(`text-`)) && !isNaN(+result[key])) {
                 total = total.plus(result[key]);
             }
         }
