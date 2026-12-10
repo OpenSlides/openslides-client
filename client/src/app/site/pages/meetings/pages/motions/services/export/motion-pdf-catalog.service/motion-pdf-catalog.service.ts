@@ -183,7 +183,7 @@ export class MotionPdfCatalogService {
                 .map(motion =>
                     this.pdfService.createTocLine({
                         identifier: `${motion.number ? motion.number : ``}`,
-                        title: motion.title,
+                        title: motionDocTitles.get(motion),
                         pageReference: `${motion.id}`
                     })
                 );
