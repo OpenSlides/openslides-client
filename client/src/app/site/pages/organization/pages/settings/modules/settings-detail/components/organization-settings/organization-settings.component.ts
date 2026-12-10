@@ -80,9 +80,45 @@ export class OrganizationSettingsComponent extends BaseComponent {
 
     public onSubmit(): void {
         const { ...payload }: any = this.orgaSettingsForm!.value;
-        payload.saml_attr_mapping = payload.saml_attr_mapping
-            ? JSON.stringify(JSON.parse(payload.saml_attr_mapping as string))
-            : null;
+
+        const saml_attr_json_list = [
+            `title`,
+            `first_name`,
+            `last_name`,
+            `email`,
+            `gender`,
+            `pronoun`,
+            `is_active`,
+            `is_physical_person`,
+            `member_number`
+        ];
+
+        let json_saml_setting = {};
+        let changed_saml_sttr_mapping = false;
+        let saml_is_pristine = true;
+        for (const key of saml_attr_json_list) {
+            if (this.orgaSettingsForm.get(key).dirty) {
+                saml_is_pristine = false;
+                break;
+            }
+        }
+        if (!saml_is_pristine) {
+            for (const key in payload) {
+                if (saml_attr_json_list.includes(key) && payload[key] !== null) {
+                    if (!changed_saml_sttr_mapping) {
+                        changed_saml_sttr_mapping = true;
+                        this.orgaSettingsForm.get(`saml_attr_mapping`).markAsDirty();
+                        json_saml_setting = { ...json_saml_setting, saml_id: `username` };
+                    }
+                    if (payload[key] !== ``) {
+                        json_saml_setting = { ...json_saml_setting, [key]: payload[key] };
+                    }
+                    delete payload[key];
+                }
+            }
+        }
+
+        payload.saml_attr_mapping = json_saml_setting ? JSON.stringify(json_saml_setting as string) : null;
         for (const key of Object.keys(payload)) {
             if (this.orgaSettingsForm.get(key).pristine) {
                 delete payload[key];
@@ -142,6 +178,15 @@ export class OrganizationSettingsComponent extends BaseComponent {
                         ? JSON.stringify(this._currentOrgaSettings.saml_attr_mapping)
                         : this._currentOrgaSettings.saml_attr_mapping
                 ],
+                title: [this._currentOrgaSettings.saml_attr_mapping.title],
+                first_name: [this._currentOrgaSettings.saml_attr_mapping.first_name],
+                last_name: [this._currentOrgaSettings.saml_attr_mapping.last_name],
+                email: [this._currentOrgaSettings.saml_attr_mapping.email],
+                gender: [this._currentOrgaSettings.saml_attr_mapping.gender],
+                pronoun: [this._currentOrgaSettings.saml_attr_mapping.pronoun],
+                is_active: [this._currentOrgaSettings.saml_attr_mapping.is_active],
+                is_physical_person: [this._currentOrgaSettings.saml_attr_mapping.is_physical_person],
+                member_number: [this._currentOrgaSettings.saml_attr_mapping.member_number],
                 saml_metadata_idp: [this._currentOrgaSettings.saml_metadata_idp],
                 saml_metadata_sp: [this._currentOrgaSettings.saml_metadata_sp],
                 saml_private_key: [this._currentOrgaSettings.saml_private_key]
