@@ -328,17 +328,25 @@ export class PollPdfService {
 
         if (config instanceof ViewPollConfigSelection) {
             const selectionResult = config.parsedResult();
+            const excludeNota = config.onehundred_percent_base === 'no_nota';
+            const excludeEmpty = config.onehundred_percent_base === 'no_empty';
             if (config.allow_nota) {
                 rows.push({
                     label: this.translate.instant(config.strike_out ? `General approval` : `General rejection`),
-                    value: this.formatAmountAndPercent(+selectionResult.nota || 0, config.onehundredPercentBaseNum),
+                    value: this.formatAmountAndPercent(
+                        +selectionResult.nota || 0,
+                        excludeNota ? null : config.onehundredPercentBaseNum
+                    ),
                     isSummary: true
                 });
             }
             if (config.poll.allow_empty) {
                 rows.push({
                     label: this.translate.instant(`General abstain`),
-                    value: this.formatAmountAndPercent(+selectionResult.empty || 0, config.onehundredPercentBaseNum),
+                    value: this.formatAmountAndPercent(
+                        +selectionResult.empty || 0,
+                        excludeEmpty ? null : config.onehundredPercentBaseNum
+                    ),
                     isSummary: true
                 });
             }
