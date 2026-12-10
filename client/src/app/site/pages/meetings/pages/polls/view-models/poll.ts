@@ -153,7 +153,7 @@ export class ViewPoll<C extends PollContentObject = any>
             { value: true, displayName: `Single votes` }
         ];
 
-        const configType = collectionFromFqid(this.config_id);
+        const configType = this.config_id ? collectionFromFqid(this.config_id) : null;
         const slideOptions: SlideOptions =
             (this.isNamed || this.isOpen) &&
             (configType === PollConfigApproval.COLLECTION ||
