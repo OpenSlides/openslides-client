@@ -4,6 +4,7 @@ import { Motion } from '@app/domain/models/motions';
 import { PollContentObject, PollState, PollVisibility } from '@app/domain/models/poll';
 import { Poll } from '@app/domain/models/poll/poll';
 import { PollConfigApproval } from '@app/domain/models/poll/poll-config-approval';
+import { PollConfigSelection } from '@app/domain/models/poll/poll-config-selection';
 import { PROJECTIONDEFAULT, ProjectiondefaultValue } from '@app/domain/models/projector/projection-default';
 import { Topic } from '@app/domain/models/topics/topic';
 import { collectionFromFqid } from '@app/infrastructure/utils/transform-functions';
@@ -151,8 +152,13 @@ export class ViewPoll<C extends PollContentObject = any>
             { value: false, displayName: `Standard` },
             { value: true, displayName: `Single votes` }
         ];
+
+        const configType = collectionFromFqid(this.config_id);
         const slideOptions: SlideOptions =
-            this.isNamed || this.isOpen
+            (this.isNamed || this.isOpen) &&
+            (configType === PollConfigApproval.COLLECTION ||
+                (configType === PollConfigSelection.COLLECTION &&
+                    !(this.config as unknown as PollConfigSelection).strike_out))
                 ? [
                       {
                           key: `single_votes`,
