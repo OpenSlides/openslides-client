@@ -1,0 +1,108 @@
+<form [formRoot]="form">
+    @if (!pollStarted() && !hideMethod()) {
+        <div class="margin-bottom-15">
+            <mat-form-field>
+                <mat-label>{{ 'Election method' | translate }}</mat-label>
+                <mat-select [formField]="form.strike_out">
+                    <mat-option [value]="false">{{ 'Approval voting' | translate }}</mat-option>
+                    <mat-option [value]="true">{{ 'Disapproval voting' | translate }}</mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+    }
+
+    <div class="poll-preview-meta-info-form">
+        @if (!pollStarted()) {
+            <div class="info-grid">
+                <mat-form-field>
+                    <mat-label>{{ 'Min amount of votes' | translate }}</mat-label>
+                    <input matInput type="number" [formField]="form.min_options_amount" />
+                    @for (error of form.min_options_amount().errors(); track error) {
+                        <mat-error>{{ error.message | translate }}</mat-error>
+                    }
+                </mat-form-field>
+
+                <mat-form-field>
+                    <mat-label>{{ 'Max amount of votes' | translate }}</mat-label>
+                    <input matInput type="number" [formField]="form.max_options_amount" />
+                    @for (error of form.max_options_amount().errors(); track error) {
+                        <mat-error>{{ error.message | translate }}</mat-error>
+                    }
+                </mat-form-field>
+            </div>
+
+            <div class="margin-bottom-15">
+                <mat-checkbox [formField]="form.allow_empty">
+                    {{ 'General abstain' | translate }}
+                </mat-checkbox>
+
+                <mat-checkbox [formField]="form.allow_nota">
+                    @if (form.strike_out().value()) {
+                        {{ 'General approval' | translate }}
+                    } @else {
+                        {{ 'General rejection' | translate }}
+                    }
+                </mat-checkbox>
+            </div>
+        }
+
+        <div class="margin-bottom-15 info-grid">
+            <mat-form-field>
+                <mat-label>{{ '100% base' | translate }}</mat-label>
+                <mat-select panelClass="percent-base-panel" [formField]="form.onehundred_percent_base">
+                    @for (option of validPercentBases(); track option[0]) {
+                        <mat-option [value]="option[0]">
+                            {{ option[1] | translate }}
+                        </mat-option>
+                    }
+                </mat-select>
+                @for (error of form.onehundred_percent_base().errors(); track error) {
+                    <mat-error>{{ error.message | translate }}</mat-error>
+                }
+            </mat-form-field>
+
+            <mat-form-field>
+                <mat-label>{{ 'Required majority' | translate }}</mat-label>
+                <mat-select panelClass="required-majority-panel" [formField]="form.required_majority">
+                    <mat-option value="no_majority">
+                        {{ 'no_majority' | translateKey: 'poll_required_majority' }}
+                    </mat-option>
+                    <mat-option value="two_third_majority">
+                        {{ 'two_third_majority' | translateKey: 'poll_required_majority' }}
+                    </mat-option>
+                    <mat-option value="absolute_majority">
+                        {{ 'absolute_majority' | translateKey: 'poll_required_majority' }}
+                    </mat-option>
+                    <mat-option value="simple_majority">
+                        {{ 'simple_majority' | translateKey: 'poll_required_majority' }}
+                    </mat-option>
+                </mat-select>
+                @if (form.required_majority().value() === 'absolute_majority') {
+                    <mat-hint
+                        [innerText]="
+                            'Indicates if a majority of more than 50% was reached, dependent on the 100%-base'
+                                | translate
+                        "
+                    ></mat-hint>
+                } @else if (form.required_majority().value() === 'two_third_majority') {
+                    <mat-hint
+                        [innerText]="
+                            'Indicates if a majority of two-thirds or more was reached, dependent on the 100%-base'
+                                | translate
+                        "
+                    ></mat-hint>
+                }
+            </mat-form-field>
+
+            @if (!hideDisplayChart()) {
+                <mat-form-field>
+                    <mat-label>{{ 'Display result as' | translate }}</mat-label>
+                    <mat-select [formField]="form.display_chart">
+                        <mat-option value="table">{{ 'Table' | translate }}</mat-option>
+                        <mat-option value="pie">{{ 'Pie chart' | translate }}</mat-option>
+                    </mat-select>
+                </mat-form-field>
+            }
+        </div>
+    </div>
+</form>

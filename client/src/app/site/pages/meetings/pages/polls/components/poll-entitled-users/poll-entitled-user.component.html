@@ -1,0 +1,66 @@
+<div *osPerms="permission.userCanSee">
+    <os-list
+        [filterProps]="filterProps"
+        [filterService]="filter"
+        [fullScreen]="false"
+        [listObservable]="entitledUsers$"
+        [totalCount]="totalCount()"
+    >
+        <!-- Content -->
+        <div *osScrollingTableCell="'user'; row as entry">
+            <div *osScrollingTableCellLabel>{{ 'Participant' | translate }}</div>
+            @if (entry.meetingUser) {
+                <div>
+                    {{ entry.meetingUser.user.getShortName() }}
+                    <div class="user-subtitle">
+                        <!-- Level and number -->
+                        @if (entry.meetingUser.user.getLevelAndNumber()) {
+                            <div>
+                                {{ entry.meetingUser.user.getLevelAndNumber() }}
+                            </div>
+                        }
+
+                        <!-- TODO: Vote weight
+                            @if (displayVoteWeight) {
+                                <div>{{ 'Vote weight' | translate }}: {{ entry.user.vote_weight() }}</div>
+                            }
+                        -->
+
+                        @if (
+                            entry.ballotUser &&
+                            entry.ballotUser.acting_meeting_user_id &&
+                            entry.ballotUser.acting_meeting_user_id !== entry.ballotUser.represented_meeting_user_id
+                        ) {
+                            <div>
+                                <span>
+                                    ({{ 'represented by' | translate }}
+                                    {{ entry.ballotUser.acting_meeting_user.user?.getShortName() }})
+                                </span>
+                            </div>
+                        }
+                    </div>
+                </div>
+            } @else {
+                <div>
+                    <i>{{ 'Unknown user' | translate }}</i>
+                </div>
+            }
+        </div>
+
+        <div *osScrollingTableCell="'present'; row as entry; config: { width: 24 }">
+            <div *osScrollingTableCellLabel>{{ 'Is present' | translate }}</div>
+            @if (entry.isPresent) {
+                <mat-icon [matTooltip]="'Is present' | translate">how_to_reg</mat-icon>
+            }
+        </div>
+        <div *osScrollingTableCell="'voted'; row as entry; config: { width: 24 }">
+            <div *osScrollingTableCellLabel>{{ 'Voted' | translate }}</div>
+            @if (entry.hasVoted) {
+                <mat-icon [matTooltip]="'Vote submitted' | translate">how_to_vote</mat-icon>
+            }
+        </div>
+    </os-list>
+</div>
+<div *osPerms="permission.userCanSee; complement: true" class="no-can-see-users">
+    <i>{{ 'You are not allowed to see all entitled users.' | translate }}</i>
+</div>

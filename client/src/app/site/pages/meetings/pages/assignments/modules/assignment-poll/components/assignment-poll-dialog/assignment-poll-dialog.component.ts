@@ -1,104 +1,80 @@
-import { ChangeDetectionStrategy, Component, Inject } from '@angular/core';
-import { MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { BaseModel } from '@app/domain/models/base/base-model';
-import {
-    GeneralValueVerbose,
-    GlobalOptionKey,
-    PollMethod,
-    PollPercentBaseVerbose,
-    PollPropertyVerbose,
-    VoteValue
-} from '@app/domain/models/poll';
+import { Component, computed, inject, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDialogModule } from '@angular/material/dialog';
+import { MatTabsModule } from '@angular/material/tabs';
+import { AssignmentRepositoryService } from '@app/gateways/repositories/assignments/assignment-repository.service';
+import { idFromFqid } from '@app/infrastructure/utils/transform-functions';
 import {
     BasePollDialogComponent,
-    OptionsObject
+    PollMethodPayload,
+    PollOptionsPayload
 } from '@app/site/pages/meetings/modules/poll/base/base-poll-dialog.component';
+import { PollEditResultComponent } from '@app/site/pages/meetings/modules/poll/components/poll-edit-result/poll-edit-result.component';
+import { PollFormComponent } from '@app/site/pages/meetings/modules/poll/components/poll-form/poll-form.component';
 import { ViewAssignment } from '@app/site/pages/meetings/pages/assignments';
-import { ViewPoll } from '@app/site/pages/meetings/pages/polls';
-import { debounceTime, distinctUntilChanged } from 'rxjs';
-
-import { AssignmentPollMethodVerbose, AssignmentPollPercentBaseVerbose } from '../../definitions';
-import { AssignmentPollService, UnknownUserLabel } from '../../services/assignment-poll.service';
+import { ActiveMeetingService } from '@app/site/pages/meetings/services/active-meeting.service';
+import { TranslatePipe } from '@ngx-translate/core';
+import { map, switchMap } from 'rxjs';
 
 @Component({
     selector: `os-assignment-poll-dialog`,
     templateUrl: `./assignment-poll-dialog.component.html`,
     styleUrls: [`./assignment-poll-dialog.component.scss`],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [
+        PollEditResultComponent,
+        PollFormComponent,
+        MatDialogModule,
+        MatButtonModule,
+        MatTabsModule,
+        TranslatePipe
+    ]
 })
 export class AssignmentPollDialogComponent extends BasePollDialogComponent {
-    public unknownUserLabel = UnknownUserLabel;
+    private repo = inject(AssignmentRepositoryService);
+    private activeMeetingService = inject(ActiveMeetingService);
 
-    /**
-     * List of accepted special non-numerical values.
-     * See {@link PollService.specialPollVotes}
-     */
-    public specialValues: [number, string][] = [];
+    public optionAmount = this.pollData?.content_object_id
+        ? toSignal(
+              this.repo.getViewModelObservable(idFromFqid(this.pollData.content_object_id)).pipe(
+                  switchMap(a => a.candidates$),
+                  map(c => c?.length)
+              )
+          )
+        : signal(0);
 
-    public generalValueVerbose = GeneralValueVerbose;
-    public PollPropertyVerbose = PollPropertyVerbose;
+    public pollSettings = toSignal(
+        this.activeMeetingService.meetingObservable.pipe(switchMap(m => m.assignment_poll_config$))
+    );
 
-    public AssignmentPollMethodVerbose = AssignmentPollMethodVerbose;
-    public get AssignmentPollPercentBaseVerbose(): Record<string, string> {
-        return this.pollData.isListPoll ? PollPercentBaseVerbose : AssignmentPollPercentBaseVerbose;
-    }
+    public analogPollOptions = computed<{ key: string; title: string }[]>(() => {
+        const assignment = this.pollData?.content_object as ViewAssignment;
 
-    public readonly globalValues: GlobalOptionKey[] = [`global_yes`, `global_no`, `global_abstain`];
-
-    /**
-     * Constructor. Retrieves necessary metadata from the pollService,
-     * injects the poll itself
-     */
-    public constructor(
-        public readonly assignmentPollService: AssignmentPollService,
-        @Inject(MAT_DIALOG_DATA) pollData: ViewPoll
-    ) {
-        super(pollData);
-    }
-
-    public override onBeforeInit(): void {
-        this.subscriptions.push(
-            this.pollForm!.contentForm.valueChanges.pipe(debounceTime(150), distinctUntilChanged()).subscribe(() => {
-                this.triggerUpdate();
-            })
-        );
-    }
-
-    public getOptionAmount(): number {
-        return this._options?.length;
-    }
-
-    public optionIsList(option: OptionsObject): boolean {
-        return !!option.poll_candidate_user_ids?.length;
-    }
-
-    protected getContentObjectsForOptions(): BaseModel[] {
-        if (!this.pollData) {
-            return [];
-        }
-        const contentObject = this.pollData.content_object as ViewAssignment;
-        return contentObject.candidatesAsUsers;
-    }
-
-    protected getAnalogVoteFields(): VoteValue[] {
-        const pollmethod = this.pollForm!.contentForm.get(`pollmethod`)!.value;
-
-        const analogPollValues: VoteValue[] = [];
-
-        if (pollmethod === PollMethod.N) {
-            analogPollValues.push(`N`);
+        const options = [];
+        if (this.pollForm().selectedMethod() === `approval`) {
+            options.push([{ key: `approval`, title: null }]);
         } else {
-            analogPollValues.push(`Y`);
-
-            if (pollmethod !== PollMethod.Y) {
-                analogPollValues.push(`N`);
-            }
-            if ((pollmethod as string).toUpperCase() === PollMethod.YNA) {
-                analogPollValues.push(`A`);
+            for (const option of assignment.candidates) {
+                options.push({ key: `meeting_user/${option.meeting_user_id}`, title: option.getTitle() });
             }
         }
 
-        return analogPollValues;
+        return options;
+    });
+
+    public override methodPayload(): PollMethodPayload {
+        return {
+            method: this.pollForm().selectedMethod(),
+            method_config: this.pollForm().methodConfig()
+        };
+    }
+
+    public override optionsPayload(): PollOptionsPayload {
+        const assignment = this.pollData?.content_object as ViewAssignment;
+        const options = assignment.candidates.map(c => c.meeting_user_id);
+        return {
+            option_type: `meeting_user`,
+            options
+        };
     }
 }
