@@ -45,12 +45,16 @@ export class PollVoteRatingApprovalComponent extends PollVoteBaseComponent<ViewP
             return 0;
         }
 
-        const maxVotes = this.config()?.max_options_amount ?? 1;
-        return maxVotes - this.selectedOptions().size;
+        const maxVotes = this.config()?.max_options_amount;
+        return maxVotes ? maxVotes - this.selectedOptions().size : Infinity;
     });
 
     public selectionInvalid = computed<boolean>(() => {
-        return this.selectedOptions().size === 0;
+        const size = this.selectedOptions().size;
+
+        const maxOptions = this.config()?.max_options_amount;
+        const minOptions = this.config()?.min_options_amount;
+        return size === 0 || (!!maxOptions && size > maxOptions) || (!!minOptions && size < minOptions);
     });
 
     public isSelected(optionId: number, value?: string): boolean {
@@ -73,13 +77,11 @@ export class PollVoteRatingApprovalComponent extends PollVoteBaseComponent<ViewP
             if (value === YES_KEY && this.maxYesReached()) {
                 return;
             }
-            if ((this.config()?.max_options_amount ?? 1) === 1) {
+            const maxAmount = this.config()?.max_options_amount;
+            if (maxAmount === 1) {
                 selected.clear();
-            } else {
-                const maxAmount = this.config()?.max_options_amount ?? 1;
-                if (selected.size >= maxAmount) {
-                    return;
-                }
+            } else if (maxAmount > 1 && selected.size >= maxAmount) {
+                return;
             }
             selected.set(optionId, value);
         }
