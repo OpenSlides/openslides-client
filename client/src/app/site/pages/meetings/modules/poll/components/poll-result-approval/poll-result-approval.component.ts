@@ -163,7 +163,12 @@ export class PollResultApprovalComponent extends PollResultBaseComponent<ViewPol
             return null;
         }
 
-        return this.formatResultDecimal((this.validBallots() / this.config.value().onehundredPercentBaseNum) * 100);
+        const amount = (this.validBallots() / this.config.value().onehundredPercentBaseNum) * 100;
+        if (this.onehundredPercentBase() === `yes_no_abstain` && amount !== 100) {
+            return null;
+        }
+
+        return this.formatResultDecimal(amount);
     });
 
     public invalidBallots = computed<number | null>(() => {
