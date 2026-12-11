@@ -246,6 +246,8 @@ export class OperatorService {
 
     private _shortName = ``;
 
+    private _generation = 0;
+
     // permissions and groupIds are bound to the active meeting.
     // If there is no active meeting, both will be undefined.
     // If groupIds is undefined or [], the default group must be used (given, there is an active meeting).
@@ -303,9 +305,9 @@ export class OperatorService {
             if (meetingId === undefined) {
                 return;
             }
-            if (this._lastActiveMeetingId !== meetingId) {
+            if (this._lastActiveMeetingId !== meetingId || !this.ready) {
                 console.debug(`operator: active meeting id changed from `, this._lastActiveMeetingId, `to`, meetingId);
-                this.setNotReady();
+                this.handleActiveMeetingChange(meetingId);
             }
         });
         this.activeMeetingService.meetingObservable.subscribe(meeting => {
@@ -315,13 +317,7 @@ export class OperatorService {
             const newMeetingId = meeting?.id || null;
             if (this._lastActiveMeetingId !== newMeetingId || !this._ready) {
                 console.debug(`operator: active meeting changed from `, this._lastActiveMeetingId, `to`, newMeetingId);
-                this._lastActiveMeetingId = newMeetingId;
-                this.operatorStateChange(false);
-                const user = this._userSubject.getValue();
-                if (user) {
-                    this.updateUser(user);
-                    this._operatorUpdatedSubject.next();
-                }
+                this.handleActiveMeetingChange(newMeetingId);
             }
         });
         // Specific operator data: The user itself and the groups for permissions.
@@ -414,6 +410,17 @@ export class OperatorService {
 
     public hasCommitteeManagementRights(committee_id: number): boolean {
         return this._CML && !!this._CML[committee_id];
+    }
+
+    private handleActiveMeetingChange(newMeetingId: number | null): void {
+        this.setNotReady();
+        this._lastActiveMeetingId = newMeetingId;
+        this.operatorStateChange(false);
+        const user = this._userSubject.getValue();
+        if (user) {
+            this.updateUser(user);
+            this._operatorUpdatedSubject.next();
+        }
     }
 
     private updateUser(user: ViewUser): void {
@@ -513,6 +520,7 @@ export class OperatorService {
     // - changed user
     // Results in the operator not being ready until all necessary data is there.
     private async operatorStateChange(reopenConnection: boolean): Promise<void> {
+        const generation = ++this._generation;
         this.setNotReady();
 
         if (this._currentOperatorDataSubscription && reopenConnection) {
@@ -520,23 +528,13 @@ export class OperatorService {
             this._currentOperatorDataSubscription = null;
         }
 
-        if (this._hasOperatorDataSubscriptionInitiated) {
-            this._hasOperatorDataSubscriptionInitiated = false;
-        }
-
         await this.lifecycle.booted;
 
-        // Prevent races:
-        // There are multiple reasons of calling this function on startup.
-        // We wait for the booted deferred above. The first executer should win,
-        // so this lines block another promises for waiting. This results in the code
-        // below the guard to be executed onces.
-        if (this._hasOperatorDataSubscriptionInitiated) {
+        if (generation !== this._generation) {
+            // in this case a newer state is suspected
             return;
         }
-        this._hasOperatorDataSubscriptionInitiated = true;
 
-        let operatorRequest: SimplifiedModelRequest<ViewUser> | null = null;
         if (this.activeMeetingId) {
             // Prevent races, too:
             // Since this will execute multiple times at startup, but we have to wait for
@@ -545,7 +543,11 @@ export class OperatorService {
             // operator-requests will fire.
             await this.activeMeetingService.ensureActiveMeetingIsAvailable();
         }
-        operatorRequest = this.getOperatorRequestWithoutActiveMeeting();
+        if (generation !== this._generation) {
+            // in this case a newer state is suspected
+            return;
+        }
+        const operatorRequest: SimplifiedModelRequest<ViewUser> | null = this.getOperatorRequestWithoutActiveMeeting();
 
         if (operatorRequest && !this._currentOperatorDataSubscription) {
             // Do not wait for the subscription to be done...
