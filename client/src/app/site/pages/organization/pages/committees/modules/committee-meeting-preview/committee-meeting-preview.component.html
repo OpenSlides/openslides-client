@@ -14,17 +14,17 @@
                     <mat-icon [matTooltip]="'Closed' | translate">lock</mat-icon>
                 </div>
             }
-            @if (meeting.enable_idm_matching) {
-                <div class="template-indicator">
-                    <mat-icon [matTooltip]="'IdM Active' | translate">fingerprint</mat-icon>
-                </div>
-            }
             {{ title }}
         </mat-card-title>
 
         <span class="committee-card-menu align-right">
             @if (meeting.isArchived) {
                 <mat-label class="archived-label">{{ 'Archived' | translate }}</mat-label>
+            }
+            @if (meeting.enable_idm_matching) {
+                <div class="template-indicator">
+                    <mat-icon [matTooltip]="'IdM Active' | translate">fingerprint</mat-icon>
+                </div>
             }
             <ng-container *osCmlPerms="CML.can_manage; committeeId: committee.id">
                 @if (isTemplateMeeting) {
