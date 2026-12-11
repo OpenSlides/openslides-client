@@ -81,7 +81,7 @@ export class OrganizationSettingsComponent extends BaseComponent {
     public onSubmit(): void {
         const { ...payload }: any = this.orgaSettingsForm!.value;
 
-        const saml_attr_json_list = [
+        const samlAttrJsonList = [
             `title`,
             `first_name`,
             `last_name`,
@@ -93,32 +93,32 @@ export class OrganizationSettingsComponent extends BaseComponent {
             `member_number`
         ];
 
-        let json_saml_setting = {};
-        let changed_saml_sttr_mapping = false;
-        let saml_is_pristine = true;
-        for (const key of saml_attr_json_list) {
+        let jsonSamlSetting = {};
+        let changedAttrMapping = false;
+        let isIdmPristine = true;
+        for (const key of samlAttrJsonList) {
             if (this.orgaSettingsForm.get(key).dirty) {
-                saml_is_pristine = false;
+                isIdmPristine = false;
                 break;
             }
         }
-        if (!saml_is_pristine) {
+        if (!isIdmPristine) {
             for (const key in payload) {
-                if (saml_attr_json_list.includes(key) && payload[key] !== null) {
-                    if (!changed_saml_sttr_mapping) {
-                        changed_saml_sttr_mapping = true;
+                if (samlAttrJsonList.includes(key) && payload[key] !== null) {
+                    if (!changedAttrMapping) {
+                        changedAttrMapping = true;
                         this.orgaSettingsForm.get(`saml_attr_mapping`).markAsDirty();
-                        json_saml_setting = { ...json_saml_setting, saml_id: `username` };
+                        jsonSamlSetting = { ...jsonSamlSetting, saml_id: `username` };
                     }
                     if (payload[key] !== ``) {
-                        json_saml_setting = { ...json_saml_setting, [key]: payload[key] };
+                        jsonSamlSetting = { ...jsonSamlSetting, [key]: payload[key] };
                     }
                     delete payload[key];
                 }
             }
         }
 
-        payload.saml_attr_mapping = json_saml_setting ? JSON.stringify(json_saml_setting as string) : null;
+        payload.saml_attr_mapping = jsonSamlSetting ? JSON.stringify(jsonSamlSetting as string) : null;
         for (const key of Object.keys(payload)) {
             if (this.orgaSettingsForm.get(key).pristine) {
                 delete payload[key];
