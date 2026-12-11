@@ -67,7 +67,7 @@
                     <ul class="content-list expandable-list" [class.expanded]="forwardingExpanded">
                         @for (
                             forwarding of sortCommitteesByName(committee.forward_to_committee_ids);
-                            track forwarding
+                            track forwarding.id
                         ) {
                             <li>
                                 @if (canAccessCommittee(forwarding)) {
@@ -103,7 +103,7 @@
                     <ul class="content-list expandable-list" [class.expanded]="receiveExpanded">
                         @for (
                             receive of sortCommitteesByName(committee.receive_forwardings_from_committee_ids);
-                            track receive
+                            track receive.id
                         ) {
                             <li>
                                 @if (canAccessCommittee(receive)) {
@@ -257,7 +257,7 @@
                                         </mat-card-content>
                                     </mat-card>
                                 }
-                                @for (meeting of getMeetingsSorted(committee); track meeting) {
+                                @for (meeting of getMeetingsSorted(committee); track meeting.id) {
                                     <os-committee-meeting-preview
                                         class="meeting-preview-card"
                                         [committee]="committee"

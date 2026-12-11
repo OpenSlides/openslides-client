@@ -1,4 +1,4 @@
-@for (item of shortenedList; track item; let isLast = $last) {
+@for (item of shortenedList; track $index; let isLast = $last) {
     <span>
         @if (templateRef) {
             <span>
