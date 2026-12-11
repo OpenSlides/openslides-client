@@ -80,9 +80,17 @@ export class OrganizationSettingsComponent extends BaseComponent {
 
     public onSubmit(): void {
         const { ...payload }: any = this.orgaSettingsForm!.value;
+
+        for (const key in payload.saml_attr_mapping) {
+            if (payload.saml_attr_mapping[key] === ``) {
+                delete payload.saml_attr_mapping[key];
+            }
+        }
+
         payload.saml_attr_mapping = payload.saml_attr_mapping
-            ? JSON.stringify(JSON.parse(payload.saml_attr_mapping as string))
+            ? JSON.stringify(payload.saml_attr_mapping as string)
             : null;
+
         for (const key of Object.keys(payload)) {
             if (this.orgaSettingsForm.get(key).pristine) {
                 delete payload[key];
@@ -136,12 +144,18 @@ export class OrganizationSettingsComponent extends BaseComponent {
                 idm_identity_key: [this._currentOrgaSettings.idm_identity_key],
                 idm_committee_management_key: [this._currentOrgaSettings.idm_committee_management_key],
                 idm_organization_management_key: [this._currentOrgaSettings.idm_organization_management_key],
-                saml_attr_mapping: [
-                    this._currentOrgaSettings.saml_attr_mapping &&
-                    typeof this._currentOrgaSettings.saml_attr_mapping !== `string`
-                        ? JSON.stringify(this._currentOrgaSettings.saml_attr_mapping)
-                        : this._currentOrgaSettings.saml_attr_mapping
-                ],
+                saml_attr_mapping: this.formBuilder.group({
+                    saml_id: [`username`],
+                    title: [this._currentOrgaSettings.saml_attr_mapping?.title],
+                    first_name: [this._currentOrgaSettings.saml_attr_mapping?.first_name],
+                    last_name: [this._currentOrgaSettings.saml_attr_mapping?.last_name],
+                    email: [this._currentOrgaSettings.saml_attr_mapping?.email],
+                    gender: [this._currentOrgaSettings.saml_attr_mapping?.gender],
+                    pronoun: [this._currentOrgaSettings.saml_attr_mapping?.pronoun],
+                    is_active: [this._currentOrgaSettings.saml_attr_mapping?.is_active],
+                    is_physical_person: [this._currentOrgaSettings.saml_attr_mapping?.is_physical_person],
+                    member_number: [this._currentOrgaSettings.saml_attr_mapping?.member_number]
+                }),
                 saml_metadata_idp: [this._currentOrgaSettings.saml_metadata_idp],
                 saml_metadata_sp: [this._currentOrgaSettings.saml_metadata_sp],
                 saml_private_key: [this._currentOrgaSettings.saml_private_key]
