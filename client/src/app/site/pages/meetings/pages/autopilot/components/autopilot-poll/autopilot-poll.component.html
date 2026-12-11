@@ -43,17 +43,21 @@
             <div class="text-center">
                 {{ 'You are not part of the meeting' | translate }}
             </div>
+        } @else if (!user().isPresentInMeeting() && voteDelegationEnabled()) {
+            <div class="text-center">
+                {{ 'You have to be present to vote.' | translate }}
+            </div>
         } @else {
             <os-poll-vote [poll]="poll()" [user]="user()"></os-poll-vote>
-        }
 
-        <!-- Delegations -->
-        @if (user().isPresentInMeeting() && voteDelegationEnabled()) {
-            @for (delegation of delegations(); track delegation.id) {
-                <div class="poll-vote-delegation">
-                    <mat-divider></mat-divider>
-                    <os-poll-vote [poll]="poll()" [user]="delegation"></os-poll-vote>
-                </div>
+            <!-- Delegations -->
+            @if (voteDelegationEnabled()) {
+                @for (delegation of delegations(); track delegation.id) {
+                    <div class="poll-vote-delegation">
+                        <mat-divider></mat-divider>
+                        <os-poll-vote [poll]="poll()" [user]="delegation"></os-poll-vote>
+                    </div>
+                }
             }
         }
     }
