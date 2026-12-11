@@ -63,12 +63,9 @@
             </div>
             <!-- identity_key -->
             @if (committee.identity_key) {
-                <div class="committee-description">
-                    <div>
-                        <b>{{ 'Committee Key' | translate }}</b>
-                    </div>
+                <os-committee-meta-info icon="fingerprint" [title]="'Committee Key' | translate">
                     <div>{{ committee.identity_key }}</div>
-                </div>
+                </os-committee-meta-info>
             }
             <!-- forward motions to -->
             @if (committee.forward_to_committee_ids?.length > 0 && isOrgaAdmin()) {

@@ -61,6 +61,10 @@ export class MeetingControllerService extends BaseController<ViewMeeting, Meetin
         return this.repo.unarchive(...meetings);
     }
 
+    public setIdmSetting(payload: any, ...meetings: ViewMeeting[]): Promise<void> {
+        return this.repo.setIdmSetting(payload, ...meetings);
+    }
+
     public deleteAllSpeakersOfAllListsOfSpeakersIn(meetingId: Id): Promise<void> {
         return this.repo.deleteAllSpeakersOfAllListsOfSpeakersIn(meetingId);
     }
