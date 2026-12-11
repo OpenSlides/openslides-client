@@ -120,6 +120,13 @@ export class MediaUploadContentComponent extends BaseUiComponent implements OnIn
         file.title = newTitle;
     }
 
+    public getFileName(file: FileData): string[] {
+        const name = file.mediafile.name;
+        const lastDot = name.lastIndexOf('.');
+
+        return [lastDot > 0 ? name.substring(0, lastDot) : name, lastDot > 0 ? name.substring(lastDot + 1) : ''];
+    }
+
     public uploadSucceeded(uploadedIds: Id[]): void {
         this.uploadSuccessEvent.emit({ uploadedIds, parentId: this.directoryId });
     }

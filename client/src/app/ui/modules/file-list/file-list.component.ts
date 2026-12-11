@@ -326,13 +326,52 @@ export class FileListComponent extends BaseUiComponent implements OnInit, OnDest
 
     public onEditFile(file: ViewMediafile, template: TemplateRef<any>): void {
         const mediafile: ViewMediafile | ViewMeetingMediafile = file;
+        const [title, extension] = this.getFileName(mediafile);
+        file.title = title;
         this.beforeEditing.emit({ file });
-        this.fileEditForm = this.fb.group({ title: [mediafile.title, Validators.required] });
+        this.fileEditForm = this.fb.group({ title: [title, Validators.required] });
         const useTemplate = this.editFolderTemplate ?? template;
         this.dialog
             .open(useTemplate, infoDialogSettings)
             .afterClosed()
-            .subscribe(result => this.saved.emit({ update: result }));
+            .subscribe(result => {
+                if (!result) {
+                    file.title = `${title}.${extension}`;
+                    return;
+                }
+                const isTitleEqual = result.title !== title;
+                const areGroupsEqual = this.areEqual(result.access_group_ids, file.inherited_access_group_ids);
+                if (!isTitleEqual && areGroupsEqual) {
+                    file.title = `${title}.${extension}`;
+                    return;
+                }
+                const updatedTitle = `${result.title}.${extension}`;
+                file.title = updatedTitle;
+                file.filename = updatedTitle;
+                this.saved.emit({
+                    update: {
+                        ...result,
+                        title: updatedTitle,
+                        filename: updatedTitle,
+                        access_group_ids: result.access_group_ids
+                    }
+                });
+            });
+    }
+
+    private getFileName(file: ViewMediafile): string[] {
+        const name = file.title;
+        const lastDot = name.lastIndexOf('.');
+        return [lastDot > 0 ? name.substring(0, lastDot) : name, lastDot > 0 ? name.substring(lastDot + 1) : ''];
+    }
+
+    private areEqual(first: number[], second: number[]): boolean {
+        if (first?.length !== second?.length) {
+            return false;
+        }
+        const sortedFirst = [...first].sort((a, b) => a - b);
+        const sortedSecond = [...second].sort((a, b) => a - b);
+        return sortedFirst.every((id, index) => id === sortedSecond[index]);
     }
 
     public onDelete(file: ViewMediafile): void {
