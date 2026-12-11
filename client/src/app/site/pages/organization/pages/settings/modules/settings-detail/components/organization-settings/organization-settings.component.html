@@ -212,6 +212,58 @@
                             <input formControlName="saml_login_button_text" matInput />
                         </mat-form-field>
                     </section>
+                    <!-- JSON source attribute -->
+                    <section>
+                        <mat-card class="os-card os-mat-card-header" formGroupName="saml_attr_mapping">
+                            <div class="title-container">
+                                <mat-card-header class="background-accent mapper-header">
+                                    <div class="title-container">
+                                        <mat-card-title>
+                                            <span>{{ 'Attribute mapping' | translate }}</span>
+                                        </mat-card-title>
+                                    </div>
+                                </mat-card-header>
+                            </div>
+                            <mat-card-content>
+                                <mat-form-field>
+                                    <mat-label>{{ 'Title' | translate }}</mat-label>
+                                    <input formControlName="title" matInput />
+                                </mat-form-field>
+                                <mat-form-field>
+                                    <mat-label>{{ 'First name' | translate }}</mat-label>
+                                    <input formControlName="first_name" matInput />
+                                </mat-form-field>
+                                <mat-form-field>
+                                    <mat-label>{{ 'Last name' | translate }}</mat-label>
+                                    <input formControlName="last_name" matInput />
+                                </mat-form-field>
+                                <mat-form-field>
+                                    <mat-label>{{ 'E-mail' | translate }}</mat-label>
+                                    <input formControlName="email" matInput />
+                                </mat-form-field>
+                                <mat-form-field>
+                                    <mat-label>{{ 'Gender' | translate }}</mat-label>
+                                    <input formControlName="gender" matInput />
+                                </mat-form-field>
+                                <mat-form-field>
+                                    <mat-label>{{ 'Pronoun' | translate }}</mat-label>
+                                    <input formControlName="pronoun" matInput />
+                                </mat-form-field>
+                                <mat-form-field>
+                                    <mat-label>{{ 'Is active' | translate }}</mat-label>
+                                    <input formControlName="is_active" matInput />
+                                </mat-form-field>
+                                <mat-form-field>
+                                    <mat-label>{{ 'Is physical person' | translate }}</mat-label>
+                                    <input formControlName="is_physical_person" matInput />
+                                </mat-form-field>
+                                <mat-form-field>
+                                    <mat-label>{{ 'Member number' | translate }}</mat-label>
+                                    <input formControlName="member_number" matInput />
+                                </mat-form-field>
+                            </mat-card-content>
+                        </mat-card>
+                    </section>
                     <section>
                         <os-identity-mapper />
                     </section>
