@@ -1,19 +1,24 @@
+import '@videojs/html/live-video/player';
+import '@videojs/html/live-video/scaffold-skin';
+import '@videojs/html/media/hlsjs-video';
+
 import {
     AfterViewInit,
-    ChangeDetectionStrategy,
     ChangeDetectorRef,
     Component,
+    CUSTOM_ELEMENTS_SCHEMA,
     ElementRef,
     EventEmitter,
     Input,
     OnDestroy,
     Output,
-    viewChild,
-    ViewEncapsulation
+    viewChild
 } from '@angular/core';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { MeetingSettingsService } from '@app/site/pages/meetings/services/meeting-settings.service';
 import { OpenSlidesStatusService } from '@app/site/services/openslides-status.service';
-import { _ } from '@ngx-translate/core';
+import { PipesModule } from '@app/ui/pipes';
+import { _, TranslatePipe } from '@ngx-translate/core';
 import { catchError, firstValueFrom, map, of } from 'rxjs';
 import { ajax, AjaxResponse } from 'rxjs/ajax';
 
@@ -33,13 +38,9 @@ enum Player {
 @Component({
     selector: `os-video-player`,
     templateUrl: `./video-player.component.html`,
-    styleUrls: [
-        `./video-player.component.scss`,
-        `../../../../../../../../../../../node_modules/video.js/dist/video-js.css`
-    ],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    encapsulation: ViewEncapsulation.None,
-    standalone: false
+    styleUrls: [`./video-player.component.scss`],
+    schemas: [CUSTOM_ELEMENTS_SCHEMA],
+    imports: [TranslatePipe, PipesModule, MatTooltipModule]
 })
 export class VideoPlayerComponent implements AfterViewInit, OnDestroy {
     private vjsPlayerElementRef = viewChild<ElementRef>(`vjs`);
@@ -264,21 +265,6 @@ export class VideoPlayerComponent implements AfterViewInit, OnDestroy {
 
     private async initVjs(): Promise<void> {
         await this.isUrlReachable();
-        if (!this.vjsPlayer && this.usingVjs && this.vjsPlayerElementRef) {
-            const videojs = (await import(`video.js`)).default;
-            const vjsEl = this.vjsPlayerElementRef().nativeElement;
-            if (!vjsEl?.isConnected) {
-                return;
-            }
-            this.vjsPlayer = videojs(vjsEl, {
-                textTrackSettings: { persistTextTrackSettings: false },
-                fluid: true,
-                autoplay: `any`,
-                liveui: true,
-                poster: this.posterUrl
-            });
-        }
-        this.playVjsVideo();
     }
 
     private playVjsVideo(): void {

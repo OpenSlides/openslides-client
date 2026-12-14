@@ -31,11 +31,11 @@ const EXPORTS = [InteractionContainerComponent];
         CallComponent,
         ApplauseParticleDisplayComponent,
         CallDialogComponent,
-        ProgressComponent,
-        VideoPlayerComponent
+        ProgressComponent
     ],
     imports: [
         CommonModule,
+        VideoPlayerComponent,
         MatProgressSpinnerModule,
         MatDividerModule,
         MatTooltipModule,
