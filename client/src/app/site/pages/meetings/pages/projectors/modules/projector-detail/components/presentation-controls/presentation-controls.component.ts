@@ -51,7 +51,7 @@ export class PresentationControlsComponent {
      * @returns the currently used page number (1 in case of unnumbered elements)
      */
     public getPage(projection: ViewProjection): number {
-        return projection.options[`page`] || 1;
+        return projection.options?.[`page`] || 1;
     }
 
     /**
