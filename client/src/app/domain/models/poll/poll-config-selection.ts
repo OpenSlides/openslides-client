@@ -3,7 +3,7 @@ import { PollRequiredMajority } from '.';
 import { BasePollConfigModel } from './base-poll-config';
 import { BaseOnehundredPercentBase } from './poll-config-types';
 
-export type SelectionOnehundredPercentBase = BaseOnehundredPercentBase | `no_general`;
+export type SelectionOnehundredPercentBase = BaseOnehundredPercentBase | `no_general` | `no_nota` | `no_empty`;
 export type SelectionRequiredMajority = PollRequiredMajority | `simple_majority`;
 
 export class PollConfigSelection extends BasePollConfigModel<PollConfigSelection> {

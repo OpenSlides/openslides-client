@@ -178,6 +178,8 @@ export class PollResultSelectionComponent extends PollResultBaseComponent<
         if (
             !this.config.value().onehundredPercentBaseNum ||
             this.config.value().onehundred_percent_base === 'no_general' ||
+            this.config.value().onehundred_percent_base === 'no_nota' ||
+            this.config.value().onehundred_percent_base === 'no_empty' ||
             this.config.value().onehundred_percent_base === 'cast' ||
             this.validBallots() === null
         ) {
@@ -260,7 +262,8 @@ export class PollResultSelectionComponent extends PollResultBaseComponent<
         if (
             !this.config.value().onehundredPercentBaseNum ||
             this.generalAbstain() === null ||
-            this.config.value().onehundred_percent_base === 'no_general'
+            this.config.value().onehundred_percent_base === 'no_general' ||
+            this.config.value().onehundred_percent_base === 'no_empty'
         ) {
             return null;
         }
@@ -280,7 +283,8 @@ export class PollResultSelectionComponent extends PollResultBaseComponent<
         if (
             !this.config.value().onehundredPercentBaseNum ||
             this.nota() === null ||
-            this.config.value().onehundred_percent_base === 'no_general'
+            this.config.value().onehundred_percent_base === 'no_general' ||
+            this.config.value().onehundred_percent_base === 'no_nota'
         ) {
             return null;
         }
