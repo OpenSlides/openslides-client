@@ -32,7 +32,15 @@ export const getOrganizationSubscriptionConfig: SubscriptionConfigGenerator = ()
         additionalFields: [`committee_ids`, `organization_tag_ids`],
         follow: [
             { idField: `mediafile_ids`, fieldset: `organizationDetail` },
-            { idField: `theme_id`, fieldset: DEFAULT_FIELDSET }
+            { idField: `theme_id`, fieldset: DEFAULT_FIELDSET },
+            {
+                idField: `idm_mapper_ids`,
+                fieldset: DEFAULT_FIELDSET,
+                follow: [
+                    { idField: `condition_ids`, fieldset: DEFAULT_FIELDSET },
+                    { idField: `mapping_ids`, fieldset: DEFAULT_FIELDSET }
+                ]
+            }
         ]
     },
     subscriptionName: ORGANIZATION_SUBSCRIPTION

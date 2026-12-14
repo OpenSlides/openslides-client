@@ -195,17 +195,17 @@
                 </div>
             </mat-card-content>
         </mat-card>
-        <mat-card *osOmlPerms="OML.superadmin" class="os-card margin-bottom-60">
+        <mat-card class="os-card margin-bottom-60">
             <mat-card-content>
                 <div class="saml-settings-form">
                     <h2>{{ 'Single Sign-On settings' | translate }}</h2>
-                    <!-- sso enabled -->
-                    <section>
+                    <!-- IdM enabled -->
+                    <section *osOmlPerms="OML.superadmin">
                         <mat-checkbox formControlName="saml_enabled">
                             {{ 'Enable SSO via SAML' | translate }}
                         </mat-checkbox>
                     </section>
-                    <!-- SSO login button text -->
+                    <!-- IdM login button text -->
                     <section>
                         <mat-form-field>
                             <mat-label>{{ 'Login button text' | translate }}</mat-label>
@@ -214,32 +214,91 @@
                     </section>
                     <!-- JSON source attribute -->
                     <section>
-                        <mat-form-field subscriptSizing="dynamic">
-                            <mat-label>{{ 'Attribute mapping (JSON)' | translate }}</mat-label>
-                            <textarea formControlName="saml_attr_mapping" matInput [rows]="ssoConfigRows"></textarea>
-                            <mat-hint>
-                                {{
-                                    'Use JSON key:value structure (key = OpenSlides attribute name, value = IdP attribute
-                            name).' | translate
-                                }}
-                            </mat-hint>
+                        <mat-card class="os-card os-mat-card-header" formGroupName="saml_attr_mapping">
+                            <div class="title-container">
+                                <mat-card-header class="background-accent mapper-header">
+                                    <div class="title-container">
+                                        <mat-card-title>
+                                            <span>{{ 'Attribute mapping' | translate }}</span>
+                                        </mat-card-title>
+                                    </div>
+                                </mat-card-header>
+                            </div>
+                            <mat-card-content>
+                                <mat-form-field>
+                                    <mat-label>{{ 'Title' | translate }}</mat-label>
+                                    <input formControlName="title" matInput />
+                                </mat-form-field>
+                                <mat-form-field>
+                                    <mat-label>{{ 'First name' | translate }}</mat-label>
+                                    <input formControlName="first_name" matInput />
+                                </mat-form-field>
+                                <mat-form-field>
+                                    <mat-label>{{ 'Last name' | translate }}</mat-label>
+                                    <input formControlName="last_name" matInput />
+                                </mat-form-field>
+                                <mat-form-field>
+                                    <mat-label>{{ 'E-mail' | translate }}</mat-label>
+                                    <input formControlName="email" matInput />
+                                </mat-form-field>
+                                <mat-form-field>
+                                    <mat-label>{{ 'Gender' | translate }}</mat-label>
+                                    <input formControlName="gender" matInput />
+                                </mat-form-field>
+                                <mat-form-field>
+                                    <mat-label>{{ 'Pronoun' | translate }}</mat-label>
+                                    <input formControlName="pronoun" matInput />
+                                </mat-form-field>
+                                <mat-form-field>
+                                    <mat-label>{{ 'Is active' | translate }}</mat-label>
+                                    <input formControlName="is_active" matInput />
+                                </mat-form-field>
+                                <mat-form-field>
+                                    <mat-label>{{ 'Is physical person' | translate }}</mat-label>
+                                    <input formControlName="is_physical_person" matInput />
+                                </mat-form-field>
+                                <mat-form-field>
+                                    <mat-label>{{ 'Member number' | translate }}</mat-label>
+                                    <input formControlName="member_number" matInput />
+                                </mat-form-field>
+                            </mat-card-content>
+                        </mat-card>
+                    </section>
+                    <section>
+                        <os-identity-mapper />
+                    </section>
+                    <section>
+                        <mat-form-field>
+                            <mat-label>{{ 'Committee mapping attribute' | translate }}</mat-label>
+                            <input formControlName="idm_identity_key" matInput />
                         </mat-form-field>
                     </section>
-                    <!-- SSO login button text -->
+                    <section>
+                        <mat-form-field>
+                            <mat-label>{{ 'Committee admin mapping attribute' | translate }}</mat-label>
+                            <input formControlName="idm_committee_management_key" matInput />
+                        </mat-form-field>
+                    </section>
+                    <section>
+                        <mat-form-field>
+                            <mat-label>
+                                {{ 'Organizationadmin or accountadmin mapping attribute' | translate }}
+                            </mat-label>
+                            <input formControlName="idm_organization_management_key" matInput />
+                        </mat-form-field>
+                    </section>
                     <section>
                         <mat-form-field>
                             <mat-label>{{ 'Metadata of Identity Provider (IdP)' | translate }}</mat-label>
                             <textarea formControlName="saml_metadata_idp" matInput wrap="hard" [rows]="6"></textarea>
                         </mat-form-field>
                     </section>
-                    <!-- SSO login button text -->
                     <section>
                         <mat-form-field>
                             <mat-label>{{ 'Metadata of Service Provider (SP)' | translate }}</mat-label>
                             <textarea formControlName="saml_metadata_sp" matInput wrap="hard" [rows]="6"></textarea>
                         </mat-form-field>
                     </section>
-                    <!-- SSO login button text -->
                     <section>
                         <mat-form-field>
                             <mat-label>{{ 'Private key of Service Provider (SP)' | translate }}</mat-label>
