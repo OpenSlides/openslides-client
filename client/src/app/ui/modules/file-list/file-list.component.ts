@@ -347,12 +347,10 @@ export class FileListComponent extends BaseUiComponent implements OnInit, OnDest
                 }
                 const updatedTitle = `${result.title}.${extension}`;
                 file.title = updatedTitle;
-                file.filename = updatedTitle;
                 this.saved.emit({
                     update: {
                         ...result,
                         title: updatedTitle,
-                        filename: updatedTitle,
                         access_group_ids: result.access_group_ids
                     }
                 });
