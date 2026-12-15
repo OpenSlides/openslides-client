@@ -17,5 +17,5 @@ export class PollConfigRatingApprovalRepositoryService extends BaseMeetingRelate
         `Rating approval poll config`;
 
     public getVerboseName = (plural = false): string =>
-        this.translate.instant(plural ? `Rating approval poll configs` : `Rating approval poll config`);
+        plural ? `Rating approval poll configs` : `Rating approval poll config`;
 }

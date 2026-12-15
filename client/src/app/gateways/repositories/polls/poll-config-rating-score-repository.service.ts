@@ -16,5 +16,5 @@ export class PollConfigRatingScoreRepositoryService extends BaseMeetingRelatedRe
     public getTitle = (_viewPollConfigRatingScore: ViewPollConfigRatingScore): string => `Rating score poll config`;
 
     public getVerboseName = (plural = false): string =>
-        this.translate.instant(plural ? `Rating score poll configs` : `Rating score poll config`);
+        plural ? `Rating score poll configs` : `Rating score poll config`;
 }

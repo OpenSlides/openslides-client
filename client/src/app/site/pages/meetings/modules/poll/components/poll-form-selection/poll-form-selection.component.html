@@ -1,16 +1,4 @@
 <form [formRoot]="form">
-    @if (!pollStarted() && !hideMethod()) {
-        <div class="margin-bottom-15">
-            <mat-form-field>
-                <mat-label>{{ 'Election method' | translate }}</mat-label>
-                <mat-select [formField]="form.strike_out">
-                    <mat-option [value]="false">{{ 'Approval voting' | translate }}</mat-option>
-                    <mat-option [value]="true">{{ 'Disapproval voting' | translate }}</mat-option>
-                </mat-select>
-            </mat-form-field>
-        </div>
-    }
-
     <div class="poll-preview-meta-info-form">
         @if (!pollStarted()) {
             <div class="info-grid">
@@ -81,14 +69,14 @@
                     @if (form.required_majority().value() === 'absolute_majority') {
                         <mat-hint
                             [innerText]="
-                                'Indicates if a majority of more than 50% was reached, dependent on the 100%-base'
+                                'Indicates if a majority of more than 50% was reached, dependent on the 100%-base.'
                                     | translate
                             "
                         ></mat-hint>
                     } @else if (form.required_majority().value() === 'two_third_majority') {
                         <mat-hint
                             [innerText]="
-                                'Indicates if a majority of two-thirds or more was reached, dependent on the 100%-base'
+                                'Indicates if a majority of two-thirds or more was reached, dependent on the 100%-base.'
                                     | translate
                             "
                         ></mat-hint>

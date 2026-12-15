@@ -89,7 +89,7 @@
     @if (showAbstain()) {
         <div class="option">
             <mat-form-field class="option-amount">
-                <mat-label>{{ 'Global abstain' | translate }}</mat-label>
+                <mat-label>{{ 'General abstain' | translate }}</mat-label>
                 <input matInput type="number" [formField]="resultForm.empty" />
                 @for (error of resultForm.empty().errors(); track error) {
                     <mat-error>{{ error.message | translate }}</mat-error>
@@ -118,7 +118,7 @@
 
     <div class="option">
         <mat-form-field class="option-amount">
-            <mat-label>{{ 'Valid votes' | translate }}</mat-label>
+            <mat-label>{{ 'Valid ballots' | translate }}</mat-label>
             <input matInput type="number" [formField]="resultForm.valid" />
             @for (error of resultForm.valid().errors(); track error) {
                 <mat-error>{{ error.message | translate }}</mat-error>
@@ -128,7 +128,7 @@
 
     <div class="option">
         <mat-form-field class="option-amount">
-            <mat-label>{{ 'Invalid votes' | translate }}</mat-label>
+            <mat-label>{{ 'Invalid ballots' | translate }}</mat-label>
             <input matInput type="number" [formField]="resultForm.invalid" />
             @for (error of resultForm.invalid().errors(); track error) {
                 <mat-error>{{ error.message | translate }}</mat-error>
@@ -138,7 +138,7 @@
 
     <div class="option">
         <mat-form-field class="option-amount">
-            <mat-label>{{ 'Total ballots' | translate }}</mat-label>
+            <mat-label>{{ 'Cast ballots' | translate }}</mat-label>
             <input matInput type="number" [formField]="resultForm.total_ballots" />
             @for (error of resultForm.total_ballots().errors(); track error) {
                 <mat-error>{{ error.message | translate }}</mat-error>
@@ -148,7 +148,7 @@
             <button
                 matIconButton
                 type="button"
-                [attr.aria-label]="'Update total ballots' | translate"
+                [attr.aria-label]="'Sum the cast ballots' | translate"
                 (click)="updateTotalBallots()"
             >
                 <mat-icon>functions</mat-icon>

@@ -16,8 +16,8 @@ export const VoteValueVerbose = {
 };
 
 export const GeneralValueVerbose = {
-    votesvalid: `Valid votes`,
-    votesinvalid: `Invalid votes`,
+    votesvalid: `Valid ballots`,
+    votesinvalid: `Invalid ballots`,
     votescast: `Total votes cast`,
     votesno: `Votes No`,
     votesabstain: `Votes abstain`

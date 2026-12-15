@@ -82,7 +82,7 @@
         @if (validBallots() !== null) {
             <tr>
                 <td></td>
-                <td>{{ 'Valid votes' | translate }}</td>
+                <td>{{ 'Valid ballots' | translate }}</td>
                 <td></td>
                 <ng-container
                     [ngTemplateOutlet]="resultCol"
@@ -127,7 +127,7 @@
         @if (invalidBallots() !== null) {
             <tr>
                 <td></td>
-                <td>{{ 'Invalid votes' | translate }}</td>
+                <td>{{ 'Invalid ballots' | translate }}</td>
                 <td></td>
                 <ng-container
                     [ngTemplateOutlet]="resultCol"
@@ -142,7 +142,7 @@
         @if (castedBallots() !== null) {
             <tr>
                 <td></td>
-                <td>{{ 'Casted ballots' | translate }}</td>
+                <td>{{ 'Cast ballots' | translate }}</td>
                 <td></td>
                 <ng-container
                     [ngTemplateOutlet]="resultCol"

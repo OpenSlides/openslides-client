@@ -15,6 +15,5 @@ export class PollConfigSelectionRepositoryService extends BaseMeetingRelatedRepo
 
     public getTitle = (_viewPollConfigSelection: ViewPollConfigSelection): string => `Selection poll config`;
 
-    public getVerboseName = (plural = false): string =>
-        this.translate.instant(plural ? `Selection poll configs` : `Selection poll config`);
+    public getVerboseName = (plural = false): string => (plural ? `Selection poll configs` : `Selection poll config`);
 }

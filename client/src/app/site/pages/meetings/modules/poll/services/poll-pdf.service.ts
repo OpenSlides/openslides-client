@@ -394,14 +394,14 @@ export class PollPdfService {
         const rows = [];
         if (config.validBallots !== null && config.validBallots !== undefined) {
             rows.push({
-                label: this.translate.instant(`Valid votes`),
+                label: this.translate.instant(`Valid ballots`),
                 value: this.formatAmountAndPercent(config.validBallots, config.onehundredPercentBaseNum),
                 isSummary: true
             });
         }
         if (config.invalidBallots !== null && config.invalidBallots !== undefined) {
             rows.push({
-                label: this.translate.instant(`Invalid votes`),
+                label: this.translate.instant(`Invalid ballots`),
                 value: this.formatAmountAndPercent(config.invalidBallots, config.onehundredPercentBaseNum),
                 isSummary: true
             });

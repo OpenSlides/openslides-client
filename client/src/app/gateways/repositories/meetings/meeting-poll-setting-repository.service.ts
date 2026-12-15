@@ -15,5 +15,5 @@ export class MeetingPollSettingRepositoryService extends BaseMeetingRelatedRepos
 
     public getTitle = (_viewMeetingPollDefault: ViewMeetingPollSetting): string => `Meeting poll setting`;
 
-    public getVerboseName = (): string => this.translate.instant(`Meeting poll setting`);
+    public getVerboseName = (): string => `Meeting poll setting`;
 }

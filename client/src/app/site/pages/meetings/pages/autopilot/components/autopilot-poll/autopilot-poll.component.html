@@ -41,7 +41,7 @@
         <!-- own voting -->
         @if (!user().isInActiveMeeting) {
             <div class="text-center">
-                {{ 'You are not part of the meeting' | translate }}
+                {{ 'You are not part of this meeting.' | translate }}
             </div>
         } @else if (!user().isPresentInMeeting() && voteDelegationEnabled()) {
             <div class="text-center">

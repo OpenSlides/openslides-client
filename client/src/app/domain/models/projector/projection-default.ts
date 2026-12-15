@@ -35,7 +35,7 @@ export const PROJECTIONDEFAULT_VERBOSE: Record<ProjectiondefaultKey, string> = {
     projectorCountdown: _(`Timers`),
     assignmentPoll: _(`Ballots`),
     motionPoll: _(`Motion votes`),
-    topicPoll: _(`Topic polls`)
+    topicPoll: _(`Agenda votes`)
 };
 
 export const PROJECTIONDEFAULTS = Object.values(PROJECTIONDEFAULT) as ProjectiondefaultValue[];
