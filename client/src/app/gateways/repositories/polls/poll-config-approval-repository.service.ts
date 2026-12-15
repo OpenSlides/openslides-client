@@ -15,6 +15,5 @@ export class PollConfigApprovalRepositoryService extends BaseMeetingRelatedRepos
 
     public getTitle = (_viewPollConfigApproval: ViewPollConfigApproval): string => `Approval poll config`;
 
-    public getVerboseName = (plural = false): string =>
-        this.translate.instant(plural ? `Approval poll configs` : `Approval poll config`);
+    public getVerboseName = (plural = false): string => (plural ? `Approval poll configs` : `Approval poll config`);
 }

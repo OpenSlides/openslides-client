@@ -16,6 +16,5 @@ export class PollEntitledUserRepositoryService extends BaseMeetingRelatedReposit
     public getTitle = (viewEntitledUser: ViewPollEntitledUser): string =>
         viewEntitledUser.user?.getTitle() ?? `Unknown`;
 
-    public getVerboseName = (plural = false): string =>
-        this.translate.instant(plural ? `Entitled users` : `Entitled user`);
+    public getVerboseName = (plural = false): string => (plural ? `Entitled users` : `Entitled user`);
 }

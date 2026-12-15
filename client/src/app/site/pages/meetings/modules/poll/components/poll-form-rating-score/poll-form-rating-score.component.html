@@ -22,7 +22,7 @@
             @if (settings().enable_max_options_limit) {
                 <div class="info-grid">
                     <mat-form-field>
-                        <mat-label>{{ 'Min amount of options voted' | translate }}</mat-label>
+                        <mat-label>{{ 'Min amount of options' | translate }}</mat-label>
                         <input matInput type="number" [formField]="form.min_options_amount" />
                         @for (error of form.min_options_amount().errors(); track error) {
                             <mat-error>{{ error.message | translate }}</mat-error>
@@ -30,7 +30,7 @@
                     </mat-form-field>
 
                     <mat-form-field>
-                        <mat-label>{{ 'Max amount of options voted' | translate }}</mat-label>
+                        <mat-label>{{ 'Max amount of options' | translate }}</mat-label>
                         <input matInput type="number" [formField]="form.max_options_amount" />
                         @for (error of form.max_options_amount().errors(); track error) {
                             <mat-error>{{ error.message | translate }}</mat-error>
@@ -88,14 +88,14 @@
                     @if (form.required_majority().value() === 'absolute_majority') {
                         <mat-hint
                             [innerText]="
-                                'Indicates if a majority of more than 50% was reached, dependent on the 100%-base'
+                                'Indicates if a majority of more than 50% was reached, dependent on the 100%-base.'
                                     | translate
                             "
                         ></mat-hint>
                     } @else if (form.required_majority().value() === 'two_third_majority') {
                         <mat-hint
                             [innerText]="
-                                'Indicates if a majority of two-thirds or more was reached, dependent on the 100%-base'
+                                'Indicates if a majority of two-thirds or more was reached, dependent on the 100%-base.'
                                     | translate
                             "
                         ></mat-hint>

@@ -33,7 +33,7 @@
         </div>
         @if (hasGlobalOptionEnabled()) {
             <div>
-                {{ 'Global options' | translate }}:
+                {{ 'General options' | translate }}:
                 <ul>
                     @if (generalApprovalAllowed()) {
                         <li>{{ 'General approval' | translate }}</li>
@@ -113,7 +113,7 @@
 
                     @if (config.value().max_options_amount > 1) {
                         <div>
-                            {{ 'Maximum amount options selected' | translate }}:
+                            {{ 'Maximum amount of options selected' | translate }}:
                             <span>{{ config.value().max_options_amount }}</span>
                         </div>
                     }
@@ -145,7 +145,7 @@
 
             @if (config.value().max_yes_amount >= 1 && config.value().max_yes_amount < config.value().max_vote_sum) {
                 <div>
-                    {{ 'Maximum amount of yes votes' | translate }}:
+                    {{ 'Max amount of yes votes' | translate }}:
                     <span>{{ config.value().max_yes_amount }}</span>
                 </div>
             }

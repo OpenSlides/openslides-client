@@ -16,5 +16,5 @@ export class PollConfigStvScottishRepositoryService extends BaseMeetingRelatedRe
     public getTitle = (_viewPollConfigStvScottish: ViewPollConfigStvScottish): string => `STV (Scottish) poll config`;
 
     public getVerboseName = (plural = false): string =>
-        this.translate.instant(plural ? `STV (Scottish) poll configs` : `STV (Scottish) poll config`);
+        plural ? `STV (Scottish) poll configs` : `STV (Scottish) poll config`;
 }

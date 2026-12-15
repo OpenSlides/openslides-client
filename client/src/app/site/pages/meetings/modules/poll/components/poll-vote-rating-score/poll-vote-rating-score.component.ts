@@ -69,7 +69,7 @@ export class PollVoteRatingScoreComponent extends PollVoteBaseComponent<ViewPoll
 
         applyEach(schemaPath.options, option => {
             min(option, 0, {
-                message: _('Negative votes not allowed.')
+                message: _('Negative votes are not allowed.')
             });
             max(option, () => this.config().max_votes_per_option || undefined, {
                 message: _('Too many votes on one option.')

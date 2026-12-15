@@ -824,7 +824,7 @@ export const meetingSettings: SettingsGroup[] = fillInSettingsDefaults([
         ]
     },
     {
-        label: _(`Vote`),
+        label: _(`Voting`),
         icon: `check_circle`,
         subgroups: [
             {
@@ -883,7 +883,7 @@ export const meetingSettings: SettingsGroup[] = fillInSettingsDefaults([
                             idField: `topic_poll_config_id`,
                             field: `method`
                         },
-                        label: _(`Default agenda voting method`),
+                        label: _(`Default voting method`),
                         type: `choice`,
                         choices: {
                             'approval.yes_no': _(`Yes/No`),
@@ -926,7 +926,7 @@ export const meetingSettings: SettingsGroup[] = fillInSettingsDefaults([
                             idField: `topic_poll_config_id`,
                             field: `enable_live_voting`
                         },
-                        label: _(`Set live voting as default`),
+                        label: _(`Set live voting enabled by default`),
                         type: `boolean`,
                         indentation: 1
                     },
@@ -958,7 +958,7 @@ export const meetingSettings: SettingsGroup[] = fillInSettingsDefaults([
                             idField: `topic_poll_config_id`,
                             field: `sort_result_by_votes`
                         },
-                        label: _(`Sort election results by amount of votes`),
+                        label: _(`Sort voting results by amount of votes`),
                         type: `boolean`
                     }
                 ]
@@ -999,7 +999,7 @@ export const meetingSettings: SettingsGroup[] = fillInSettingsDefaults([
                             idField: `motion_poll_config_id`,
                             field: `method`
                         },
-                        label: _(`Default motion voting method`),
+                        label: _(`Default voting method`),
                         type: `choice`,
                         choices: {
                             'approval.yes_no': _(`Yes/No`),
@@ -1021,7 +1021,7 @@ export const meetingSettings: SettingsGroup[] = fillInSettingsDefaults([
                             idField: `motion_poll_config_id`,
                             field: `enable_live_voting`
                         },
-                        label: _(`Set live voting as default`),
+                        label: _(`Set live voting enabled by default`),
                         type: `boolean`,
                         indentation: 1
                     },
@@ -1085,7 +1085,7 @@ export const meetingSettings: SettingsGroup[] = fillInSettingsDefaults([
                             idField: `assignment_poll_config_id`,
                             field: `method`
                         },
-                        label: _(`Default assignment voting method`),
+                        label: _(`Default election method`),
                         type: `choice`,
                         choices: {
                             'selection.yes': _(`Yes per candidate`),
@@ -1097,7 +1097,7 @@ export const meetingSettings: SettingsGroup[] = fillInSettingsDefaults([
                             'approval.yes_no_abstain': _(`Yes/No/Abstain per list`)
                         },
                         helpText: _(
-                            `Polls with one candidate will always default to Yes/No/Abstain regardless of what is set here.`
+                            `Elections with one candidate will always default to Yes/No/Abstain regardless of what is set here.`
                         )
                     },
                     {
@@ -1106,7 +1106,7 @@ export const meetingSettings: SettingsGroup[] = fillInSettingsDefaults([
                             idField: `assignment_poll_config_id`,
                             field: `enable_max_yes_votes`
                         },
-                        label: _(`Allow limiting the amount of yes votes in per candidate polls`),
+                        label: _(`Allow limiting the amount of yes votes per candidate`),
                         type: `boolean`
                     },
                     {
@@ -1143,7 +1143,7 @@ export const meetingSettings: SettingsGroup[] = fillInSettingsDefaults([
                             idField: `assignment_poll_config_id`,
                             field: `enable_live_voting`
                         },
-                        label: _(`Set live voting as default`),
+                        label: _(`Set live voting enabled by default`),
                         type: `boolean`,
                         indentation: 1
                     },

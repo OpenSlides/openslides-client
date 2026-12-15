@@ -70,7 +70,7 @@ export class PollFormSelectionComponent extends PollFormBaseComponent<PollFormSe
             }
             return minVal <= maxVal
                 ? null
-                : { kind: 'minGreaterThanMax', message: _('Amount must not exceed amount of max amount of votes.') };
+                : { kind: 'minGreaterThanMax', message: _('Amount must not exceed max amount of votes.') };
         });
     });
 
@@ -83,7 +83,7 @@ export class PollFormSelectionComponent extends PollFormBaseComponent<PollFormSe
             (this.form?.allow_nota().value() && this.form?.allow_empty().value()) ||
             this.form?.min_options_amount().value() === 0;
         return [
-            ...((canUseNoGeneral ? [[`no_general`, _('Sum of votes without general options.')]] : []) as [
+            ...((canUseNoGeneral ? [[`no_general`, _('Sum of votes without general options')]] : []) as [
                 SelectionOnehundredPercentBase,
                 string
             ][]),
@@ -92,14 +92,14 @@ export class PollFormSelectionComponent extends PollFormBaseComponent<PollFormSe
                       [
                           `no_nota`,
                           this.form?.strike_out().value()
-                              ? _('Sum of votes without general approval.')
-                              : _('Sum of votes without general rejection.')
+                              ? _('Sum of votes without general approval')
+                              : _('Sum of votes without general rejection')
                       ],
-                      [`no_empty`, _('Sum of votes without general abstain.')]
+                      [`no_empty`, _('Sum of votes without general abstain')]
                   ]
                 : []) as [SelectionOnehundredPercentBase, string][]),
             [`valid`, _('All valid ballots')],
-            [`cast`, _('All casted ballots')],
+            [`cast`, _('All cast ballots')],
             ...((this.formData()?.visibility !== PollVisibility.Manually
                 ? [
                       [`entitled`, _('All entitled users')],

@@ -124,7 +124,7 @@
                         [ngTemplateOutletContext]="{
                             amount: validBallots(),
                             percent: validBallotsPercent(),
-                            votingOption: 'Valid votes' | translate,
+                            votingOption: 'Valid ballots' | translate,
                             firstSummary: true
                         }"
                     />
@@ -158,7 +158,7 @@
                         [ngTemplateOutletContext]="{
                             amount: invalidBallots(),
                             percent: invalidBallotsPercent(),
-                            votingOption: 'Invalid votes' | translate
+                            votingOption: 'Invalid ballots' | translate
                         }"
                     />
                 }
@@ -169,7 +169,7 @@
                         [ngTemplateOutletContext]="{
                             amount: castedBallots(),
                             percent: config.value().onehundred_percent_base === `cast` ? '100' : null,
-                            votingOption: 'Casted ballots' | translate,
+                            votingOption: 'Cast ballots' | translate,
                             firstSummary: true
                         }"
                     />

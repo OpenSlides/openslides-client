@@ -100,7 +100,7 @@ export class PollFormRatingApprovalComponent extends PollFormBaseComponent<PollF
                 string
             ][]),
             [`valid`, _('All valid ballots')],
-            [`cast`, _('All casted ballots')],
+            [`cast`, _('All cast ballots')],
             ...((this.formData()?.visibility !== PollVisibility.Manually
                 ? [
                       [`entitled`, _('All entitled users')],

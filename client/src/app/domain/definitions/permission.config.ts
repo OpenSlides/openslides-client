@@ -92,8 +92,8 @@ Optional combination of requests to speak with presence status is possible. ( > 
                 value: Permission.agendaItemCanManagePolls
             },
             {
-                display_name: _(`Can see ballot results`),
-                help_text: _(`Can see unpublished ballot results.`),
+                display_name: _(`Can see unpublished voting results`),
+                help_text: _(`Can see results before published for all.`),
                 value: Permission.agendaItemCanSeePolls
             },
             {
@@ -187,8 +187,8 @@ Further requirements:
                 value: Permission.motionCanManagePolls
             },
             {
-                display_name: _(`Can see ballot results`),
-                help_text: _(`Can see unpublished ballot results.`),
+                display_name: _(`Can see unpublished voting results`),
+                help_text: _(`Can see results before published for all.`),
                 value: Permission.motionCanSeePolls
             }
         ]
@@ -219,8 +219,8 @@ Note: The right to vote is defined directly in the ballot.`
                 value: Permission.assignmentCanManagePolls
             },
             {
-                display_name: _(`Can see ballot results`),
-                help_text: _(`Can see unpublished ballot results.`),
+                display_name: _(`Can see unpublished election results`),
+                help_text: _(`Can see results before published for all.`),
                 value: Permission.assignmentCanSeePolls
             },
             {
@@ -352,8 +352,8 @@ Note: The chat menu item becomes visible to all participants, except admins, as 
                 value: Permission.chatCanManage
             },
             {
-                display_name: _(`Can see poll progress`),
-                help_text: _(`Can see the progress bar of a running poll.`),
+                display_name: _(`Can see voting progress`),
+                help_text: _(`Can see the progress bar of a running voting.`),
                 value: Permission.pollCanSeeProgress
             }
         ]

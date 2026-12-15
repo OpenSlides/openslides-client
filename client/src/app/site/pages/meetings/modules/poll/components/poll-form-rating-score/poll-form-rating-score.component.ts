@@ -117,7 +117,7 @@ export class PollFormRatingScoreComponent extends PollFormBaseComponent<PollForm
         return [
             [`yes_no`, _('Yes/No per candidate')],
             [`valid`, _('All valid ballots')],
-            [`cast`, _('All casted ballots')],
+            [`cast`, _('All cast ballots')],
             ...((this.formData()?.visibility !== PollVisibility.Manually
                 ? [
                       [`entitled`, _('All entitled users')],

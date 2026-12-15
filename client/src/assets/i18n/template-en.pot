@@ -58,6 +58,10 @@ msgstr ""
 msgid "Absent"
 msgstr ""
 
+#: app/src/app/domain/translations/poll.ts
+msgid "Absolute majority"
+msgstr ""
+
 msgid "Abstain"
 msgstr ""
 
@@ -136,6 +140,10 @@ msgstr ""
 msgid "Activate design"
 msgstr ""
 
+#: client/src/app/site/pages/meetings/services/meeting-settings-definition.service/meeting-settings-definitions.ts
+msgid "Activate live voting"
+msgstr ""
+
 msgid "Activate public access"
 msgstr ""
 
@@ -198,6 +206,10 @@ msgstr ""
 msgid "Add answer"
 msgstr ""
 
+#: client/src/app/ui/modules/editable-list/components/editable-list/editable-list.component.html
+msgid "Add item"
+msgstr ""
+
 msgid "Add me"
 msgstr ""
 
@@ -208,9 +220,6 @@ msgid "Add new custom translation"
 msgstr ""
 
 msgid "Add new entry"
-msgstr ""
-
-msgid "Add option"
 msgstr ""
 
 msgid "Add timer"
@@ -279,13 +288,18 @@ msgstr ""
 msgid "Agenda visibility"
 msgstr ""
 
+#: app/src/app/domain/models/projector/projection-default.ts
+msgid "Agenda votes"
+msgstr ""
+
 msgid "Align"
 msgstr ""
 
 msgid "All"
 msgstr ""
 
-msgid "All casted ballots"
+#: app/src/app/domain/translations/poll.ts
+msgid "All cast ballots"
 msgstr ""
 
 msgid "All changes of this settings group will be lost!"
@@ -312,9 +326,6 @@ msgstr ""
 msgid "All valid ballots"
 msgstr ""
 
-msgid "All votes will be lost."
-msgstr ""
-
 msgid "Allow amendments of amendments"
 msgstr ""
 
@@ -333,6 +344,10 @@ msgstr ""
 msgid "Allow forwarding of motions"
 msgstr ""
 
+#: app/src/app/site/pages/meetings/services/meeting-settings-definition.service/meeting-settings-definitions.ts
+msgid "Allow limiting the amount of yes votes per candidate"
+msgstr ""
+
 msgid "Allow one participant multiple times on the same list"
 msgstr ""
 
@@ -347,7 +362,12 @@ msgstr ""
 msgid "Allow support"
 msgstr ""
 
-msgid "Allow to accumulate several votes on one candidate (\"comulative voting\")"
+#: client/src/app/site/pages/meetings/services/meeting-settings-definition.service/meeting-settings-definitions.ts
+msgid "Allow to accumulate several votes on one option (\"cumulative voting\")"
+msgstr ""
+
+#: client/src/app/site/pages/meetings/services/meeting-settings-definition.service/meeting-settings-definitions.ts
+msgid "Allow to limit options that can be voted"
 msgstr ""
 
 msgid "Allow users to set themselves as present"
@@ -384,6 +404,26 @@ msgid "Amendments can change multiple paragraphs"
 msgstr ""
 
 msgid "Amendments to"
+msgstr ""
+
+#: client/src/app/site/pages/meetings/modules/poll/components/poll-form-rating-approval/poll-form-rating-approval.component.ts
+msgid "Amount must not exceed amount of available options."
+msgstr ""
+
+#: client/src/app/site/pages/meetings/modules/poll/components/poll-form-rating-approval/poll-form-rating-approval.component.ts
+msgid "Amount must not exceed max amount of options."
+msgstr ""
+
+#: client/src/app/site/pages/meetings/modules/poll/components/poll-form-rating-score/poll-form-rating-score.component.ts
+msgid "Amount must not exceed max amount of votes."
+msgstr ""
+
+#: client/src/app/site/pages/meetings/modules/poll/components/poll-form-rating-approval/poll-form-rating-approval.component.ts
+msgid "Amount needs to be at least 0."
+msgstr ""
+
+#: client/src/app/site/pages/meetings/modules/poll/components/poll-form-rating-approval/poll-form-rating-approval.component.ts
+msgid "Amount needs to be at least 1."
 msgstr ""
 
 msgid "Amount of accounts"
@@ -429,16 +469,26 @@ msgstr ""
 msgid "Amount of persons waiting on this list of speakers"
 msgstr ""
 
-msgid "Amount of votes"
+#: client/src/app/site/pages/meetings/services/meeting-settings-definition.service/meeting-settings-definitions.ts
+msgid "Amount per candidate"
+msgstr ""
+
+#: client/src/app/site/pages/meetings/services/meeting-settings-definition.service/meeting-settings-definitions.ts
+msgid "Amount per option"
 msgstr ""
 
 msgid "An error occurred while voting."
 msgstr ""
 
+#: client/src/app/gateways/error-mapping/error-map-utils.ts
+msgid "An internal server error occurred in the vote service."
+msgstr ""
+
 msgid "An unknown error occurred."
 msgstr ""
 
-msgid "Anonymize votes"
+#: client/src/app/site/pages/meetings/modules/poll/components/poll/poll.component.html
+msgid "Anonymize"
 msgstr ""
 
 msgid "Anonymizing can only be done after finishing a poll."
@@ -491,9 +541,6 @@ msgid "Are you sure you want to activate this meeting?"
 msgstr ""
 
 msgid "Are you sure you want to add the following time onto every structure level?"
-msgstr ""
-
-msgid "Are you sure you want to anonymize all votes? This cannot be undone."
 msgstr ""
 
 msgid "Are you sure you want to archive this meeting?"
@@ -654,9 +701,6 @@ msgid ""
 "reset to:"
 msgstr ""
 
-msgid "Are you sure you want to reset this vote?"
-msgstr ""
-
 msgid "Are you sure you want to send an invitation email to the user?"
 msgstr ""
 
@@ -684,7 +728,16 @@ msgstr ""
 msgid "At least"
 msgstr ""
 
-msgid "At most"
+#: app/src/app/site/pages/meetings/modules/poll/components/poll-vote-rating-score/poll-vote-rating-score.component.html
+msgid "At least {{num}} options"
+msgstr ""
+
+#: app/src/app/site/pages/meetings/modules/poll/components/poll-vote-rating-score/poll-vote-rating-score.component.html
+msgid "At least {{num}} votes"
+msgstr ""
+
+#: app/src/app/site/pages/meetings/modules/poll/components/poll-vote-rating-score/poll-vote-rating-score.component.html
+msgid "At most {{numVotes}} votes per candidate"
 msgstr ""
 
 msgid "Attachments"
@@ -738,10 +791,18 @@ msgstr ""
 msgid "Autoupdate unhealthy"
 msgstr ""
 
+#: client/src/app/site/pages/meetings/modules/poll/components/poll-vote-rating-score/poll-vote-rating-score.component.html
+msgid "Available options to select"
+msgstr ""
+
 msgid "Available sizes are 10, 11 and 12"
 msgstr ""
 
 msgid "Available votes"
+msgstr ""
+
+#: client/src/app/site/pages/meetings/modules/poll/components/poll-vote-rating-approval/poll-vote-rating-approval.component.html
+msgid "Available yes votes"
 msgstr ""
 
 msgid "Back"
@@ -771,7 +832,8 @@ msgstr ""
 msgid "Ballot opened"
 msgstr ""
 
-msgid "Ballot papers"
+#: client/src/app/site/pages/meetings/modules/poll/services/poll-ballot-pdf.service.ts
+msgid "Ballot paper"
 msgstr ""
 
 msgid "Ballot published"
@@ -1079,6 +1141,10 @@ msgstr ""
 msgid "Can see participants"
 msgstr ""
 
+#: app/src/app/domain/definitions/permission.config.ts
+msgid "Can see results before published for all."
+msgstr ""
+
 msgid "Can see sensitive data"
 msgstr ""
 
@@ -1151,7 +1217,23 @@ msgid ""
 "About me, Presence status."
 msgstr ""
 
+#: app/src/app/domain/definitions/permission.config.ts
+msgid "Can see the progress bar of a running voting."
+msgstr ""
+
 msgid "Can see the projector"
+msgstr ""
+
+#: app/src/app/domain/definitions/permission.config.ts
+msgid "Can see unpublished election results"
+msgstr ""
+
+#: app/src/app/domain/definitions/permission.config.ts
+msgid "Can see unpublished voting results"
+msgstr ""
+
+#: app/src/app/domain/definitions/permission.config.ts
+msgid "Can see voting progress"
 msgstr ""
 
 msgid "Can set and remove own delegation."
@@ -1192,14 +1274,6 @@ msgstr ""
 msgid "Candidate added"
 msgstr ""
 
-#: app/src/app/site/pages/meetings/pages/assignments/modules/assignment-poll/components/assignment-poll-detail-content/assignment-poll-detail-content.component.ts
-msgid "Candidate name"
-msgstr ""
-
-#: app/src/app/site/pages/meetings/pages/assignments/modules/assignment-poll/components/assignment-poll-detail-content/assignment-poll-detail-content.component.ts
-msgid "Candidate placement"
-msgstr ""
-
 msgid "Candidate removed"
 msgstr ""
 
@@ -1238,6 +1312,30 @@ msgid "Cannot move published files"
 msgstr ""
 
 msgid "Cannot receive motions"
+msgstr ""
+
+#: client/src/app/site/pages/meetings/modules/poll/services/poll-ballot-pdf.service.ts
+msgid "Cast a maximum of {{num}} votes"
+msgstr ""
+
+#: client/src/app/site/pages/meetings/modules/poll/services/poll-ballot-pdf.service.ts
+msgid "Cast a maximum of {{num}} votes per option"
+msgstr ""
+
+#: client/src/app/site/pages/meetings/modules/poll/services/poll-ballot-pdf.service.ts
+msgid "Cast at least {{min}} and no more than {{max}} votes"
+msgstr ""
+
+#: client/src/app/site/pages/meetings/modules/poll/services/poll-ballot-pdf.service.ts
+msgid "Cast at least {{num}} votes"
+msgstr ""
+
+#: app/src/app/site/pages/meetings/modules/poll/components/poll-result-approval/poll-result-approval.component.html
+msgid "Cast ballots"
+msgstr ""
+
+#: client/src/app/site/pages/meetings/modules/poll/services/poll-pdf.service.ts
+msgid "Casted ballots"
 msgstr ""
 
 msgid "Categories"
@@ -1491,9 +1589,6 @@ msgstr ""
 msgid "Confirm new password"
 msgstr ""
 
-msgid "Confirmation of the nomination list"
-msgstr ""
-
 msgid "Congratuations! Your browser is supported by OpenSlides."
 msgstr ""
 
@@ -1631,9 +1726,6 @@ msgstr ""
 msgid "Custom aspect ratio"
 msgstr ""
 
-msgid "Custom number of ballot papers"
-msgstr ""
-
 msgid "Custom translations"
 msgstr ""
 
@@ -1646,6 +1738,10 @@ msgstr ""
 msgid "Dashboard"
 msgstr ""
 
+#: client/src/app/domain/translations/poll.ts
+msgid "Deactivate"
+msgstr ""
+
 msgid "Decision"
 msgstr ""
 
@@ -1655,6 +1751,7 @@ msgstr ""
 msgid "Default 100 % base"
 msgstr ""
 
+#: app/src/app/site/pages/meetings/services/meeting-settings-definition.service/meeting-settings-definitions.ts
 msgid "Default election method"
 msgstr ""
 
@@ -1668,6 +1765,10 @@ msgid "Default groups with voting rights"
 msgstr ""
 
 msgid "Default line numbering"
+msgstr ""
+
+#: client/src/app/site/pages/meetings/services/meeting-settings-definition.service/meeting-settings-definitions.ts
+msgid "Default required majority"
 msgstr ""
 
 msgid ""
@@ -1684,9 +1785,7 @@ msgstr ""
 msgid "Default vote weight"
 msgstr ""
 
-msgid "Default voting duration"
-msgstr ""
-
+#: app/src/app/site/pages/meetings/services/meeting-settings-definition.service/meeting-settings-definitions.ts
 msgid "Default voting method"
 msgstr ""
 
@@ -1792,10 +1891,18 @@ msgstr ""
 msgid "Diff version"
 msgstr ""
 
+#: app/src/app/site/pages/meetings/pages/polls/components/poll-detail/poll-detail.component.html
+msgid "Direct link to poll detail view"
+msgstr ""
+
 msgid "Disabled (no percents)"
 msgstr ""
 
 msgid "Disallow new point of order when list of speakers is closed"
+msgstr ""
+
+#: client/src/app/site/pages/meetings/modules/poll/components/poll-form-selection/poll-form-selection.component.html
+msgid "Display result as"
 msgstr ""
 
 msgid "Display type"
@@ -1941,9 +2048,6 @@ msgstr ""
 msgid "Edit the whole motion text"
 msgstr ""
 
-msgid "Edit to enter votes."
-msgstr ""
-
 msgid "Edit topic"
 msgstr ""
 
@@ -1959,13 +2063,16 @@ msgstr ""
 msgid "Election documents"
 msgstr ""
 
-msgid "Election method"
-msgstr ""
-
 msgid "Elections"
 msgstr ""
 
 msgid "Elections (PDF settings)"
+msgstr ""
+
+#: app/src/app/site/pages/meetings/services/meeting-settings-definition.service/meeting-settings-definitions.ts
+msgid ""
+"Elections with one candidate will always default to Yes/No/Abstain "
+"regardless of what is set here."
 msgstr ""
 
 msgid "Element"
@@ -2123,9 +2230,6 @@ msgstr ""
 msgid "Enter your email to send the password reset link"
 msgstr ""
 
-msgid "Entitled present users"
-msgstr ""
-
 msgid "Entitled to vote"
 msgstr ""
 
@@ -2143,9 +2247,6 @@ msgid "Error during PDF creation of election:"
 msgstr ""
 
 msgid "Error during PDF creation of motion:"
-msgstr ""
-
-msgid "Error in form field."
 msgstr ""
 
 msgid "Error talking to autoupdate service"
@@ -2362,6 +2463,10 @@ msgid "General abstain"
 msgstr ""
 
 msgid "General approval"
+msgstr ""
+
+#: app/src/app/site/pages/meetings/modules/poll/components/poll-meta/poll-meta.component.html
+msgid "General options"
 msgstr ""
 
 msgid "General rejection"
@@ -2650,6 +2755,18 @@ msgstr ""
 msgid "Inconsistent data. Please delete this change recommendation."
 msgstr ""
 
+#: app/src/app/site/pages/meetings/modules/poll/components/poll-form-approval/poll-form-approval.component.html
+msgid ""
+"Indicates if a majority of more than 50% was reached, dependent on the "
+"100%-base."
+msgstr ""
+
+#: app/src/app/site/pages/meetings/modules/poll/components/poll-form-approval/poll-form-approval.component.html
+msgid ""
+"Indicates if a majority of two-thirds or more was reached, dependent on the "
+"100%-base."
+msgstr ""
+
 msgid "Information"
 msgstr ""
 
@@ -2704,10 +2821,11 @@ msgstr ""
 msgid "Intervention speaking time in seconds"
 msgstr ""
 
-msgid "Invalid line number"
+#: app/src/app/site/pages/meetings/modules/poll/services/poll-pdf.service.ts
+msgid "Invalid ballots"
 msgstr ""
 
-msgid "Invalid votes"
+msgid "Invalid line number"
 msgstr ""
 
 msgid "Invite to conference room"
@@ -2815,10 +2933,18 @@ msgstr ""
 msgid "Is not public"
 msgstr ""
 
+#: client/src/app/site/pages/meetings/pages/polls/services/poll-list-filter.service/poll-list-filter.service.ts
+msgid "Is not published"
+msgstr ""
+
 msgid "Is present"
 msgstr ""
 
 msgid "Is public"
+msgstr ""
+
+#: client/src/app/site/pages/meetings/pages/polls/services/poll-list-filter.service/poll-list-filter.service.ts
+msgid "Is published"
 msgstr ""
 
 msgid "Is speaker"
@@ -2855,8 +2981,10 @@ msgstr ""
 msgid "Items"
 msgstr ""
 
-#: app/src/app/site/pages/meetings/pages/motions/components/motion-forward-dialog/services/motion-forward-dialog.service.ts
-msgid "Items of the type motions, motion blocks and elections cannot be forwarded."
+#: client/src/app/site/pages/meetings/pages/motions/components/motion-forward-dialog/services/motion-forward-dialog.service.ts
+msgid ""
+"Items of the type amendments, motion blocks and elections cannot be "
+"forwarded."
 msgstr ""
 
 msgid "Jitsi domain"
@@ -2976,7 +3104,8 @@ msgstr ""
 msgid "Live conference"
 msgstr ""
 
-msgid "Live voting enabled"
+#: client/src/app/site/pages/meetings/modules/poll/components/poll-form/poll-form.component.html
+msgid "Live voting"
 msgstr ""
 
 msgid "Livestream"
@@ -3030,6 +3159,26 @@ msgid "Mandate check"
 msgstr ""
 
 msgid "Mark as personal favorite"
+msgstr ""
+
+#: app/src/app/site/pages/meetings/modules/poll/components/poll-form-rating-score/poll-form-rating-score.component.html
+msgid "Max amount of options"
+msgstr ""
+
+#: client/src/app/site/pages/meetings/modules/poll/components/poll-form-rating-approval/poll-form-rating-approval.component.html
+msgid "Max amount of votes"
+msgstr ""
+
+#: client/src/app/site/pages/meetings/modules/poll/components/poll-form-rating-approval/poll-form-rating-approval.component.html
+msgid "Max amount of yes votes"
+msgstr ""
+
+#: client/src/app/site/pages/meetings/modules/poll/components/poll-form-rating-score/poll-form-rating-score.component.html
+msgid "Max votes per option"
+msgstr ""
+
+#: app/src/app/site/pages/meetings/modules/poll/components/poll-meta/poll-meta.component.html
+msgid "Maximum amount of options selected"
 msgstr ""
 
 msgid "Maximum amount of votes"
@@ -3115,10 +3264,22 @@ msgstr ""
 msgid "Metadata of Service Provider (SP)"
 msgstr ""
 
+#: app/src/app/site/pages/meetings/modules/poll/components/poll-form-rating-score/poll-form-rating-score.component.html
+msgid "Min amount of options"
+msgstr ""
+
+#: client/src/app/site/pages/meetings/modules/poll/components/poll-form-rating-approval/poll-form-rating-approval.component.html
+msgid "Min amount of votes"
+msgstr ""
+
 msgid "Minimal required version"
 msgstr ""
 
 msgid "Minimize"
+msgstr ""
+
+#: client/src/app/site/pages/meetings/modules/poll/components/poll-meta/poll-meta.component.html
+msgid "Minimum amount of options selected"
 msgstr ""
 
 msgid "Minimum amount of votes"
@@ -3291,6 +3452,10 @@ msgstr ""
 msgid "Navigate to the folder"
 msgstr ""
 
+#: app/src/app/site/pages/meetings/modules/poll/components/poll-vote-rating-score/poll-vote-rating-score.component.ts
+msgid "Negative votes are not allowed."
+msgstr ""
+
 msgid "Never"
 msgstr ""
 
@@ -3427,9 +3592,6 @@ msgstr ""
 msgid "No data"
 msgstr ""
 
-msgid "No data available"
-msgstr ""
-
 msgid "No delegation of vote"
 msgstr ""
 
@@ -3460,25 +3622,20 @@ msgstr ""
 msgid "No meetings have been selected."
 msgstr ""
 
-msgid "No one has voted for this poll"
-msgstr ""
-
 msgid "No options found"
 msgstr ""
 
 msgid "No per candidate"
 msgstr ""
 
+#: client/src/app/site/pages/meetings/modules/poll/components/poll-meta/poll-meta.component.html
+msgid "No per option"
+msgstr ""
+
 msgid "No personal note"
 msgstr ""
 
 msgid "No results found"
-msgstr ""
-
-msgid "No results yet"
-msgstr ""
-
-msgid "No results yet."
 msgstr ""
 
 msgid "No structure level"
@@ -3554,16 +3711,7 @@ msgstr ""
 msgid "Number of (minimum) required supporters for a motion"
 msgstr ""
 
-msgid "Number of all delegates"
-msgstr ""
-
-msgid "Number of all participants"
-msgstr ""
-
 msgid "Number of all requests to speak"
-msgstr ""
-
-msgid "Number of ballot papers"
 msgstr ""
 
 msgid "Number of candidates"
@@ -3629,9 +3777,6 @@ msgstr ""
 msgid "Ok"
 msgstr ""
 
-msgid "Old account of"
-msgstr ""
-
 msgid "Old password"
 msgstr ""
 
@@ -3639,9 +3784,6 @@ msgid "On"
 msgstr ""
 
 msgid "One email was send sucessfully."
-msgstr ""
-
-msgid "Only available for nominal voting"
 msgstr ""
 
 #: app/src/app/site/pages/organization/pages/settings/modules/settings-detail/components/organization-settings/organization-settings.component.html
@@ -3962,6 +4104,10 @@ msgstr ""
 msgid "Phase"
 msgstr ""
 
+#: client/src/app/site/pages/meetings/modules/poll/components/poll-form-selection/poll-form-selection.component.html
+msgid "Pie chart"
+msgstr ""
+
 msgid "Playing against"
 msgstr ""
 
@@ -3999,6 +4145,10 @@ msgid "Please update your browser or contact your system administration."
 msgstr ""
 
 msgid "Point of order"
+msgstr ""
+
+#: client/src/app/site/pages/meetings/modules/poll/services/poll-pdf.service.ts
+msgid "Poll"
 msgstr ""
 
 msgid "Polls"
@@ -4135,9 +4285,6 @@ msgstr ""
 msgid "Publish"
 msgstr ""
 
-msgid "Publish immediately"
-msgstr ""
-
 msgid "Put all candidates on the list of speakers"
 msgstr ""
 
@@ -4253,9 +4400,6 @@ msgstr ""
 msgid "Remove me"
 msgstr ""
 
-msgid "Remove option"
-msgstr ""
-
 msgid "Remove point of order"
 msgstr ""
 
@@ -4283,6 +4427,10 @@ msgstr ""
 msgid ""
 "Required comma or semicolon separated values with these column header names "
 "in the first row:"
+msgstr ""
+
+#: client/src/app/site/pages/meetings/modules/poll/components/poll-form-approval/poll-form-approval.component.html
+msgid "Required majority"
 msgstr ""
 
 msgid "Required permissions to view this page:"
@@ -4423,6 +4571,18 @@ msgstr ""
 msgid "Select all"
 msgstr ""
 
+#: client/src/app/site/pages/meetings/modules/poll/services/poll-ballot-pdf.service.ts
+msgid "Select at least {{min}} and no more than {{max}} options"
+msgstr ""
+
+#: client/src/app/site/pages/meetings/modules/poll/services/poll-ballot-pdf.service.ts
+msgid "Select at least {{num}} options"
+msgstr ""
+
+#: client/src/app/site/pages/meetings/modules/poll/services/poll-ballot-pdf.service.ts
+msgid "Select at most {{num}} options"
+msgstr ""
+
 msgid "Select file"
 msgstr ""
 
@@ -4436,6 +4596,10 @@ msgid "Select participant"
 msgstr ""
 
 msgid "Select speaker"
+msgstr ""
+
+#: client/src/app/site/pages/meetings/modules/poll/services/poll-ballot-pdf.service.ts
+msgid "Select {{num}} options"
 msgstr ""
 
 msgid "Send"
@@ -4510,6 +4674,7 @@ msgstr ""
 msgid "Set it manually"
 msgstr ""
 
+#: app/src/app/site/pages/meetings/services/meeting-settings-definition.service/meeting-settings-definitions.ts
 msgid "Set live voting enabled by default"
 msgstr ""
 
@@ -4696,6 +4861,10 @@ msgid ""
 "24x24px, PNG, JPG or SVG"
 msgstr ""
 
+#: app/src/app/domain/translations/poll.ts
+msgid "Simple majority"
+msgstr ""
+
 msgid "Single Sign-On settings"
 msgstr ""
 
@@ -4735,6 +4904,10 @@ msgid "Sort motions by"
 msgstr ""
 
 msgid "Sort participant names on single votes projection by"
+msgstr ""
+
+#: app/src/app/site/pages/meetings/services/meeting-settings-definition.service/meeting-settings-definitions.ts
+msgid "Sort voting results by amount of votes"
 msgstr ""
 
 msgid "Sort workflow"
@@ -4845,6 +5018,10 @@ msgstr ""
 msgid "Submission date"
 msgstr ""
 
+#: client/src/app/site/pages/meetings/modules/poll/components/poll-vote-approval/poll-vote-approval.component.ts
+msgid "Submit selection now?"
+msgstr ""
+
 msgid "Submit vote now"
 msgstr ""
 
@@ -4872,7 +5049,27 @@ msgstr ""
 msgid "Sum of votes"
 msgstr ""
 
+#: client/src/app/domain/translations/poll.ts
+msgid "Sum of votes without general abstain"
+msgstr ""
+
+#: app/src/app/site/pages/meetings/modules/poll/components/poll-form-selection/poll-form-selection.component.ts
+msgid "Sum of votes without general approval"
+msgstr ""
+
 msgid "Sum of votes without general options"
+msgstr ""
+
+#: app/src/app/site/pages/meetings/modules/poll/components/poll-form-selection/poll-form-selection.component.ts
+msgid "Sum of votes without general rejection"
+msgstr ""
+
+#: client/src/app/domain/translations/poll.ts
+msgid "Sum of votes without none of the above"
+msgstr ""
+
+#: app/src/app/site/pages/meetings/modules/poll/components/poll-edit-result/poll-edit-result.component.html
+msgid "Sum the cast ballots"
 msgstr ""
 
 msgid "Summary"
@@ -4914,6 +5111,10 @@ msgstr ""
 msgid "System"
 msgstr ""
 
+#: client/src/app/site/pages/meetings/modules/poll/components/poll-form-selection/poll-form-selection.component.html
+msgid "Table"
+msgstr ""
+
 msgid "Table of contents"
 msgstr ""
 
@@ -4930,9 +5131,6 @@ msgid "Text"
 msgstr ""
 
 msgid "Text color"
-msgstr ""
-
-msgid "Text for this option couldn't load."
 msgstr ""
 
 msgid "Text import"
@@ -5061,9 +5259,6 @@ msgid ""
 "connection or try again later."
 msgstr ""
 
-msgid "There should be at least 2 options."
-msgstr ""
-
 msgid "Thereof point of orders"
 msgstr ""
 
@@ -5091,9 +5286,6 @@ msgid "This action will remove you from one or more meetings."
 msgstr ""
 
 msgid "This amendment has change recommendations."
-msgstr ""
-
-msgid "This ballot contains deleted users."
 msgstr ""
 
 msgid "This change collides with another one."
@@ -5258,6 +5450,10 @@ msgstr ""
 msgid "Toggle to parent item"
 msgstr ""
 
+#: client/src/app/site/pages/meetings/modules/poll/components/poll-vote-rating-score/poll-vote-rating-score.component.ts
+msgid "Too many votes on one option."
+msgstr ""
+
 msgid "Topic"
 msgstr ""
 
@@ -5295,9 +5491,6 @@ msgstr ""
 msgid "Total topics"
 msgstr ""
 
-msgid "Total votes cast"
-msgstr ""
-
 msgid "Touch the book icon to enter text"
 msgstr ""
 
@@ -5308,6 +5501,10 @@ msgid "Troubleshooting"
 msgstr ""
 
 msgid "Try reconnect"
+msgstr ""
+
+#: app/src/app/domain/translations/poll.ts
+msgid "Two thirds majority"
 msgstr ""
 
 msgid "URL"
@@ -5325,10 +5522,18 @@ msgstr ""
 msgid "Unique speakers"
 msgstr ""
 
+#: client/src/app/site/pages/meetings/modules/poll/components/poll-vote-option/poll-vote-option.component.html
+msgid "Unknown user"
+msgstr ""
+
 msgid "Unpublish"
 msgstr ""
 
 msgid "Unsaved changes will not be applied."
+msgstr ""
+
+#: client/src/app/site/pages/meetings/modules/poll/components/poll-edit-result/poll-edit-result.component.html
+msgid "Unselect majority"
 msgstr ""
 
 msgid "Unsupport"
@@ -5346,9 +5551,6 @@ msgid ""
 msgstr ""
 
 msgid "Use color"
-msgstr ""
-
-msgid "Use the following custom number"
 msgstr ""
 
 msgid "Used for WLAN QRCode projection."
@@ -5380,11 +5582,16 @@ msgstr ""
 msgid "Using OpenSlides over HTTP is not supported. Enable HTTPS to continue."
 msgstr ""
 
-msgid "Valid votes"
+#: app/src/app/site/pages/meetings/modules/poll/services/poll-pdf.service.ts
+msgid "Valid ballots"
 msgstr ""
 
 #: app/src/app/site/pages/meetings/pages/motions/pages/motion-detail/modules/motion-change-recommendation-dialog/components/motion-content-change-recommendation-dialog/motion-content-change-recommendation-dialog.component.html
 msgid "Value must be positive."
+msgstr ""
+
+#: client/src/app/site/pages/meetings/modules/poll/components/poll-edit-result/poll-edit-result.component.ts
+msgid "Value must not be negative."
 msgstr ""
 
 msgid "View"
@@ -5420,6 +5627,10 @@ msgstr ""
 msgid "Votes"
 msgstr ""
 
+#: client/src/app/site/pages/meetings/modules/poll/components/poll-meta/poll-meta.component.html
+msgid "Votes on different options"
+msgstr ""
+
 msgid "Voting"
 msgstr ""
 
@@ -5433,14 +5644,6 @@ msgid "Voting created"
 msgstr ""
 
 msgid "Voting deleted"
-msgstr ""
-
-msgid "Voting duration"
-msgstr ""
-
-msgid ""
-"Voting ends after short (some seconds/minutes) or long (some days/weeks) "
-"time period."
 msgstr ""
 
 msgid "Voting in progress"
@@ -5486,12 +5689,6 @@ msgid "Voting stopped/published"
 msgstr ""
 
 msgid "Voting successful."
-msgstr ""
-
-msgid "Voting type"
-msgstr ""
-
-msgid "Votings"
 msgstr ""
 
 msgid "WLAN encryption"
@@ -5616,6 +5813,10 @@ msgstr ""
 msgid "Yes/No per candidate"
 msgstr ""
 
+#: client/src/app/site/pages/meetings/services/meeting-settings-definition.service/meeting-settings-definitions.ts
+msgid "Yes/No per list"
+msgstr ""
+
 msgid "Yes/No/Abstain"
 msgstr ""
 
@@ -5641,7 +5842,7 @@ msgstr ""
 msgid "You are not allowed to see the livestream"
 msgstr ""
 
-#: app/src/app/site/pages/meetings/modules/poll/components/base-poll-vote/base-poll-vote.component.html
+#: app/src/app/site/pages/meetings/modules/poll/components/poll/poll.component.html
 msgid "You are not part of this meeting."
 msgstr ""
 
@@ -5697,6 +5898,14 @@ msgstr ""
 msgid "You do not have the permission to vote."
 msgstr ""
 
+#: client/src/app/site/pages/meetings/modules/poll/components/poll-vote-rating-score/poll-vote-rating-score.component.ts
+msgid "You exceeded the maximum amount of options."
+msgstr ""
+
+#: client/src/app/site/pages/meetings/modules/poll/components/poll-vote-rating-score/poll-vote-rating-score.component.ts
+msgid "You exceeded the maximum amount of votes."
+msgstr ""
+
 msgid "You have already voted."
 msgstr ""
 
@@ -5724,6 +5933,14 @@ msgstr ""
 
 #: app/src/app/site/pages/meetings/pages/agenda/components/agenda-forward-dialog/components/agenda-forward-dialog/agenda-forward-dialog.component.html
 msgid "You must be admin in target meeting."
+msgstr ""
+
+#: client/src/app/site/pages/meetings/modules/poll/components/poll-vote-rating-score/poll-vote-rating-score.component.ts
+msgid "You must provide more than the minimum amount of votes."
+msgstr ""
+
+#: client/src/app/site/pages/meetings/modules/poll/components/poll-vote-rating-score/poll-vote-rating-score.component.ts
+msgid "You must select more than the minimum amount of options."
 msgstr ""
 
 msgid "You override the personally set password!"
@@ -5761,6 +5978,10 @@ msgid "Your browser"
 msgstr ""
 
 msgid "Your browser is not supported by OpenSlides!"
+msgstr ""
+
+#: client/src/app/site/pages/meetings/modules/poll/components/poll-vote-approval/poll-vote-approval.component.ts
+msgid "Your decision cannot be changed afterwards."
 msgstr ""
 
 msgid "Your device has no microphone"
@@ -5821,6 +6042,7 @@ msgstr ""
 msgid "amendments"
 msgstr ""
 
+#: app/src/app/domain/translations/poll.ts
 msgid "analog"
 msgstr ""
 
@@ -5912,7 +6134,8 @@ msgstr ""
 msgid "female"
 msgstr ""
 
-msgid "finished (unpublished)"
+#: client/src/app/domain/translations/poll.ts
+msgid "finished"
 msgstr ""
 
 msgid "from delegated votes"
@@ -5981,9 +6204,6 @@ msgstr ""
 msgid "logged-in users"
 msgstr ""
 
-msgid "long running"
-msgstr ""
-
 msgid "majority"
 msgstr ""
 
@@ -6005,16 +6225,14 @@ msgstr ""
 msgid "move ..."
 msgstr ""
 
+#: app/src/app/domain/translations/poll.ts
+msgid "named"
+msgstr ""
+
 msgid "natural person"
 msgstr ""
 
 msgid "no natural person"
-msgstr ""
-
-msgid "nominal"
-msgstr ""
-
-msgid "nominal (anonymized)"
 msgstr ""
 
 msgid "non-binary"
@@ -6036,6 +6254,10 @@ msgid "of"
 msgstr ""
 
 msgid "of which"
+msgstr ""
+
+#: app/src/app/domain/translations/poll.ts
+msgid "open"
 msgstr ""
 
 msgid "open votes"
@@ -6080,16 +6302,14 @@ msgstr ""
 msgid "represented by"
 msgstr ""
 
-msgid "represented by old account of"
-msgstr ""
-
 msgid "reset"
 msgstr ""
 
-msgid "selected"
+#: app/src/app/domain/translations/poll.ts
+msgid "secret"
 msgstr ""
 
-msgid "short running"
+msgid "selected"
 msgstr ""
 
 #: app/src/app/site/pages/meetings/pages/projectors/modules/projector-detail/services/current-speaker-chyron-slide.service/current-speaker-chyron-slide.service.ts
@@ -6125,16 +6345,14 @@ msgstr ""
 msgid "undocumented"
 msgstr ""
 
+#: client/src/app/site/pages/meetings/modules/poll/components/poll/poll.component.html
+msgid "unpublished"
+msgstr ""
+
 msgid "updated"
 msgstr ""
 
 msgid "version"
-msgstr ""
-
-msgid "votes per candidate"
-msgstr ""
-
-msgid "votes per option"
 msgstr ""
 
 msgid "was"

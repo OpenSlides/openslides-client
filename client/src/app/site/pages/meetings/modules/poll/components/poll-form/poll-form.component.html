@@ -63,7 +63,7 @@
                     <div class="margin-bottom-15">
                         <div class="info-grid">
                             <mat-form-field>
-                                <mat-label>{{ 'Election method' | translate }}</mat-label>
+                                <mat-label>{{ 'Voting method' | translate }}</mat-label>
                                 <mat-select [formField]="form.method_preselection">
                                     @if (optionEdit() || (optionAmount() <= 1 && form.options().value().length <= 1)) {
                                         <mat-option value="approval.yes_no">{{ 'Yes/No' | translate }}</mat-option>
