@@ -25,7 +25,7 @@
     </ng-container>
 
     <mat-menu #userExtraMenu="matMenu">
-        @if (!user?.saml_id && isAllowed('changePassword') && operatorHasEqualOrHigherOML) {
+        @if (isAllowed('changePassword') && operatorHasEqualOrHigherOML) {
             <button mat-menu-item (click)="changePassword()">
                 <mat-icon>security</mat-icon>
                 <span>{{ 'Change password' | translate }}</span>

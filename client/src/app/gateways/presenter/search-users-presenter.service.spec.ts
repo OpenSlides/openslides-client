@@ -55,10 +55,7 @@ describe(`SearchUsersPresenterService`, () => {
                         !search ||
                         typeof search !== `object` ||
                         Object.keys(search).some(
-                            key =>
-                                ![`username`, `saml_id`, `first_name`, `last_name`, `email`, `member_number`].includes(
-                                    key
-                                )
+                            key => ![`username`, `first_name`, `last_name`, `email`, `member_number`].includes(key)
                         )
                 )
             ) {

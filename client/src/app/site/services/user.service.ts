@@ -28,7 +28,7 @@ export class UserService {
      * - seeName        (title, first, last, gender, about) (user.can_see_name or ownPage)
      * - seeOtherUsers  (title, first, last, gender, about) (user.can_see_name)
      * - seePersonal    (mail, username, structure level) (ownPage)
-     * - seeSensitiveData (mail, username, saml_id, last_email_sent) (ownPage, user.can_see_sensible_data)
+     * - seeSensitiveData (mail, username, last_email_sent) (ownPage, user.can_see_sensible_data)
      * - manage         (everything) (user.can_manage)
      * - changePersonal (mail, username, about) (user.can_manage or ownPage)
      * - changePassword (user.can_change_password)

@@ -110,14 +110,7 @@ export class UserMultiselectActionsComponent extends BaseComponent {
     private updateSelectedUsers(): void {
         const users = this.selectedUsers();
 
-        if (users.length !== this._selectedUsers.length) {
-            this.calculateMetaData(users);
-        }
         this._selectedUsers = users;
-    }
-
-    private calculateMetaData(users: ViewUser[]): void {
-        this.hasSelectedNonSamlUsers = users.some(user => !user.saml_id);
     }
 
     /**

@@ -110,7 +110,7 @@
                 @if (!user.is_physical_person) {
                     <mat-icon [matTooltip]="'Is no natural person' | translate">account_balance</mat-icon>
                 }
-                @if (user.hasSamlId && canSeeSensitiveData) {
+                @if (canSeeSensitiveData) {
                     <mat-icon [matTooltip]="'Has SSO identification' | translate">fingerprint</mat-icon>
                 }
             </div>

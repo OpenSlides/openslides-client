@@ -101,10 +101,6 @@ export class ViewUser extends BaseViewModel<User> /* implements Searchable */ {
         return this.meetings.some(meeting => meeting.isArchived);
     }
 
-    public get hasSamlId(): boolean {
-        return this.saml_id !== null && this.saml_id !== undefined;
-    }
-
     public get is_present(): boolean {
         return this.isPresentInMeeting();
     }

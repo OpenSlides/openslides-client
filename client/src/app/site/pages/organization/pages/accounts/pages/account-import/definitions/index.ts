@@ -10,10 +10,8 @@ export const userHeadersAndVerboseNames: Partial<Record<keyof ViewUser, any>> = 
     pronoun: _(`Pronoun`),
     gender: _(`Gender`),
     username: _(`Username`),
-    default_password: _(`Initial password`),
     is_active: _(`Active`),
     is_physical_person: _(`Natural person`),
-    saml_id: _(`SSO identification`),
     home_committee: _(`Home committee`),
     external: _(`External`)
 };
@@ -33,10 +31,8 @@ export const accountColumns: (keyof ViewUser)[] = [
     `gender`,
     `pronoun`,
     `username`,
-    `default_password`,
     `is_active`,
     `is_physical_person`,
-    `saml_id`,
     `home_committee`,
     `external`
 ];
