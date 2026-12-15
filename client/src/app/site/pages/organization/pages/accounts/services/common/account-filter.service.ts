@@ -195,14 +195,6 @@ export class AccountFilterService extends BaseFilterListService<ViewUser> {
                 ]
             },
             {
-                property: `hasSamlId`,
-                label: _(`SSO`),
-                options: [
-                    { condition: true, label: _(`Has SSO identification`) },
-                    { condition: [false, null], label: _(`Has no SSO identification`) }
-                ]
-            },
-            {
                 property: `getDuplicateStatusInMap`,
                 label: _(`Duplicates`),
                 options: [

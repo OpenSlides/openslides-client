@@ -177,14 +177,6 @@ export class ParticipantListFilterService extends BaseFilterListService<ViewUser
                     { condition: [false, null], label: _(`Has no email address`) }
                 ]
             },
-            {
-                property: `hasSamlId`,
-                label: _(`SSO`),
-                options: [
-                    { condition: true, label: _(`Has SSO identification`) },
-                    { condition: [false, null], label: _(`Has no SSO identification`) }
-                ]
-            }
         ];
         return staticFilterOptions;
     }
@@ -211,12 +203,6 @@ export class ParticipantListFilterService extends BaseFilterListService<ViewUser
             },
             {
                 property: `is_active`,
-                shouldHideFn: (): boolean => {
-                    return !this.operator.hasPerms(Permission.userCanSeeSensitiveData);
-                }
-            },
-            {
-                property: `hasSamlId`,
                 shouldHideFn: (): boolean => {
                     return !this.operator.hasPerms(Permission.userCanSeeSensitiveData);
                 }

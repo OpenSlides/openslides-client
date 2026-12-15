@@ -25,12 +25,10 @@ export const participantColumns: (keyof GeneralUser)[] = [
     `gender`,
     `pronoun`,
     `username`,
-    `default_password`,
     `is_active`,
     `is_physical_person`,
     `is_present`,
     `locked_out`,
-    `saml_id`,
     `home_committee`,
     `external`,
     `comment`

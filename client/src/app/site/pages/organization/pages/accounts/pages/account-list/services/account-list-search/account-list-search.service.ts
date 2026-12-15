@@ -6,7 +6,7 @@ import { ListSearchService } from '@app/ui/modules/list/services/list-search.ser
 export class AccountListSearchService extends ListSearchService<ViewUser> {
     public constructor() {
         super(
-            [`short_name`, `username`, `email`, `saml_id`, `member_number`, `externalString`, `homeCommitteeName`],
+            [`short_name`, `username`, `email`, `member_number`, `externalString`, `homeCommitteeName`],
             []
         );
     }

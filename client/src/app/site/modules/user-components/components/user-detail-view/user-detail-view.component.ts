@@ -164,7 +164,7 @@ export class UserDetailViewComponent extends BaseUiComponent implements OnInit, 
     private _additionalFormControls: any = null;
     private _formValueChangeSubscription: Subscription | null = null;
 
-    private _checkIfDeletedProperties = [`pronoun`, `default_password`];
+    private _checkIfDeletedProperties = [`pronoun`];
 
     private selfUpdateEnabled = false;
 
@@ -193,14 +193,6 @@ export class UserDetailViewComponent extends BaseUiComponent implements OnInit, 
 
     public isAllowed(permission: string): boolean {
         return this.isAllowedFn()(permission);
-    }
-
-    public setRandomPassword(): void {
-        if (this.generatePasswordFn()) {
-            this.personalInfoForm.patchValue({
-                default_password: this.generatePasswordFn()()
-            });
-        }
     }
 
     public onKeyDown(_event: KeyboardEvent): void {}
@@ -339,7 +331,6 @@ export class UserDetailViewComponent extends BaseUiComponent implements OnInit, 
             gender_id: [``],
             email: [``, [createEmailValidator()]],
             last_email_sent: [``],
-            default_password: [``],
             member_number: [``],
             is_active: [true],
             is_physical_person: [true],
@@ -394,9 +385,6 @@ export class UserDetailViewComponent extends BaseUiComponent implements OnInit, 
                         delete newData[key];
                     }
                 }
-            }
-            if (this.user.saml_id && newData[`default_password`]) {
-                delete newData[`default_password`];
             }
             return newData;
         }

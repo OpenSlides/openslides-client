@@ -63,16 +63,10 @@
                                 [matTooltip]="'Inactive' | translate"
                             ></os-icon-container>
                         }
-                        @if (user.hasSamlId) {
-                            <os-icon-container
-                                icon="fingerprint"
-                                [matTooltip]="'Has SSO identification' | translate"
-                            ></os-icon-container>
-                        }
                     </div>
                 </div>
                 <div class="meta-info user-subtitle ellipsis-overflow">
-                    {{ user.saml_id || user.username }}
+                    {{ user.username }}
                     @if (user.email) {
                         &middot; {{ user.email }}&nbsp;
                     }

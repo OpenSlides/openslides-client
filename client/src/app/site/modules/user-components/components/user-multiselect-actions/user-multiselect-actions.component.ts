@@ -117,7 +117,6 @@ export class UserMultiselectActionsComponent extends BaseComponent {
     }
 
     private calculateMetaData(users: ViewUser[]): void {
-        this.hasSelectedNonSamlUsers = users.some(user => !user.saml_id);
     }
 
     /**

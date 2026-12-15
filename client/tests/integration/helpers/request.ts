@@ -60,7 +60,6 @@ export async function createAccount(
 ): Promise<{ id: number; name: string }> {
     const accountData = {
         username: name,
-        default_password: name,
         is_active: true
     };
 

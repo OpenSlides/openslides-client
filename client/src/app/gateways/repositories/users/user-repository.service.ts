@@ -104,7 +104,6 @@ export class UserRepositoryService extends BaseRepository<ViewUser, User> {
             `is_physical_person`,
             `is_active`,
             `meeting_ids`,
-            `saml_id`,
             `member_number`,
             `external`
         ];
@@ -119,7 +118,6 @@ export class UserRepositoryService extends BaseRepository<ViewUser, User> {
         const accountListFields: TypedFieldset<User> = filterableListFields.concat([
             `committee_ids`,
             `committee_management_ids`,
-            `default_password`,
             `home_committee_id`
         ]);
 
@@ -129,14 +127,13 @@ export class UserRepositoryService extends BaseRepository<ViewUser, User> {
             .concat(filterableListFields)
             .concat([
                 `is_present_in_meeting_ids`,
-                `default_password`,
                 `committee_ids`,
                 `committee_management_ids`,
                 `home_committee_id`,
                 `external`
             ]);
 
-        const detailFields: TypedFieldset<User> = [`default_password`, `can_change_own_password`];
+        const detailFields: TypedFieldset<User> = [`can_change_own_password`];
 
         return {
             ...super.getFieldsets(),
@@ -272,7 +269,6 @@ export class UserRepositoryService extends BaseRepository<ViewUser, User> {
             member_number: partialUser.member_number,
             is_active: partialUser.is_active,
             is_physical_person: partialUser.is_physical_person,
-            default_password: partialUser.default_password,
             gender_id: partialUser.gender_id,
             email: partialUser.email,
             default_vote_weight: toDecimal(partialUser.default_vote_weight, false) as any,
