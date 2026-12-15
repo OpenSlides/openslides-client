@@ -176,7 +176,7 @@ export class ParticipantListFilterService extends BaseFilterListService<ViewUser
                     { condition: true, label: _(`Has an email address`) },
                     { condition: [false, null], label: _(`Has no email address`) }
                 ]
-            },
+            }
         ];
         return staticFilterOptions;
     }

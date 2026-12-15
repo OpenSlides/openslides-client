@@ -74,7 +74,7 @@ export class SearchUsersPresenterService {
                     username: entry.username,
                     first_name: entry.first_name,
                     last_name: entry.last_name,
-                    email: entry.email,
+                    email: entry.email
                 }))
             },
             minimizePayload
