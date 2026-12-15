@@ -61,38 +61,42 @@
                 }
             </mat-form-field>
 
-            <mat-form-field>
-                <mat-label>{{ 'Required majority' | translate }}</mat-label>
-                <mat-select panelClass="required-majority-panel" [formField]="form.required_majority">
-                    <mat-option value="no_majority">
-                        {{ 'no_majority' | translateKey: 'poll_required_majority' }}
-                    </mat-option>
-                    <mat-option value="two_third_majority">
-                        {{ 'two_third_majority' | translateKey: 'poll_required_majority' }}
-                    </mat-option>
-                    <mat-option value="absolute_majority">
-                        {{ 'absolute_majority' | translateKey: 'poll_required_majority' }}
-                    </mat-option>
-                    <mat-option value="simple_majority">
-                        {{ 'simple_majority' | translateKey: 'poll_required_majority' }}
-                    </mat-option>
-                </mat-select>
-                @if (form.required_majority().value() === 'absolute_majority') {
-                    <mat-hint
-                        [innerText]="
-                            'Indicates if a majority of more than 50% was reached, dependent on the 100%-base'
-                                | translate
-                        "
-                    ></mat-hint>
-                } @else if (form.required_majority().value() === 'two_third_majority') {
-                    <mat-hint
-                        [innerText]="
-                            'Indicates if a majority of two-thirds or more was reached, dependent on the 100%-base'
-                                | translate
-                        "
-                    ></mat-hint>
-                }
-            </mat-form-field>
+            @if (!isPercentBaseDisabled()) {
+                <mat-form-field>
+                    <mat-label>{{ 'Required majority' | translate }}</mat-label>
+                    <mat-select panelClass="required-majority-panel" [formField]="form.required_majority">
+                        <mat-option value="no_majority">
+                            {{ 'no_majority' | translateKey: 'poll_required_majority' }}
+                        </mat-option>
+                        <mat-option value="two_third_majority">
+                            {{ 'two_third_majority' | translateKey: 'poll_required_majority' }}
+                        </mat-option>
+                        <mat-option value="absolute_majority">
+                            {{ 'absolute_majority' | translateKey: 'poll_required_majority' }}
+                        </mat-option>
+                        <mat-option value="simple_majority">
+                            {{ 'simple_majority' | translateKey: 'poll_required_majority' }}
+                        </mat-option>
+                    </mat-select>
+                    @if (form.required_majority().value() === 'absolute_majority') {
+                        <mat-hint
+                            [innerText]="
+                                'Indicates if a majority of more than 50% was reached, dependent on the 100%-base'
+                                    | translate
+                            "
+                        ></mat-hint>
+                    } @else if (form.required_majority().value() === 'two_third_majority') {
+                        <mat-hint
+                            [innerText]="
+                                'Indicates if a majority of two-thirds or more was reached, dependent on the 100%-base'
+                                    | translate
+                            "
+                        ></mat-hint>
+                    }
+                </mat-form-field>
+            } @else {
+                <div></div>
+            }
 
             @if (!hideDisplayChart()) {
                 <mat-form-field>

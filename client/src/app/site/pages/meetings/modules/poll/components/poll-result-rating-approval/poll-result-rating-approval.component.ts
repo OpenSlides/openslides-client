@@ -50,10 +50,12 @@ export class PollResultRatingApprovalComponent extends PollResultBaseComponent<
         for (const option of this.options()) {
             const onehundredBase = this.config.value().getOptionOnehundredPercentBaseNum(option);
             let majority = false;
-            if (this.config.value().required_majority === PollRequiredMajority.AbsoluteMajority) {
-                majority = (+results[option.id]?.yes || 0) > onehundredBase / 2;
-            } else if (this.config.value().required_majority === PollRequiredMajority.TwoThirdMajority) {
-                majority = (+results[option.id]?.yes || 0) >= (onehundredBase * 2) / 3;
+            if (onehundredBase !== null) {
+                if (this.config.value().required_majority === PollRequiredMajority.AbsoluteMajority) {
+                    majority = (+results[option.id]?.yes || 0) > onehundredBase / 2;
+                } else if (this.config.value().required_majority === PollRequiredMajority.TwoThirdMajority) {
+                    majority = (+results[option.id]?.yes || 0) >= (onehundredBase * 2) / 3;
+                }
             }
             const row = {
                 option,

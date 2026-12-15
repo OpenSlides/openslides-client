@@ -12,6 +12,7 @@ import { ApprovalPollResult } from '../../../../pages/polls/view-models/poll-res
 import { PollParseNumberPipe } from '../../pipes/poll-parse-number/poll-parse-number.pipe';
 import { ChartComponent, ChartData } from '../chart/chart.component';
 import { PollResultBaseComponent } from '../poll-result-base.component';
+import { PollVoteOptionComponent } from '../poll-vote-option/poll-vote-option.component';
 
 const PollChartBarThickness = 20;
 
@@ -26,7 +27,14 @@ interface ResultRow {
 
 @Component({
     selector: 'os-poll-result-approval',
-    imports: [IconContainerComponent, ChartComponent, TranslatePipe, PollParseNumberPipe, NgTemplateOutlet],
+    imports: [
+        IconContainerComponent,
+        ChartComponent,
+        TranslatePipe,
+        PollParseNumberPipe,
+        NgTemplateOutlet,
+        PollVoteOptionComponent
+    ],
     templateUrl: './poll-result-approval.component.html',
     styleUrl: './poll-result-approval.component.scss',
     changeDetection: ChangeDetectionStrategy.OnPush
@@ -163,7 +171,12 @@ export class PollResultApprovalComponent extends PollResultBaseComponent<ViewPol
             return null;
         }
 
-        return this.formatResultDecimal((this.validBallots() / this.config.value().onehundredPercentBaseNum) * 100);
+        const amount = (this.validBallots() / this.config.value().onehundredPercentBaseNum) * 100;
+        if (this.onehundredPercentBase() === `yes_no_abstain` && amount !== 100) {
+            return null;
+        }
+
+        return this.formatResultDecimal(amount);
     });
 
     public invalidBallots = computed<number | null>(() => {

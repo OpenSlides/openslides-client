@@ -17,6 +17,11 @@ export abstract class PollFormBaseComponent<T extends Record<string, any> = Reco
 
     public formValid = computed<boolean>(() => this.form().valid());
 
+    public isPercentBaseDisabled = computed<boolean>(() => {
+        const form = this.form as unknown as FieldTree<{ onehundred_percent_base: string }>;
+        return form?.onehundred_percent_base().value() === `disabled`;
+    });
+
     public pollStarted = computed<boolean>(() => {
         return this.initialData().state && this.initialData().state !== PollState.Created;
     });
@@ -29,6 +34,20 @@ export abstract class PollFormBaseComponent<T extends Record<string, any> = Reco
             const current = form?.onehundred_percent_base().value();
             if (current && !bases.some(b => b[0] === current)) {
                 form.onehundred_percent_base().markAsTouched();
+            }
+        });
+        effect(() => {
+            const form = this.form as unknown as FieldTree<{
+                onehundred_percent_base: string;
+                required_majority: string;
+            }>;
+            const requiredMajority = form?.required_majority;
+            if (
+                form?.onehundred_percent_base().value() === `disabled` &&
+                requiredMajority &&
+                requiredMajority().value() !== `no_majority`
+            ) {
+                requiredMajority().value.set(`no_majority`);
             }
         });
     }

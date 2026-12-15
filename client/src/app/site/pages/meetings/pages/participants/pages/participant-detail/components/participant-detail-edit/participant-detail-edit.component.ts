@@ -4,6 +4,7 @@ import { ActivatedRoute } from '@angular/router';
 import { Id } from '@app/domain/definitions/key-types';
 import { CML, OML } from '@app/domain/definitions/organization-permission';
 import { Permission } from '@app/domain/definitions/permission';
+import { MeetingUserRepositoryService } from '@app/gateways/repositories/meeting_user';
 import { UserDetailViewComponent } from '@app/site/modules/user-components';
 import { BaseMeetingComponent } from '@app/site/pages/meetings/base/base-meeting.component';
 import { ViewGroup } from '@app/site/pages/meetings/pages/participants';
@@ -189,6 +190,7 @@ export class ParticipantDetailEditComponent extends BaseMeetingComponent impleme
         protected override translate: TranslateService,
         private route: ActivatedRoute,
         public repo: ParticipantControllerService,
+        private muRepo: MeetingUserRepositoryService,
         public sortService: ParticipantListSortService,
         public readonly committeeController: CommitteeControllerService,
         public readonly committeeSortService: CommitteeSortService,
@@ -298,7 +300,17 @@ export class ParticipantDetailEditComponent extends BaseMeetingComponent impleme
     }
 
     public updateByValueChange(event: any): void {
-        this.personalInfoFormValue = event;
+        this.personalInfoFormValue = { ...event };
+        if (event.vote_delegated_to_ids) {
+            this.personalInfoFormValue.vote_delegated_to_ids = event.vote_delegated_to_ids
+                .map((id: Id) => this.muRepo.getViewModel(id).user_id)
+                .filter((id: Id) => !!id);
+        }
+        if (event.vote_delegations_from_ids) {
+            this.personalInfoFormValue.vote_delegations_from_ids = event.vote_delegations_from_ids
+                .map((id: Id) => this.muRepo.getViewModel(id).user_id)
+                .filter((id: Id) => !!id);
+        }
         if (this.userDetailView.personalInfoForm.get(`locked_out`).disabled !== this.lockoutCheckboxDisabled) {
             if (this.lockoutCheckboxDisabled) {
                 this.userDetailView.personalInfoForm.get(`locked_out`).disable();

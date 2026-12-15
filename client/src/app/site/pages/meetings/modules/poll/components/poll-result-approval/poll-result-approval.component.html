@@ -1,4 +1,9 @@
 <div class="result-container">
+    @if (options().length === 1) {
+        <h3 class="result-title">
+            <os-poll-vote-option [option]="options()[0]" />
+        </h3>
+    }
     <div class="result-wrapper">
         <div class="result-table-wrapper">
             <table class="result-table">
