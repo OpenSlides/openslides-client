@@ -314,7 +314,7 @@
         }
         <table class="origin-view">
             @for (origin of currentOriginPage(); track origin.id; let last = $last; let first = $first) {
-                <tr class="basic-flex-container" [class]="!last ? 'motion-forward-path' : 'hidden-path'">
+                <tr class="basic-flex-container margin-left-3" [class]="!last ? 'motion-forward-path' : 'hidden-path'">
                     <td class="indicator-icon">
                         <div class="icon-overlay">
                             <mat-icon
@@ -328,7 +328,9 @@
                                 fiber_manual_record
                             </mat-icon>
                             @if (first && !!origin.origin_id) {
-                                <mat-icon class="motion-forward-icon move-icon-left icon-back">north</mat-icon>
+                                <mat-icon class="motion-forward-icon move-icon-left icon-back lower-margin-top">
+                                    expand_less
+                                </mat-icon>
                             }
                         </div>
                     </td>
