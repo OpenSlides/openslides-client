@@ -16,6 +16,8 @@ export default {
     'poll_state_change_action.finished': _(`Stop voting`),
     'poll_state_change_action.published': _(`Publish`),
     'poll_percent_base.no_general': _(`Sum of votes without general options`),
+    'poll_percent_base.no_abstain': _(`Sum of votes without general abstain`),
+    'poll_percent_base.no_nota': _(`Sum of votes without none of the above`),
     'poll_percent_base.yes_no': _(`Yes/No`),
     'poll_percent_base.yes_no_abstain': _(`Yes/No/Abstain`),
     'poll_percent_base.valid': _(`All valid ballots`),

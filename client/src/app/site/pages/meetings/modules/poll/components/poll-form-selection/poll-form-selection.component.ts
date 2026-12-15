@@ -79,11 +79,25 @@ export class PollFormSelectionComponent extends PollFormBaseComponent<PollFormSe
             this.form?.allow_nota().value() ||
             this.form?.allow_empty().value() ||
             this.form?.min_options_amount().value() === 0;
+        const canUseNoGeneralSingle =
+            (this.form?.allow_nota().value() && this.form?.allow_empty().value()) ||
+            this.form?.min_options_amount().value() === 0;
         return [
             ...((canUseNoGeneral ? [[`no_general`, _('Sum of votes without general options.')]] : []) as [
                 SelectionOnehundredPercentBase,
                 string
             ][]),
+            ...((canUseNoGeneralSingle
+                ? [
+                      [
+                          `no_nota`,
+                          this.form?.strike_out().value()
+                              ? _('Sum of votes without general approval.')
+                              : _('Sum of votes without general rejection.')
+                      ],
+                      [`no_empty`, _('Sum of votes without general abstain.')]
+                  ]
+                : []) as [SelectionOnehundredPercentBase, string][]),
             [`valid`, _('All valid ballots')],
             [`cast`, _('All casted ballots')],
             ...((this.formData()?.visibility !== PollVisibility.Manually
