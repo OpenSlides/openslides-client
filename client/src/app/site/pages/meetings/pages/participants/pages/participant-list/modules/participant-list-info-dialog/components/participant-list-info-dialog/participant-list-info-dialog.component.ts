@@ -53,6 +53,7 @@ export class ParticipantListInfoDialogComponent extends BaseUiComponent implemen
     private readonly _otherParticipantsSubject = new BehaviorSubject<ViewMeetingUser[]>([]);
     private _currentUser: ViewUser | null = null;
     private _voteDelegationEnabled = false;
+    private _limitVoteDelegationToSL = false; // set to true for testing. False by default
 
     public constructor(
         @Inject(MAT_DIALOG_DATA) public readonly infoDialog: InfoDialog,
@@ -73,13 +74,16 @@ export class ParticipantListInfoDialogComponent extends BaseUiComponent implemen
         this.subscriptions.push(
             this.participantRepo
                 .getSortedViewModelListObservable(this.userSortService.repositorySortingKey)
-                .subscribe(participants =>
+                .subscribe((participants: ViewUser[]) => {
+                    if (this._limitVoteDelegationToSL) {
+                        participants = this.filterByStructureLevel(participants);
+                    }
                     this._otherParticipantsSubject.next(
                         participants
                             .filter(participant => participant.id !== this._currentUser.id)
                             .map(participant => participant.getMeetingUser())
-                    )
-                ),
+                    );
+                }),
             this.meetingSettings
                 .get(`users_enable_vote_delegations`)
                 .subscribe(enabled => (this._voteDelegationEnabled = enabled))
@@ -99,5 +103,11 @@ export class ParticipantListInfoDialogComponent extends BaseUiComponent implemen
         } else {
             return _ => false;
         }
+    }
+
+    private filterByStructureLevel(participants: ViewUser[]): ViewUser[] {
+        return this._currentUser
+            .structure_level_ids()
+            .flatMap(id => participants.filter(participant => participant?.structure_level_ids()?.includes(id)));
     }
 }
