@@ -250,17 +250,17 @@ export class AutoupdateStreamPool extends HttpStreamPool<AutoupdateStream> {
     }
 
     private async handleError(stream: AutoupdateStream, error: any): Promise<void> {
-        if (error?.error.content?.type !== `auth`) {
+        if (!this.isAuthError(error)) {
             await this.waitUntilEndpointHealthy();
         }
 
         if (stream.failedConnects <= HTTP_POOL_CONFIG.RETRY_AMOUNT && error?.type !== ErrorType.CLIENT) {
-            if (error?.error.content?.type === `auth`) {
+            if (this.isAuthError(error)) {
                 await WorkerHttpAuth.update();
             }
 
             await this.connectStream(stream);
-        } else if (stream.failedConnects <= HTTP_POOL_CONFIG.RETRY_AMOUNT && error?.error.content?.type === `auth`) {
+        } else if (stream.failedConnects <= HTTP_POOL_CONFIG.RETRY_AMOUNT && this.isAuthError(error)) {
             if (await WorkerHttpAuth.update()) {
                 await this.connectStream(stream);
             } else {
@@ -286,6 +286,16 @@ export class AutoupdateStreamPool extends HttpStreamPool<AutoupdateStream> {
                 });
             }
         }
+    }
+
+    /**
+     * Auth errors reach this method in two shapes: as an HTTP error
+     * description, where the backend error (`{ type: 'auth', msg }`) is
+     * wrapped in the `error` property, and as a raw communication error
+     * received inside a stream.
+     */
+    private isAuthError(error: any): boolean {
+        return error?.error?.type === `auth` || error?.type === `auth`;
     }
 
     private splitStream(stream: AutoupdateStream): void {
