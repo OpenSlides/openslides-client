@@ -355,7 +355,7 @@
                                     *osPerms="permission.motionCanSeeOrigin; and: canView(origin)"
                                     class="slider-margin"
                                     [aria-label]="'Activate backtracking' | translate"
-                                    [checked]="originMotionStatus[origin.id]"
+                                    [checked]="originMotionStatus[origin.id] ?? false"
                                     [matTooltip]="'Activate backtracking' | translate"
                                     (change)="toggleOriginMotion($event, origin.id)"
                                 ></mat-slide-toggle>
