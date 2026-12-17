@@ -9,6 +9,12 @@
     <div class="title-slot">
         <h1 class="mock-h2">{{ 'Structure levels' | translate }}</h1>
     </div>
+    <!-- Menu -->
+    <ng-container class="menu-slot">
+        <button mat-icon-button type="button" [matMenuTriggerFor]="structureLevelListMenu">
+            <mat-icon>more_vert</mat-icon>
+        </button>
+    </ng-container>
 </os-head-bar>
 
 <os-list
@@ -106,3 +112,12 @@
         </button>
     </mat-dialog-actions>
 </ng-template>
+
+<mat-menu #structureLevelListMenu="matMenu">
+    <ng-template matMenuContent>
+        <button mat-menu-item [routerLink]="['/', activeMeetingId, 'participants', 'structure-levels', 'sort']">
+            <mat-icon>sort</mat-icon>
+            <span>{{ 'Sort' | translate }}</span>
+        </button>
+    </ng-template>
+</mat-menu>

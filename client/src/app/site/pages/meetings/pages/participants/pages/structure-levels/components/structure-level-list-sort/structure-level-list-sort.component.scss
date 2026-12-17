@@ -1,0 +1,51 @@
+.filter-hint {
+    padding: 0 16px;
+}
+
+.sort-header {
+    display: block;
+    padding: 0 8px;
+    width: auto;
+    text-align: center;
+
+    .button-menu {
+        display: inline-block;
+    }
+
+    .left {
+        float: left;
+    }
+
+    .right {
+        float: right;
+    }
+
+    mat-drawer {
+        min-width: 320px;
+    }
+
+    .current-filters {
+        display: inline-block;
+
+        div {
+            display: inline;
+        }
+    }
+}
+
+.row-information {
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.color {
+    display: inline-flex;
+    vertical-align: middle;
+    font-size: 18px;
+    width: 20px;
+    height: 20px;
+    margin-left: auto;
+    margin-right: 18px;
+    flex-shrink: 0;
+}

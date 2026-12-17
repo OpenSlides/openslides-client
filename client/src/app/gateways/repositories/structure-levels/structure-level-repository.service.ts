@@ -1,5 +1,6 @@
 import { Service } from '@angular/core';
 import { Id } from '@app/domain/definitions/key-types';
+import { TreeIdNode } from '@app/infrastructure/definitions/tree';
 import { _ } from '@ngx-translate/core';
 
 import { Identifiable } from '../../../domain/interfaces/identifiable';
@@ -39,5 +40,10 @@ export class StructureLevelRepositoryService extends BaseMeetingRelatedRepositor
     public delete(...ids: Id[]): Action<void> {
         const payload = ids.map(id => ({ id }));
         return this.createAction(StructureLevelAction.DELETE, payload);
+    }
+
+    public async sortItems(data: TreeIdNode[]): Promise<void> {
+        const payload = { meeting_id: this.activeMeetingId, tree: data };
+        await this.createAction(StructureLevelAction.SORT, payload);
     }
 }
