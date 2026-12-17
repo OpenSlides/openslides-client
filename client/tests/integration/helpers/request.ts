@@ -58,12 +58,14 @@ export async function os4request(context: BrowserContext, osAction: string, body
 
 export async function createAccount(
     context: BrowserContext,
-    name: string = `TestUser_${Date.now().toString()}`
+    name: string = `TestUser_${Date.now().toString()}`,
+    additionalData: Record<string, any> = {}
 ): Promise<{ id: number; name: string }> {
     const accountData = {
         username: name,
         default_password: name,
-        is_active: true
+        is_active: true,
+        ...additionalData
     };
 
     return await os4request(context, `user.create`, accountData).then(res => ({ id: res.id, name }));
