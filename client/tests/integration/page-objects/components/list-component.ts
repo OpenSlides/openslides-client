@@ -17,6 +17,14 @@ export class ListComponent {
         return this.osList.locator('.scrolling-table-row', { has: this.osList.locator(`a[href="${url}"]`) });
     }
 
+    /**
+     * Lists scroll virtually and only render the visible rows, so filtering
+     * through the search bar is the reliable way to reach a specific row.
+     */
+    async searchFor(value: string) {
+        await this.page.getByPlaceholder(`Search`).fill(value);
+    }
+
     async openRowMenu(row: Locator) {
         await row.scrollIntoViewIfNeeded();
         await row.locator('button.mat-mdc-menu-trigger').click();

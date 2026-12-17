@@ -33,7 +33,7 @@ test.describe('Testing accounts', () => {
         await login(context);
         await page.goto(`/accounts`);
         const listComponent = new ListComponent(page);
-        await listComponent.getRowByText(account.name).scrollIntoViewIfNeeded();
+        await listComponent.searchFor(account.name);
         await listComponent.getRowByText(account.name).click();
         await expect(page).toHaveURL(`/accounts/${account.id}`);
         await expect(page.locator(`body`)).toContainText(account.name);
@@ -64,6 +64,7 @@ test.describe('Testing accounts', () => {
         await login(context);
         await page.goto('/accounts');
         const listComponent = new ListComponent(page);
+        await listComponent.searchFor(account.name);
         await listComponent.openRowMenu(listComponent.getRowByText(account.name));
         await page.locator(`a[href="/accounts/${account.id}/edit"]`).click();
         await expect(page).toHaveURL(`/accounts/${account.id}/edit`);
@@ -78,6 +79,7 @@ test.describe('Testing accounts', () => {
     test('receives a account name change', async ({ context, page }) => {
         await login(context);
         await page.goto('/accounts');
+        await new ListComponent(page).searchFor(account.name);
         await page.locator(`a[href="/accounts/${account.id}"]`).click();
         await expect(page.locator(`body`)).toContainText(account.name);
         const updatedName = 'Updated Name';
@@ -95,6 +97,7 @@ test.describe('Testing accounts', () => {
         await page.goto('/accounts');
         const delAccount = await createAccount(context, `TestDeleteAccount_${Date.now().toString()}`);
         const listComponent = new ListComponent(page);
+        await listComponent.searchFor(delAccount.name);
         await listComponent.openRowMenu(listComponent.getRowByText(delAccount.name));
         await listComponent.clickMenuItem(`Delete`);
         await page.locator('os-user-delete-dialog').getByRole('button', { name: `Yes, delete` }).click();

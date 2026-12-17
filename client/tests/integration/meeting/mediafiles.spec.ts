@@ -1,4 +1,6 @@
-import { BrowserContext, expect, test } from '@playwright/test';
+import { readFileSync } from 'fs';
+
+import { expect, test } from '@playwright/test';
 
 import { login, logout } from '../helpers/auth';
 import {
@@ -9,38 +11,18 @@ import {
     deleteMeetings,
     os4request
 } from '../helpers/request';
+import { HeadBar } from '../page-objects/components/head-bar';
 import { ListComponent } from '../page-objects/components/list-component';
 
-/**
- * The mediafile actions only return the new ids, so the created objects
- * must be fetched from the datastore to check their fields.
- */
-async function getMediafiles(context: BrowserContext, ids: number[]): Promise<Record<number, Record<string, any>>> {
-    const response = await context.request.post(`/system/autoupdate?single=1`, {
-        data: [
-            {
-                collection: `mediafile`,
-                fields: { title: null, is_directory: null, parent_id: null, filesize: null, filename: null },
-                ids
-            }
-        ]
-    });
-    expect(response.ok()).toBeTruthy();
-    const body = (await response.json()) as Record<string, any>;
-    const mediafiles: Record<number, Record<string, any>> = {};
-    for (const [key, value] of Object.entries(body)) {
-        const parts = key.split(`/`);
-        const id = Number(parts[1]);
-        mediafiles[id] = mediafiles[id] || {};
-        mediafiles[id][parts.slice(2).join(`/`)] = value;
-    }
-    return mediafiles;
-}
-
 test.describe(`meeting mediafile tests`, () => {
+    // The tests share the directory and file created in the first test.
+    test.describe.configure({ mode: `serial` });
+
     let username = `MediafileTestUser`;
     let meeting: { id: number; committeeId: number; name: string };
     let account: { id: number; name: string };
+    let directoryId: number;
+    let fileContent: string;
     const createdMediafileIds: number[] = [];
 
     test.beforeAll(async ({ browser }) => {
@@ -65,68 +47,74 @@ test.describe(`meeting mediafile tests`, () => {
         await logout(context);
     });
 
-    test(`upload a file via the upload page and download it from the media service`, async ({ context, page }) => {
+    test(`create a directory and upload a file into it through the UI`, async ({ context, page }) => {
         await login(context, username);
-        const content = `Integration test file content ${Date.now().toString()}`;
+        fileContent = `Integration test file content ${Date.now().toString()}`;
 
-        await page.goto(`/${meeting.id}/mediafiles/upload`);
+        await page.goto(`/${meeting.id}/mediafiles`);
+
+        // Create a new directory with the "New folder" dialog.
+        await page
+            .locator(`.sticky-toolbar button`, { has: page.locator(`mat-icon`, { hasText: `create_new_folder` }) })
+            .click();
+        const dialog = page.getByRole(`dialog`);
+        await expect(dialog).toContainText(`New directory`);
+        await dialog.locator(`input[formcontrolname="title"]`).fill(`Integration test directory`);
+        await dialog.getByRole(`button`, { name: `Save` }).click();
+        await expect(dialog).toBeHidden();
+
+        // The new directory shows up in the list and can be opened by clicking it.
+        const directoryLink = page
+            .locator(`a[aria-label="Navigate to the folder 'Integration test directory'"]`)
+            .first();
+        await expect(directoryLink).toBeVisible();
+        await directoryLink.click();
+        await expect(page).toHaveURL(new RegExp(`/${meeting.id}/mediafiles/\\d+$`));
+        directoryId = Number(page.url().split(`/`).pop());
+        createdMediafileIds.push(directoryId);
+
+        // Upload a file into the directory via the "New file" main button.
+        await new HeadBar(page).mainButton(`New file`).click();
+        await expect(page).toHaveURL(new RegExp(`/${meeting.id}/mediafiles/upload/${directoryId}$`));
         await page.setInputFiles(`input[type="file"]`, {
             name: `integration-test.txt`,
             mimeType: `text/plain`,
-            buffer: Buffer.from(content)
+            buffer: Buffer.from(fileContent)
         });
-        await page.getByRole(`button`, { name: `Upload` }).click();
+        await page.getByRole(`button`, { name: `Upload`, exact: true }).click();
 
-        // After a successful upload the app navigates back to the files page,
+        // After a successful upload the app returns to the directory,
         // where the new file must show up via the autoupdate stream.
-        await expect(page).toHaveURL(new RegExp(`/${meeting.id}/mediafiles$`));
-        const fileList = new ListComponent(page);
-        const row = fileList.getRowByText(`integration-test.txt`);
-        await expect(row).toBeVisible();
+        await expect(page).toHaveURL(new RegExp(`/${meeting.id}/mediafiles/${directoryId}$`));
+        const fileRow = new ListComponent(page).getRowByText(`integration-test.txt`);
+        await expect(fileRow).toBeVisible();
 
-        // File rows link to the media service download URL.
-        const downloadUrl = await row.locator(`a.detail-link`).first().getAttribute(`href`);
+        // Record the new file id from its download link for cleanup.
+        const downloadUrl = await fileRow.locator(`a.detail-link`).first().getAttribute(`href`);
         expect(downloadUrl).toMatch(/^\/system\/media\/get\/\d+$/);
         createdMediafileIds.push(Number(downloadUrl?.split(`/`).pop()));
-
-        // The media service must deliver the uploaded file unchanged.
-        const download = await context.request.get(downloadUrl!);
-        expect(download.ok()).toBeTruthy();
-        expect(await download.text()).toBe(content);
         await logout(context);
     });
 
-    test(`upload a file into a new directory via the API`, async ({ context }) => {
+    test(`download the uploaded file through the file list`, async ({ context, page }) => {
         await login(context, username);
-        const content = `Directory test file content ${Date.now().toString()}`;
+        await page.goto(`/${meeting.id}/mediafiles/${directoryId}`);
+        const fileRow = new ListComponent(page).getRowByText(`integration-test.txt`);
+        await expect(fileRow).toBeVisible();
 
-        const directory = await os4request(context, `mediafile.create_directory`, {
-            owner_id: `meeting/${meeting.id}`,
-            title: `Integration test directory`,
-            access_group_ids: []
-        });
-        createdMediafileIds.push(directory.id);
+        // The download link must be handled as a browser download by the client.
+        const [download] = await Promise.all([
+            context.waitForEvent(`download`),
+            fileRow.locator(`a.detail-link[aria-label^="Download the file"]`).first().click()
+        ]);
+        expect(download.suggestedFilename()).toBe(`integration-test.txt`);
+        const downloadPath = await download.path();
+        expect(readFileSync(downloadPath!, `utf8`)).toBe(fileContent);
 
-        const mediafile = await os4request(context, `mediafile.upload`, {
-            owner_id: `meeting/${meeting.id}`,
-            title: `integration-test-directory.txt`,
-            filename: `integration-test-directory.txt`,
-            file: Buffer.from(content).toString(`base64`),
-            parent_id: directory.id,
-            access_group_ids: []
-        });
-        createdMediafileIds.push(mediafile.id);
-
-        const mediafiles = await getMediafiles(context, [directory.id, mediafile.id]);
-        expect(mediafiles[directory.id].is_directory).toBe(true);
-        // Fields with their default value are omitted by the autoupdate endpoint.
-        expect(mediafiles[mediafile.id].is_directory).toBeFalsy();
-        expect(mediafiles[mediafile.id].parent_id).toBe(directory.id);
-        expect(mediafiles[mediafile.id].filesize).toBe(Buffer.byteLength(content));
-
-        const download = await context.request.get(`/system/media/get/${mediafile.id}`);
-        expect(download.ok()).toBeTruthy();
-        expect(await download.text()).toBe(content);
+        // The target=_blank link may leave an extra tab behind; close it.
+        for (const extraPage of context.pages().slice(1)) {
+            await extraPage.close().catch(() => {});
+        }
         await logout(context);
     });
 });
