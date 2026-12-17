@@ -21,4 +21,8 @@ export class ListComponent {
         await row.scrollIntoViewIfNeeded();
         await row.locator('button.mat-mdc-menu-trigger').click();
     }
+
+    async clickMenuItem(entry: string) {
+        await this.page.locator('.mat-mdc-menu-content button', { hasText: entry }).first().click();
+    }
 }

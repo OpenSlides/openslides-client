@@ -151,7 +151,6 @@
     <div *osScrollingTableCell="'menu'; row as committee; config: { width: 40 }">
         <button
             *osOmlPerms="OML.can_manage_organization"
-            data-cy="committeeListSingleMenuTrigger"
             mat-icon-button
             [disabled]="isMultiSelect"
             [matMenuTriggerData]="{ committee: committee }"
@@ -166,7 +165,6 @@
 <mat-menu #singleCommitteeMenu="matMenu">
     <ng-template let-committee="committee" matMenuContent>
         <a
-            data-cy="committeeListSingleEditButton"
             mat-menu-item
             type="button"
             [queryParams]="{ committeeId: committee.id }"
@@ -180,7 +178,6 @@
 
         <button
             class="red-warning-text"
-            data-cy="committeeListSingleDeleteButton"
             mat-menu-item
             type="button"
             [disabled]="hasCommitteeChildren(committee)"

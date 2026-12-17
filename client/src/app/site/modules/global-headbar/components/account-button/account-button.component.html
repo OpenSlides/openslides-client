@@ -1,9 +1,4 @@
-<button
-    class="accountButton flex-center"
-    data-cy="accountButton"
-    [aria-label]="getAriaLabel()"
-    [matMenuTriggerFor]="userMenu"
->
+<button class="accountButton flex-center" [aria-label]="getAriaLabel()" [matMenuTriggerFor]="userMenu">
     @if (isPresent) {
         <div class="fake-fab-button flex-center">
             <mat-icon class="icon-16">done</mat-icon>
@@ -110,7 +105,7 @@
                     <span class="menu-text">{{ 'My account' | translate }}</span>
                 </button>
                 <!-- logout -->
-                <button data-cy="accountLogoutButton" mat-menu-item (click)="logout()">
+                <button mat-menu-item (click)="logout()">
                     <mat-icon class="menu-icon">logout</mat-icon>
                     <span class="menu-text">{{ 'Logout' | translate }}</span>
                 </button>

@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 
 import { login, logout } from '../helpers/auth';
 import { createAccount, createMeeting, deleteAccounts, deleteCommittees, deleteMeetings } from '../helpers/request';
+import { GlobalSearch } from '../page-objects/components/global-search';
 
 test.describe('Testing global search', () => {
     let username = 'GlobalSearchTestUser';
@@ -28,23 +29,25 @@ test.describe('Testing global search', () => {
 
     test('search for demo meeting', async ({ context, page }) => {
         await login(context);
+        const globalSearch = new GlobalSearch(page);
         await page.goto('/');
-        await page.locator('button[aria-label="Global search"]').click();
-        await page.getByPlaceholder('Search').fill('Demo');
-        await page.locator('input[value="meetings"]').click();
-        await page.getByPlaceholder('Search').press('Enter');
-        await expect(page.locator('.search-results-category')).toContainText('Demo Meeting');
+        await globalSearch.open();
+        await globalSearch.searchInput.fill('Demo');
+        await page.getByRole(`radio`, { name: `Meeting title` }).click();
+        await globalSearch.searchInput.press(`Enter`);
+        await expect(globalSearch.results).toContainText('Demo Meeting');
         await logout(context);
     });
 
     test('search for blup meeting and find nothing', async ({ context, page }) => {
         await login(context);
+        const globalSearch = new GlobalSearch(page);
         await page.goto('/');
-        await page.locator('button[aria-label="Global search"]').click();
-        await page.getByPlaceholder('Search').fill('blup');
-        await page.locator('input[value="meetings"]').click();
-        await page.getByPlaceholder('Search').press('Enter');
-        await expect(page.locator('h3.search-no-results')).toContainText('No results found');
+        await globalSearch.open();
+        await globalSearch.searchInput.fill('blup');
+        await page.getByRole(`radio`, { name: `Meeting title` }).click();
+        await globalSearch.searchInput.press(`Enter`);
+        await expect(globalSearch.noResults).toContainText('No results found');
         await logout(context);
     });
 });

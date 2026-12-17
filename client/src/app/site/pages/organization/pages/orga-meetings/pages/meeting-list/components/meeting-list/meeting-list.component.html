@@ -177,7 +177,6 @@
     <div *osScrollingTableCell="'menu'; row as meeting; config: { width: 40 }">
         <button
             *osCmlPerms="CML.can_manage; committeeId: $safeNavigationMigration(meeting.committee?.id)"
-            data-cy="meetingListSingleMenuTrigger"
             mat-icon-button
             [disabled]="isMultiSelect"
             [matMenuTriggerData]="{ meeting: meeting }"
@@ -192,20 +191,14 @@
 <mat-menu #singleMeetingMenu="matMenu">
     <ng-template let-meeting="meeting" matMenuContent>
         @if (!meeting.isArchived) {
-            <button data-cy="meetingListSingleEditButton" mat-menu-item type="button" (click)="editSingle(meeting)">
+            <button mat-menu-item type="button" (click)="editSingle(meeting)">
                 <mat-icon>edit</mat-icon>
                 <span>
                     {{ 'Edit' | translate }}
                 </span>
             </button>
         }
-        <button
-            class="red-warning-text"
-            data-cy="meetingListSingleDeleteButton"
-            mat-menu-item
-            type="button"
-            (click)="doDelete(meeting)"
-        >
+        <button class="red-warning-text" mat-menu-item type="button" (click)="doDelete(meeting)">
             <mat-icon>delete</mat-icon>
             <span>
                 {{ 'Delete' | translate }}

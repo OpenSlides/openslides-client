@@ -8,6 +8,7 @@ import {
     deleteMeetings,
     os4request
 } from '../helpers/request';
+import { HeadBar } from '../page-objects/components/head-bar';
 
 test.describe('agenda tests', () => {
     let username = `AgendaTestUser`;
@@ -60,7 +61,7 @@ test.describe('agenda tests', () => {
         await page.locator(`a[href="/${meeting.id}/agenda/topics/${topic.sequential_number}"]`).click();
         await expect(page).toHaveURL(`/${meeting.id}/agenda/topics/${topic.sequential_number}`);
         await expect(page.locator(`body`)).toContainText(topic.name);
-        await page.locator('[data-cy=headbarBackButton]').click();
+        await new HeadBar(page).backButton.click();
         await expect(page).toHaveURL(`/${meeting.id}/agenda`);
         await logout(context);
     });
@@ -68,10 +69,10 @@ test.describe('agenda tests', () => {
     test('create agenda item', async ({ context, page }) => {
         await login(context, username);
         await page.goto(`/${meeting.id}/agenda`);
-        await page.locator('[data-cy=headbarMainButton]').click();
+        await new HeadBar(page).mainButton(`New topic`).click();
         const agendaTitle = `AgendaCreateTest${Date.now().toString()}`;
         await page.locator('[formcontrolname=title]').fill(agendaTitle);
-        await page.locator('[data-cy=headbarSaveButton]').click();
+        await new HeadBar(page).saveButton.click();
         await expect(page.locator(`.title-line`, { hasText: agendaTitle })).toBeVisible();
         await logout(context);
     });
