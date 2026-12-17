@@ -31,7 +31,4 @@ export async function logout(context: BrowserContext, requestContext?: APIReques
     });
 
     expect(response.ok()).toBeTruthy();
-    await context.setExtraHTTPHeaders({
-        authentication: ''
-    });
 }
