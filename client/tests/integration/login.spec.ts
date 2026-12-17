@@ -174,7 +174,7 @@ test.describe(`Testing the sign in and out process`, () => {
             await page.getByLabel(`Password`).fill(DELEGATE_NAME);
             await page.getByRole(`button`, { name: `Login` }).click();
         };
-        loginDelegate();
+        await loginDelegate();
         await expect(page).not.toHaveURL(`/login`);
         await expect(page).not.toHaveURL(`/${DEFAULT_MEETING_ID}/login`);
         await expect(page).toHaveURL(`/${DEFAULT_MEETING_ID}`);
@@ -183,7 +183,7 @@ test.describe(`Testing the sign in and out process`, () => {
         await page.getByText(`Logout`).first().click();
         await expect(page).toHaveURL(`/login`);
 
-        loginDelegate();
+        await loginDelegate();
         await expect(page).not.toHaveURL(`/login`);
         await expect(page).not.toHaveURL(`/${DEFAULT_MEETING_ID}/login`);
         await expect(page).toHaveURL(`/${DEFAULT_MEETING_ID}`);

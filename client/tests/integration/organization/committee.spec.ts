@@ -91,7 +91,7 @@ test.describe('Testing committees', () => {
     test('deletes a committee', async ({ context, page }) => {
         await login(context);
         await page.goto(`/committees`);
-        let delCommittee = await createCommittee(context, `TestDeleteCommittee ${Date.now().toString()}`);
+        const delCommittee = await createCommittee(context, `TestDeleteCommittee ${Date.now().toString()}`);
         const listComponent = new ListComponent(page);
         await listComponent.openRowMenu(listComponent.getRowByText(delCommittee.name));
         await page.locator('.mat-mdc-menu-content button', { hasText: `Delete` }).first().click();
