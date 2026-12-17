@@ -9,6 +9,7 @@ import {
     deleteMeetings,
     os4request
 } from '../helpers/request';
+import { GlobalSearch } from '../page-objects/components/global-search';
 
 test.describe('Testing meeting search', () => {
     let username = 'MeetingSearchTestUser';
@@ -45,25 +46,27 @@ test.describe('Testing meeting search', () => {
 
     test('search for agenda topic in meeting', async ({ context, page }) => {
         await login(context);
+        const globalSearch = new GlobalSearch(page);
         await page.goto(`/${meeting.id}`);
-        await page.locator('button[aria-label="Global search"]').click();
-        await page.getByPlaceholder('Search').fill('AgendaTest');
-        await page.locator('input[value="current"]').click();
-        await page.locator('.filter-section').locator('.mdc-label', { hasText: 'Agenda' }).click();
-        await page.getByPlaceholder('Search').press('Enter');
-        await expect(page.locator('.search-results-category')).toContainText('AgendaTestTopic');
+        await globalSearch.open();
+        await globalSearch.searchInput.fill('AgendaTest');
+        await page.getByRole(`radio`, { name: `This meeting` }).click();
+        await page.getByRole(`checkbox`, { name: `Agenda` }).click();
+        await globalSearch.searchInput.press(`Enter`);
+        await expect(globalSearch.results).toContainText('AgendaTestTopic');
         await logout(context);
     });
 
     test('search for blup in meeting and find nothing', async ({ context, page }) => {
         await login(context);
+        const globalSearch = new GlobalSearch(page);
         await page.goto(`/${meeting.id}`);
-        await page.locator('button[aria-label="Global search"]').click();
-        await page.getByPlaceholder('Search').fill('blup');
-        await page.locator('input[value="current"]').click();
-        await page.locator('.filter-section').locator('.mdc-label', { hasText: 'Agenda' }).click();
-        await page.getByPlaceholder('Search').press('Enter');
-        await expect(page.locator('h3.search-no-results')).toContainText('No results found');
+        await globalSearch.open();
+        await globalSearch.searchInput.fill('blup');
+        await page.getByRole(`radio`, { name: `This meeting` }).click();
+        await page.getByRole(`checkbox`, { name: `Agenda` }).click();
+        await globalSearch.searchInput.press(`Enter`);
+        await expect(globalSearch.noResults).toContainText('No results found');
         await logout(context);
     });
 });
