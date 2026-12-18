@@ -19,6 +19,7 @@ export async function os4request(context: BrowserContext, osAction: string, body
         await new Promise(r => setTimeout(r, 1000));
         const workerFqid = responseBody?.results[0][0].fqid;
         const workerId = workerFqid.split(`/`)[1];
+        let lastState = `unknown`;
         for (let i = 0; i <= 5; i++) {
             await new Promise(r => setTimeout(r, 1000 + i * 1000));
             const workerStat = await context.request.post(`/system/autoupdate?single=1`, {
@@ -32,8 +33,9 @@ export async function os4request(context: BrowserContext, osAction: string, body
             });
 
             const auBody = await workerStat.json();
-            expect(auBody[`${workerFqid}/state`]).not.toBe(`aborted`);
-            if (auBody[`${workerFqid}/state`] === `end`) {
+            lastState = auBody[`${workerFqid}/state`];
+            expect(lastState).not.toBe(`aborted`);
+            if (lastState === `end`) {
                 const actionResponse = auBody[`${workerFqid}/response`];
                 expect(actionResponse?.status_code).toBe(200);
                 expect(actionResponse?.success).toBeTruthy();
@@ -41,7 +43,7 @@ export async function os4request(context: BrowserContext, osAction: string, body
                 return actionResponse?.results[0][0];
             }
         }
-        expect(`run`).not.toBe(`end`);
+        throw new Error(`Action worker ${workerFqid} did not finish in time (last state: ${lastState})`);
     }
 
     expect(response.status()).toBe(200);
@@ -56,12 +58,14 @@ export async function os4request(context: BrowserContext, osAction: string, body
 
 export async function createAccount(
     context: BrowserContext,
-    name: string = `TestUser_${Date.now().toString()}`
+    name: string = `TestUser_${Date.now().toString()}`,
+    additionalData: Record<string, any> = {}
 ): Promise<{ id: number; name: string }> {
     const accountData = {
         username: name,
         default_password: name,
-        is_active: true
+        is_active: true,
+        ...additionalData
     };
 
     return await os4request(context, `user.create`, accountData).then(res => ({ id: res.id, name }));

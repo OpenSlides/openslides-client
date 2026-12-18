@@ -15,7 +15,7 @@
             </button>
         }
         @if (isOrgaAdmin()) {
-            <button data-cy="committeeMenuTrigger" mat-icon-button type="button" [matMenuTriggerFor]="committeeMenu">
+            <button mat-icon-button type="button" [matMenuTriggerFor]="committeeMenu">
                 <mat-icon>more_vert</mat-icon>
             </button>
         }
@@ -285,7 +285,6 @@
         @if (currentCommitteeObservable | async; as committee) {
             <a
                 *osOmlPerms="OML.can_manage_organization; allowCommitteeAdmin: true"
-                data-cy="committeeEditAnchor"
                 mat-menu-item
                 [queryParams]="{ committeeId: committeeId }"
                 [routerLink]="['/', 'committees', 'edit-committee']"

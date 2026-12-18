@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { login, logout } from '../helpers/auth';
 import { createCommittee, deleteCommittees, os4request } from '../helpers/request';
+import { HeadBar } from '../page-objects/components/head-bar';
 import { ListComponent } from '../page-objects/components/list-component';
 
 test.describe('Testing committees', () => {
@@ -36,7 +37,7 @@ test.describe('Testing committees', () => {
         await listComponent.getRowByText(committee.name).click();
         await expect(page).toHaveURL(`/committees/${committee.id}`);
         await expect(page.locator(`body`)).toContainText(committee.name);
-        await page.locator(`.breadcrumb-nav-bar .breadcrumb:first-of-type`).click();
+        await page.locator(`.breadcrumb-nav-bar button.breadcrumb`).first().click();
         await expect(page).toHaveURL(`/committees`);
         await logout(context);
     });
@@ -44,12 +45,12 @@ test.describe('Testing committees', () => {
     test('creates a committee', async ({ context, page }) => {
         await login(context);
         await page.goto(`/committees`);
-        await page.locator('[data-cy=headbarMainButton]').click();
+        await new HeadBar(page).mainButton(`New committee`).click();
         await expect(page).toHaveURL(`/committees/create`);
         const committeeName = `Committee ${Date.now().toString()}`;
-        await page.locator('[data-cy=committeeName]').fill(committeeName);
+        await page.getByLabel(`Title`).fill(committeeName);
 
-        await page.locator('[data-cy=headbarSaveButton]').click();
+        await new HeadBar(page).saveButton.click();
 
         await expect(page).not.toHaveURL(`/committees/create`);
         await expect(page.locator(`body`)).toContainText(committeeName);
@@ -81,8 +82,8 @@ test.describe('Testing committees', () => {
         await page.locator(`a[href="/committees/edit-committee?committeeId=${committee.id}"]`).click();
         await expect(page).toHaveURL(`/committees/edit-committee?committeeId=${committee.id}`);
         const committeeDescription = 'Hahaha';
-        await page.locator('[data-cy=committeeDescription]').fill(committeeDescription);
-        await page.locator('[data-cy=headbarSaveButton]').click();
+        await page.getByLabel(`Description`).fill(committeeDescription);
+        await new HeadBar(page).saveButton.click();
         await expect(page).toHaveURL(`/committees/${committee.id}`);
         await expect(page.locator(`body`)).toContainText(committeeDescription);
         await logout(context);
@@ -91,11 +92,11 @@ test.describe('Testing committees', () => {
     test('deletes a committee', async ({ context, page }) => {
         await login(context);
         await page.goto(`/committees`);
-        let delCommittee = await createCommittee(context, `TestDeleteCommittee ${Date.now().toString()}`);
+        const delCommittee = await createCommittee(context, `TestDeleteCommittee ${Date.now().toString()}`);
         const listComponent = new ListComponent(page);
         await listComponent.openRowMenu(listComponent.getRowByText(delCommittee.name));
-        await page.locator('.mat-mdc-menu-content button', { hasText: `Delete` }).first().click();
-        await page.locator('os-choice-dialog button', { hasText: `Yes` }).first().click();
+        await listComponent.clickMenuItem(`Delete`);
+        await page.locator('os-choice-dialog').getByRole('button', { name: `Yes`, exact: true }).click();
         await expect(listComponent.getRowByText(delCommittee.name)).toBeHidden();
         await logout(context);
     });

@@ -1,4 +1,5 @@
 import { Locator, Page } from '@playwright/test';
+import { HeadBar } from '../../components/head-bar';
 
 export class MeetingHomePage {
     private readonly page: Page;
@@ -10,7 +11,7 @@ export class MeetingHomePage {
         this.page = page;
         this.frontPageTitle = page.locator(`mat-sidenav-content`).locator(`#start-page-content > h1`);
         this.welcomeText = page.locator(`mat-sidenav-content`).locator(`#start-page-content > div`);
-        this.editButton = page.locator(`[data-cy=headbarMainButton]`);
+        this.editButton = new HeadBar(page).mainButton(`Edit`);
     }
 
     async goto(meetingId: number) {
