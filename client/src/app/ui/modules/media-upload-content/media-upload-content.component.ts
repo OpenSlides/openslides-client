@@ -1,4 +1,14 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, inject, Input, OnInit, Output } from '@angular/core';
+import {
+    ChangeDetectionStrategy,
+    Component,
+    ElementRef,
+    EventEmitter,
+    inject,
+    Input,
+    OnInit,
+    Output,
+    viewChild
+} from '@angular/core';
 import { FormsModule, ReactiveFormsModule, UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
@@ -41,6 +51,8 @@ export interface UploadSuccessEvent {
     ]
 })
 export class MediaUploadContentComponent extends BaseUiComponent implements OnInit {
+    public titleInput = viewChild<ElementRef<HTMLInputElement>>('inputTitle');
+
     /**
      * Determine wether to show the progress bar
      */
@@ -120,12 +132,26 @@ export class MediaUploadContentComponent extends BaseUiComponent implements OnIn
         file.title = newTitle;
     }
 
+    public getFileName(file: FileData): { title: string; extension: string } {
+        const name = file.mediafile.name;
+        const lastDot = name.lastIndexOf('.');
+        return {
+            title: lastDot > 0 ? name.substring(0, lastDot) : name,
+            extension: lastDot > 0 ? name.substring(lastDot + 1) : ''
+        };
+    }
+
     public uploadSucceeded(uploadedIds: Id[]): void {
         this.uploadSuccessEvent.emit({ uploadedIds, parentId: this.directoryId });
     }
 
     public getUploadFileFn(): (file: FileData) => Promise<Identifiable> {
         return async file => {
+            file.mediafile = new File(
+                [file.mediafile],
+                this.titleInput().nativeElement.value + '.' + this.getFileName(file).extension,
+                { type: file.mediafile.type }
+            );
             const payload = {
                 filename: file.mediafile.name,
                 file: await toBase64(file.mediafile),
