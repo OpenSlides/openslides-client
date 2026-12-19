@@ -133,30 +133,34 @@ export class MotionMetaDataComponent extends BaseMotionDetailChildComponent impl
     }
 
     public currentOriginPage = signal<ViewMotion[]>([]);
-    private currentPageIndex = 0;
     public originTreeData = signal<ViewMotion[][]>([]);
+    private currentPageIndex = 0;
 
     public refreshOriginMotions(): void {
-        const futureList: ViewMotion[] =
-            this.displayFutureForward() && this.motion.all_derived_motions ? [...this.motion.all_derived_motions] : [];
-        const pastList: ViewMotion[] =
-            this.displayFutureForward() || this.motion.origin_id ? [...this.motion.all_origins] : [];
+        const futureList: ViewMotion[] = [];
+        const pastList: ViewMotion[] = [];
 
         if (this.displayFutureForward()) {
+            if (this.motion.all_derived_motions) {
+                futureList.push(...this.motion.all_derived_motions);
+            }
+            if (this.motion.origin_id) {
+                pastList.push(...this.motion.all_origins);
+            }
             if (futureList.length > 0 || pastList.length > 0) {
                 futureList.push(this.motionRepo.getViewModel(this.motion.id));
             }
-            const origin_ids: number[] = [];
+            const originIds: number[] = [];
 
             for (const motion of futureList) {
-                if (motion.origin_id && !origin_ids.includes(motion.origin_id) && this.motion !== motion) {
+                if (motion.origin_id && !originIds.includes(motion.origin_id) && this.motion !== motion) {
                     const originMotion = this.motionRepo.getViewModel(motion.origin_id);
                     if (originMotion) {
                         futureList.push(originMotion);
                     }
                 }
                 if (motion.origin_id) {
-                    origin_ids.push(motion.origin_id);
+                    originIds.push(motion.origin_id);
                 }
             }
         }
@@ -448,6 +452,10 @@ export class MotionMetaDataComponent extends BaseMotionDetailChildComponent impl
     }
 
     private createForwardTree(list: ViewMotion[], origins: ViewMotion[]): ViewMotion[][] {
+        if (list.length === 0 && origins.length === 0) {
+            return [];
+        }
+
         const cleanList = this.returnBasedOnId(list);
         const cleanOrigin = this.returnBasedOnId(origins);
 
