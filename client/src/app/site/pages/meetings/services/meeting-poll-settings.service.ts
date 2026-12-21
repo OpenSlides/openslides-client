@@ -126,6 +126,9 @@ export class MeetingPollSettingsService {
         collection: MeetingPollSettingCollection,
         key: T
     ): MeetingPollSetting[T] | null {
-        return this.activeMeetingService.meeting[`${collection}_poll_config`][key];
+        const meeting = this.activeMeetingService.meeting;
+        const pollSettingsCollection = meeting ? meeting[`${collection}_poll_config`] : null;
+
+        return pollSettingsCollection ? pollSettingsCollection[key] : null;
     }
 }
