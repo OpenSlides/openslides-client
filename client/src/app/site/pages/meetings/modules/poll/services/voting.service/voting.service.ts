@@ -7,7 +7,7 @@ import { ViewUser } from '@app/site/pages/meetings/view-models/view-user';
 import { OperatorService } from '@app/site/services/operator.service';
 import { UserControllerService } from '@app/site/services/user-controller.service';
 import { _ } from '@ngx-translate/core';
-import { combineLatest, map, Observable } from 'rxjs';
+import { combineLatest, map, Observable, of } from 'rxjs';
 
 import { ActiveMeetingService } from '../../../../services/active-meeting.service';
 import { MeetingSettingsService } from '../../../../services/meeting-settings.service';
@@ -63,7 +63,11 @@ export class VotingService {
      */
     public hasVotedObservable(poll: ViewPoll, user?: ViewMeetingUser): Observable<boolean> {
         if (!user) {
-            user = this.operator.user.getMeetingUser();
+            const operatorUser = this.operator.user;
+            if (!operatorUser || this.operator.isAnonymous) {
+                return of(false);
+            }
+            user = operatorUser.getMeetingUser();
         }
 
         return this.pollRepo.pollBallotUsersByUser(poll.id, user.id).pipe(map(ballots => !!ballots.length));
