@@ -33,7 +33,8 @@ export class PollProgressComponent extends BaseUiComponent implements OnDestroy 
     public entitledGroupIds = signal([]);
 
     public valueInPercent = computed(() => {
-        return (this.votescast() / this.max()) * 100;
+        const max = this.max();
+        return max > 0 ? (this.votescast() / max) * 100 : 0;
     });
 
     private autoupdate = inject(AutoupdateService);
@@ -70,6 +71,7 @@ export class PollProgressComponent extends BaseUiComponent implements OnDestroy 
     });
 
     private voteInfoSubscription: ModelSubscription;
+    private destroyed = false;
 
     public constructor() {
         super();
@@ -82,10 +84,15 @@ export class PollProgressComponent extends BaseUiComponent implements OnDestroy 
 
                 const subscriptionConfig = getParticipantVoteInfoSubscriptionConfig(this.activeMeeting.meetingId);
                 this.modelRequestBuilder.build(subscriptionConfig.modelRequest).then(async modelRequest => {
-                    this.voteInfoSubscription = await this.autoupdate.subscribe(
+                    const subscription = await this.autoupdate.subscribe(
                         modelRequest,
                         subscriptionConfig.subscriptionName
                     );
+                    if (this.destroyed) {
+                        subscription.close();
+                    } else {
+                        this.voteInfoSubscription = subscription;
+                    }
                 });
             }
         });
@@ -107,6 +114,8 @@ export class PollProgressComponent extends BaseUiComponent implements OnDestroy 
      */
     public override ngOnDestroy(): void {
         super.ngOnDestroy();
+
+        this.destroyed = true;
 
         if (this.voteInfoSubscription) {
             this.voteInfoSubscription.close();
