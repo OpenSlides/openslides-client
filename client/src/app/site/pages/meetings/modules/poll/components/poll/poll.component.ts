@@ -158,7 +158,7 @@ export class PollComponent extends BaseMeetingComponent {
         this.anonymizePending.set(true);
         const title = this.translate.instant(`Are you sure you want to anonymize all votes? This cannot be undone.`);
         if (await this.promptService.open(title)) {
-            this.repo.anonymize(this.poll()).catch(this.raiseError);
+            await this.repo.anonymize(this.poll()).catch(this.raiseError);
         }
         this.anonymizePending.set(false);
     }
@@ -185,7 +185,9 @@ export class PollComponent extends BaseMeetingComponent {
             if (this.poll().nextState !== `published`) {
                 await this.changeState(this.poll().nextState as PollState);
             } else {
-                this.repo.publish(this.poll());
+                this.stateChangePending.set(true);
+                await this.repo.publish(this.poll()).catch(this.raiseError);
+                this.stateChangePending.set(false);
             }
         } else if (currentState === PollState.Started) {
             const dialogRef = this.dialog.open(PollStopDialog, {
