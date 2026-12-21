@@ -193,7 +193,11 @@ export class PollEditResultComponent {
             return;
         }
 
-        this.resultForm.total_ballots().value.set(data.invalid + data.valid);
+        if (data.valid === null && data.invalid === null) {
+            return;
+        }
+
+        this.resultForm.total_ballots().value.set((data.valid ?? 0) + (data.invalid ?? 0));
     }
 
     public serializeResult(): Record<string, unknown> {
