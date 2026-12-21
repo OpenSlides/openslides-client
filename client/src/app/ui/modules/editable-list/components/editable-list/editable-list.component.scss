@@ -21,6 +21,11 @@
         cursor: grab;
         flex-shrink: 0;
     }
+
+    .item-actions {
+        display: inline-flex;
+        align-items: center;
+    }
 }
 
 .empty-hint {

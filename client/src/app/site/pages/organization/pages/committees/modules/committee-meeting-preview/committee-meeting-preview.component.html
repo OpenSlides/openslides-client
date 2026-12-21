@@ -21,6 +21,11 @@
             @if (meeting.isArchived) {
                 <mat-label class="archived-label">{{ 'Archived' | translate }}</mat-label>
             }
+            @if (meeting.enable_idm_matching) {
+                <div class="template-indicator">
+                    <mat-icon [matTooltip]="'IdM Active' | translate">fingerprint</mat-icon>
+                </div>
+            }
             <ng-container *osCmlPerms="CML.can_manage; committeeId: committee.id">
                 @if (isTemplateMeeting) {
                     <div class="template-indicator">
@@ -142,14 +147,22 @@
                 <span>{{ 'Edit' | translate }}</span>
             </a>
         }
-        @if (!meeting.isArchived && !isCMAndRequireDuplicateFrom && !isLockedFromInside) {
-            <button mat-menu-item (click)="toggleTemplateMeeting()">
-                <mat-icon color="accent">
-                    {{ isTemplateMeeting ? 'check_box' : 'check_box_outline_blank' }}
-                </mat-icon>
-                <span>{{ 'Public template' | translate }}</span>
-            </button>
-        }
+        <div class="checkbox-column">
+            @if (!meeting.isArchived && !isCMAndRequireDuplicateFrom && !isLockedFromInside) {
+                <mat-checkbox class="mat-menu-item" [checked]="meeting.isTemplate" (change)="toggleTemplateMeeting()">
+                    <span>{{ 'Public template' | translate }}</span>
+                </mat-checkbox>
+            }
+            @if (canEditMeetingSetting) {
+                <mat-checkbox
+                    class="mat-menu-item"
+                    [checked]="meeting.enable_idm_matching"
+                    (change)="setIdmSetting(meeting)"
+                >
+                    <span>{{ 'Activate automatic SSO mapping' | translate }}</span>
+                </mat-checkbox>
+            }
+        </div>
         @if (canEditMeetingSetting) {
             <button mat-menu-item (click)="onDuplicate()">
                 <mat-icon>file_copy</mat-icon>

@@ -305,13 +305,9 @@
 <!-- Origins - display only -->
 @if (originTreeData().length && originTreeData()[0].length) {
     <div>
-        @if (displayFutureForward()) {
-            <h4>
-                {{ 'Consultation sequence' | translate }}
-            </h4>
-        } @else if (originTreeData()[0].length) {
-            <h4>{{ 'Origin' | translate }}</h4>
-        }
+        <h4>
+            {{ 'Consultation sequence' | translate }}
+        </h4>
         <table class="origin-view">
             @for (origin of currentOriginPage(); track origin.id; let last = $last; let first = $first) {
                 <tr class="basic-flex-container" [class]="!last ? 'motion-forward-path' : 'hidden-path'">

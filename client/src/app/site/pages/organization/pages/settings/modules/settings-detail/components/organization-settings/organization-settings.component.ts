@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
-import { availableTranslations } from '@app/domain/definitions/languages';
 import { Selectable } from '@app/domain/interfaces';
 import { objectToFormattedString } from '@app/infrastructure/utils';
 import { createEmailValidator } from '@app/infrastructure/utils/validators/email';
@@ -23,7 +22,12 @@ export class OrganizationSettingsComponent extends BaseComponent {
     public timeZoneInput = viewChild<ElementRef<HTMLInputElement>>('timeZoneInput');
 
     public readonly pageTitle = _(`Settings`);
-    public readonly translations = availableTranslations;
+
+    public translations: Record<string, string> = {
+        start: `Start`,
+        end: `End`,
+        inter: `Between`
+    };
 
     public orgaSettingsForm: UntypedFormGroup | null = null;
 
@@ -76,11 +80,17 @@ export class OrganizationSettingsComponent extends BaseComponent {
 
     public onSubmit(): void {
         const { ...payload }: any = this.orgaSettingsForm!.value;
-        if (this.operator.isSuperAdmin) {
-            payload.saml_attr_mapping = payload.saml_attr_mapping
-                ? JSON.stringify(JSON.parse(payload.saml_attr_mapping as string))
-                : null;
+
+        for (const key in payload.saml_attr_mapping) {
+            if (payload.saml_attr_mapping[key] === ``) {
+                delete payload.saml_attr_mapping[key];
+            }
         }
+
+        payload.saml_attr_mapping = payload.saml_attr_mapping
+            ? JSON.stringify(payload.saml_attr_mapping as string)
+            : null;
+
         for (const key of Object.keys(payload)) {
             if (this.orgaSettingsForm.get(key).pristine) {
                 delete payload[key];
@@ -129,7 +139,26 @@ export class OrganizationSettingsComponent extends BaseComponent {
                 restrict_editing_same_level_committee_admins: [
                     this._currentOrgaSettings.restrict_editing_same_level_committee_admins ?? false
                 ],
-                restrict_edit_forward_committees: [this._currentOrgaSettings.restrict_edit_forward_committees ?? false]
+                restrict_edit_forward_committees: [this._currentOrgaSettings.restrict_edit_forward_committees ?? false],
+                saml_login_button_text: [this._currentOrgaSettings.saml_login_button_text],
+                idm_identity_key: [this._currentOrgaSettings.idm_identity_key],
+                idm_committee_management_key: [this._currentOrgaSettings.idm_committee_management_key],
+                idm_organization_management_key: [this._currentOrgaSettings.idm_organization_management_key],
+                saml_attr_mapping: this.formBuilder.group({
+                    saml_id: [`username`],
+                    title: [this._currentOrgaSettings.saml_attr_mapping?.title],
+                    first_name: [this._currentOrgaSettings.saml_attr_mapping?.first_name],
+                    last_name: [this._currentOrgaSettings.saml_attr_mapping?.last_name],
+                    email: [this._currentOrgaSettings.saml_attr_mapping?.email],
+                    gender: [this._currentOrgaSettings.saml_attr_mapping?.gender],
+                    pronoun: [this._currentOrgaSettings.saml_attr_mapping?.pronoun],
+                    is_active: [this._currentOrgaSettings.saml_attr_mapping?.is_active],
+                    is_physical_person: [this._currentOrgaSettings.saml_attr_mapping?.is_physical_person],
+                    member_number: [this._currentOrgaSettings.saml_attr_mapping?.member_number]
+                }),
+                saml_metadata_idp: [this._currentOrgaSettings.saml_metadata_idp],
+                saml_metadata_sp: [this._currentOrgaSettings.saml_metadata_sp],
+                saml_private_key: [this._currentOrgaSettings.saml_private_key]
             };
             if (this.operator.isSuperAdmin) {
                 rawSettingsForm = {
@@ -140,17 +169,7 @@ export class OrganizationSettingsComponent extends BaseComponent {
                     enable_chat: [this._currentOrgaSettings.enable_chat],
                     limit_of_meetings: [this._currentOrgaSettings.limit_of_meetings ?? 0],
                     limit_of_users: [this._currentOrgaSettings.limit_of_users ?? 0],
-                    saml_enabled: [this._currentOrgaSettings.saml_enabled ?? false],
-                    saml_login_button_text: [this._currentOrgaSettings.saml_login_button_text],
-                    saml_attr_mapping: [
-                        this._currentOrgaSettings.saml_attr_mapping &&
-                        typeof this._currentOrgaSettings.saml_attr_mapping !== `string`
-                            ? JSON.stringify(this._currentOrgaSettings.saml_attr_mapping)
-                            : this._currentOrgaSettings.saml_attr_mapping
-                    ],
-                    saml_metadata_idp: [this._currentOrgaSettings.saml_metadata_idp],
-                    saml_metadata_sp: [this._currentOrgaSettings.saml_metadata_sp],
-                    saml_private_key: [this._currentOrgaSettings.saml_private_key]
+                    saml_enabled: [this._currentOrgaSettings.saml_enabled ?? false]
                 };
             }
         } else {

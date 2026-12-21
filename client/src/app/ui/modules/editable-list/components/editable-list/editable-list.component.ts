@@ -1,5 +1,5 @@
 import { CdkDragDrop, DragDropModule, moveItemInArray } from '@angular/cdk/drag-drop';
-import { ChangeDetectionStrategy, Component, input, model, signal } from '@angular/core';
+import { Component, input, model, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -28,33 +28,50 @@ import { TranslatePipe } from '@ngx-translate/core';
         TranslatePipe
     ],
     templateUrl: './editable-list.component.html',
-    styleUrl: './editable-list.component.scss',
-    changeDetection: ChangeDetectionStrategy.OnPush
+    styleUrl: './editable-list.component.scss'
 })
-export class EditableListComponent {
-    public items = model<string[]>([]);
-    public placeholder = input<string>('Add item');
+export class EditableListComponent<T = string> {
+    public items = model<T[]>([]);
+    public placeholder = input<string>(`Add item`);
+    public displayFn = input<(item: T) => string>(item => String(item));
+    public trackByFn = input<(item: T) => unknown>(item => item);
+    public showEdit = input<boolean>(false);
+    public showAddInput = input<boolean>(true);
+    public autoDelete = input<boolean>(true);
 
-    public readonly inputValue = signal<string>('');
+    public editItem = output<T>();
+    public deleteItem = output<T>();
+    public sorted = output<T[]>();
+
+    public readonly inputValue = signal<string>(``);
 
     public addItem(): void {
         const val = this.inputValue().trim();
         if (!val) {
             return;
         }
-        this.items.update(current => [...current, val]);
-        this.inputValue.set('');
+        this.items.update(current => [...current, val as unknown as T]);
+        this.inputValue.set(``);
     }
 
-    public removeItem(index: number): void {
-        this.items.update(current => current.filter((_, i) => i !== index));
+    public removeItem(item: T, index: number): void {
+        this.deleteItem.emit(item);
+        if (this.autoDelete()) {
+            this.items.update(current => current.filter((_, i) => i !== index));
+        }
     }
 
-    public drop(event: CdkDragDrop<string[]>): void {
+    public drop(event: CdkDragDrop<T[]>): void {
+        if (event.previousIndex === event.currentIndex) {
+            return;
+        }
+        let updated: T[] = [];
         this.items.update(current => {
             const copy = [...current];
             moveItemInArray(copy, event.previousIndex, event.currentIndex);
+            updated = copy;
             return copy;
         });
+        this.sorted.emit(updated);
     }
 }

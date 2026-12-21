@@ -30,6 +30,7 @@ export class CommitteeRepositoryService extends BaseRepository<ViewCommittee, Co
         const nameFields: TypedFieldset<Committee> = [`name`];
         const listFields: TypedFieldset<Committee> = nameFields.concat([
             `description`,
+            `identity_key`,
             `meeting_ids`,
             `forward_to_committee_ids`,
             `receive_forwardings_from_committee_ids`,
@@ -124,6 +125,7 @@ export class CommitteeRepositoryService extends BaseRepository<ViewCommittee, Co
     private getPartialCommitteePayload(committee: any): any {
         const payload = {
             description: committee.description,
+            identity_key: committee.identity_key,
             organization_tag_ids: committee.organization_tag_ids === null ? [] : committee.organization_tag_ids,
             manager_ids: committee.manager_ids,
             forward_to_committee_ids:
