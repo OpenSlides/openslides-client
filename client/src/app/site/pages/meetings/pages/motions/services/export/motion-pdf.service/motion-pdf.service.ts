@@ -6,13 +6,14 @@ import {
     MOTION_PDF_OPTIONS,
     PERSONAL_NOTE_ID
 } from '@app/domain/models/motions/motions.constants';
-import { VOTE_UNDOCUMENTED } from '@app/domain/models/poll';
+import { PollRequiredMajority } from '@app/domain/models/poll';
 import { PdfImagesService } from '@app/gateways/export/pdf-document.service/pdf-images.service';
 import { ViewMotion, ViewMotionChangeRecommendation } from '@app/site/pages/meetings/pages/motions';
 import { MeetingPdfExportService } from '@app/site/pages/meetings/services/export';
 import { MeetingSettingsService } from '@app/site/pages/meetings/services/meeting-settings.service';
 import { OrganizationSettingsService } from '@app/site/pages/organization/services/organization-settings.service';
 import { TranslateService } from '@ngx-translate/core';
+import Big from 'big.js';
 import { Content, ContentTable, ContentText, TableCell } from 'pdfmake/interfaces';
 
 import { getRecommendationTypeName } from '../../../definitions/recommendation-type-names';
@@ -429,65 +430,9 @@ export class MotionPdfService {
             ]);
         }
 
-        // voting results
-        if (motion.polls.length && (!infoToExport || infoToExport.includes(`polls`))) {
-            motion.polls.forEach(poll => {
-                if (poll.hasVotes) {
-                    const tableData = this.motionPollService.generateTableData(poll);
-                    const column1: any[] = [];
-                    const column2: any[] = [];
-                    const column3: any[] = [];
-                    tableData.forEach(votingResult => {
-                        const votingOption = this.translate.instant(
-                            this.motionPollService.pollKeyVerbose(votingResult.votingOption)
-                        );
-                        const value = votingResult.value[0];
-                        if (value.amount !== VOTE_UNDOCUMENTED) {
-                            const resultValue = this.motionPollService.parseNumber(value.amount!);
-                            column1.push(`${votingOption}:`);
-                            if (value.showPercent) {
-                                const resultInPercent = this.motionPollService.getVoteValueInPercent(value.amount!, {
-                                    poll
-                                });
-                                // hard check for "null" since 0 is a valid number in this case
-                                if (resultInPercent !== null) {
-                                    column2.push(`(${resultInPercent})`);
-                                } else {
-                                    column2.push(``);
-                                }
-                            } else {
-                                column2.push(``);
-                            }
-                            column3.push(resultValue);
-                        }
-                    });
-                    metaTableBody.push([
-                        {
-                            text: poll.title,
-                            style: `boldText`
-                        },
-                        {
-                            columns: [
-                                {
-                                    text: column1.join(`\n`),
-                                    width: `auto`
-                                },
-                                {
-                                    text: column2.join(`\n`),
-                                    width: `auto`,
-                                    alignment: `right`
-                                },
-                                {
-                                    text: column3.join(`\n`),
-                                    width: `auto`,
-                                    alignment: `right`
-                                }
-                            ],
-                            columnGap: 7
-                        }
-                    ]);
-                }
-            });
+        const votes = this.createMetaInfoTableVotes(motion, infoToExport);
+        if (votes !== null) {
+            metaTableBody.push(...votes);
         }
 
         // summary of change recommendations (for motion diff version only)
@@ -610,6 +555,157 @@ export class MotionPdfService {
         }
 
         return [];
+    }
+
+    /**
+     * Creates the MetaInfoTable
+     *
+     * @param motion the target motion
+     * @returns doc def for the meta infos
+     */
+    private createMetaInfoTableVotes(motion: ViewMotion, infoToExport: InfoToExport[] | null | undefined): Content[] {
+        const metaTableBody: Content[] = [];
+        // voting results
+        if (!motion.polls.length || (infoToExport && !infoToExport.includes(`polls`))) {
+            return null;
+        }
+
+        for (const poll of motion.polls) {
+            if (poll.hasVotes) {
+                const result = poll.config.parsedResult();
+                if (result === null) {
+                    continue;
+                }
+
+                const config = poll.config;
+                const percentBase = config.onehundredPercentBaseNum;
+                const calcPercent = (amount: number): number | null => {
+                    if (!percentBase || percentBase <= 0) {
+                        return null;
+                    }
+                    return Big(amount).div(percentBase).mul(100).toNumber();
+                };
+
+                const rows: { label: string; amount: number; percent: number | null }[] = [
+                    {
+                        label: this.translate.instant(`Yes`),
+                        amount: +result.yes || 0,
+                        percent: calcPercent(+result.yes || 0)
+                    },
+                    {
+                        label: this.translate.instant(`No`),
+                        amount: +result.no || 0,
+                        percent: calcPercent(+result.no || 0)
+                    }
+                ];
+
+                if (config.allow_abstain) {
+                    const abstainAmount = +result.abstain || 0;
+                    rows.push({
+                        label: this.translate.instant(`Abstain`),
+                        amount: abstainAmount,
+                        percent: config.onehundred_percent_base === `yes_no` ? null : calcPercent(abstainAmount)
+                    });
+                }
+
+                const invalidBallots = config.invalidBallots;
+                const validBallots =
+                    config.onehundred_percent_base === `cast` && !invalidBallots ? null : config.validBallots;
+                const castedBallots =
+                    config.onehundred_percent_base !== `cast` && !invalidBallots ? null : result.total_ballots;
+
+                if (validBallots !== null) {
+                    rows.push({
+                        label: this.translate.instant(`Valid votes`),
+                        amount: validBallots,
+                        percent:
+                            config.onehundred_percent_base === `yes_no` && config.allow_abstain
+                                ? null
+                                : calcPercent(validBallots)
+                    });
+                }
+
+                if (config.onehundred_percent_base === `entitled`) {
+                    rows.push({
+                        label: this.translate.instant(`Entitled users`),
+                        amount: result.entitled_users,
+                        percent: 100
+                    });
+                } else if (config.onehundred_percent_base === `entitled_present`) {
+                    rows.push({
+                        label: this.translate.instant(`Present entitled users`),
+                        amount: result.entitled_users_present,
+                        percent: 100
+                    });
+                }
+
+                if (invalidBallots !== null) {
+                    rows.push({
+                        label: this.translate.instant(`Invalid votes`),
+                        amount: invalidBallots,
+                        percent: config.onehundred_percent_base === `cast` ? calcPercent(invalidBallots) : null
+                    });
+                }
+
+                if (castedBallots !== null) {
+                    rows.push({
+                        label: this.translate.instant(`Casted ballots`),
+                        amount: castedBallots,
+                        percent: config.onehundred_percent_base === `cast` ? 100 : null
+                    });
+                }
+
+                if (percentBase) {
+                    if (config.required_majority === PollRequiredMajority.AbsoluteMajority) {
+                        rows.push({
+                            label: this.translate.instant(`Required majority`),
+                            amount: Math.ceil(percentBase / 2 - (percentBase % 2) + 1),
+                            percent: null
+                        });
+                    } else if (config.required_majority === PollRequiredMajority.TwoThirdMajority) {
+                        rows.push({
+                            label: this.translate.instant(`Required majority`),
+                            amount: Math.ceil((percentBase * 2) / 3),
+                            percent: null
+                        });
+                    }
+                }
+
+                metaTableBody.push([
+                    {
+                        text: poll.title,
+                        style: `boldText`
+                    },
+                    {
+                        columns: [
+                            {
+                                text: rows.map(row => row.label).join(`\n`),
+                                width: `auto`
+                            },
+                            {
+                                text: rows
+                                    .map(row =>
+                                        row.percent !== null
+                                            ? `(${this.motionPollService.parseNumber(row.percent)}%)`
+                                            : ``
+                                    )
+                                    .join(`\n`),
+                                width: `auto`,
+                                alignment: `right`
+                            },
+                            {
+                                text: rows.map(row => this.motionPollService.parseNumber(row.amount)).join(`\n`),
+                                width: `auto`,
+                                alignment: `right`
+                            }
+                        ],
+                        columnGap: 7
+                    }
+                ]);
+            }
+        }
+
+        return metaTableBody;
     }
 
     /**
