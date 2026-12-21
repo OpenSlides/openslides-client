@@ -52,7 +52,7 @@ export class AssignmentPollDialogComponent extends BasePollDialogComponent {
 
         const options = [];
         if (this.pollForm().selectedMethod() === `approval`) {
-            options.push([{ key: `approval`, title: null }]);
+            options.push({ key: `approval`, title: null });
         } else {
             for (const option of assignment.candidates) {
                 options.push({ key: `meeting_user/${option.meeting_user_id}`, title: option.getTitle() });

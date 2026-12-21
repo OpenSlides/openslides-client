@@ -1,9 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
-import { rxResource, toSignal } from '@angular/core/rxjs-interop';
+import { rxResource } from '@angular/core/rxjs-interop';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { ViewPoll } from '@app/site/pages/meetings/pages/polls/view-models';
-import { OperatorService } from '@app/site/services/operator.service';
 import { TranslatePipe } from '@ngx-translate/core';
 
 import { BaseMeetingComponent } from '../../../../base/base-meeting.component';
@@ -24,24 +23,12 @@ export class PollCannotVoteMessageComponent extends BaseMeetingComponent {
     public reason = input<VotingProhibition>();
 
     public isDeliveringVote = input(false);
-    public hasDelegations = input(false);
 
     public hasAlreadyVoted = computed(() => {
         return this.hasVoted.hasValue() && this.hasVoted.value();
     });
 
-    public get isUserPresent(): boolean {
-        return this.actingUser().isPresentInMeeting();
-    }
-
-    private operator = inject(OperatorService);
     private votingService = inject(VotingService);
-
-    private actingUser = toSignal(this.operator.userObservable);
-
-    public constructor() {
-        super();
-    }
 
     public hasVoted = rxResource({
         params: () => ({ poll: this.poll(), user: this.user() }),

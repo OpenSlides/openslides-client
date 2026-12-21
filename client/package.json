@@ -11,7 +11,8 @@
   "scripts": {
     "ng": "ng",
     "ng-high-memory": "node --max_old_space_size=4096 ./node_modules/@angular/cli/bin/ng",
-    "start": "npm run ng-high-memory -- serve --host=0.0.0.0 --port=9001", "build": "npm run ng-high-memory -- build --configuration production --stats-json",
+    "start": "npm run ng-high-memory -- serve --host=0.0.0.0 --port=9001",
+    "build": "npm run ng-high-memory -- build --configuration production --stats-json",
     "build-to-dir": "npm run build -- --output-path",
     "build-debug": "npm run ng-high-memory -- build",
     "test": "npm run ng-high-memory -- test",
@@ -20,6 +21,7 @@
     "test-live": "npm run test -- --watch=true --browsers=Chromium",
     "lint": "ng lint",
     "lint-write": "ng lint --fix",
+    "typecheck": "tsc -p tsconfig.typecheck.json",
     "extract": "ngx-translate-extract -i ./src -o ./src/assets/i18n/template-en.pot --clean --sort --format pot",
     "cleanup": "npm run prettify-write && npm run lint-write",
     "prettify-check": "prettier --list-different \"src/{app,environments}/**/*{.js,.json,.css,.scss}\" cli/*{.ts,.json} \"tests/**/*.ts\"",

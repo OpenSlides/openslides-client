@@ -13,7 +13,6 @@ import { ViewPollConfigApproval } from '../../../../pages/polls/view-models/poll
 import { ViewPollConfigRatingApproval } from '../../../../pages/polls/view-models/poll-config-rating-approval';
 import { ViewPollConfigRatingScore } from '../../../../pages/polls/view-models/poll-config-rating-score';
 import { ViewPollConfigSelection } from '../../../../pages/polls/view-models/poll-config-selection';
-import { ViewPollConfigStvScottish } from '../../../../pages/polls/view-models/poll-config-stv-scottish';
 import { ViewPollOption } from '../../../../pages/polls/view-models/poll-option';
 
 @Component({
@@ -27,11 +26,7 @@ export class PollMetaComponent {
     public poll = input.required<ViewPoll>();
 
     public config = rxResource<
-        ViewPollConfigApproval &
-            ViewPollConfigRatingApproval &
-            ViewPollConfigRatingScore &
-            ViewPollConfigSelection &
-            ViewPollConfigStvScottish,
+        ViewPollConfigApproval & ViewPollConfigRatingApproval & ViewPollConfigRatingScore & ViewPollConfigSelection,
         ViewPoll
     >({
         params: () => this.poll(),
@@ -39,15 +34,27 @@ export class PollMetaComponent {
     });
 
     public hasGlobalOptionEnabled = computed<boolean>(() => {
-        return this.config.value().allow_nota || this.poll().allow_empty;
+        const cfg = this.config.value();
+        if (!cfg) {
+            return false;
+        }
+        return cfg.allow_nota || this.poll().allow_empty;
     });
 
     public generalApprovalAllowed = computed<boolean>(() => {
-        return this.config.value().allow_nota && this.config.value().strike_out;
+        const cfg = this.config.value();
+        if (!cfg) {
+            return false;
+        }
+        return cfg.allow_nota && cfg.strike_out;
     });
 
     public generalRejectionAllowed = computed<boolean>(() => {
-        return this.config.value().allow_nota && !this.config.value().strike_out;
+        const cfg = this.config.value();
+        if (!cfg) {
+            return false;
+        }
+        return cfg.allow_nota && !cfg.strike_out;
     });
 
     public generalAbstainAllowed = computed<boolean>(() => {
@@ -55,7 +62,11 @@ export class PollMetaComponent {
     });
 
     public isListPoll = computed<boolean>(() => {
-        return this.config.value().collection === PollConfigApproval.COLLECTION && !!this.poll().options?.length;
+        const cfg = this.config.value();
+        if (!cfg) {
+            return false;
+        }
+        return cfg.collection === PollConfigApproval.COLLECTION && !!this.poll().options?.length;
     });
 
     public isPersonPoll = computed<boolean>(() => {

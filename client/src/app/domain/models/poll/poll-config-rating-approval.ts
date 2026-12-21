@@ -1,4 +1,3 @@
-import { HasMeetingId } from '../../interfaces/has-meeting-id';
 import { PollRequiredMajority } from '.';
 import { BasePollConfigModel } from './base-poll-config';
 import { BaseOnehundredPercentBase } from './poll-config-types';
@@ -38,5 +37,3 @@ export class PollConfigRatingApproval extends BasePollConfigModel<PollConfigRati
         `required_majority`
     ];
 }
-
-export interface PollConfigRatingApproval extends HasMeetingId {}

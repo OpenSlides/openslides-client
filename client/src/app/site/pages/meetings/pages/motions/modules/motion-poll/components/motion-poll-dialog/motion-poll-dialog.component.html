@@ -20,7 +20,7 @@
 <mat-dialog-actions>
     <div class="dialog-actions">
         <div>
-            <button mat-button [disabled]="!formsValid() && !approvalFormValid()" (click)="submitPoll()">
+            <button mat-button [disabled]="!formsValid() || !approvalFormValid()" (click)="submitPoll()">
                 <span>{{ 'Save' | translate }}</span>
             </button>
 

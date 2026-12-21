@@ -9,8 +9,6 @@ import { ViewCommittee } from '../../organization/pages/committees/view-models/v
 import { ViewOrganization } from '../../organization/view-models/view-organization';
 import { ViewGroup } from '../pages/participants/modules/groups/view-models/view-group';
 import { ViewStructureLevel } from '../pages/participants/pages/structure-levels/view-models/view-structure-level';
-import { ViewPollBallot } from '../pages/polls/view-models/poll-ballot';
-import { ViewPollOption } from '../pages/polls/view-models/poll-option';
 import { DelegationType } from './delegation-type';
 import { ViewMeeting } from './view-meeting';
 import { ViewMeetingUser } from './view-meeting-user';
@@ -299,7 +297,8 @@ export class ViewUser extends BaseViewModel<User> /* implements Searchable */ {
     }
 
     public get isVoteRightDelegated(): boolean {
-        return !!this.vote_delegated_to_ids(this.getEnsuredActiveMeetingId());
+        const delegations = this.vote_delegated_to_ids(this.getEnsuredActiveMeetingId());
+        return !!delegations && !!delegations.length;
     }
 
     public get voteWeight(): number {
@@ -324,7 +323,7 @@ export class ViewUser extends BaseViewModel<User> /* implements Searchable */ {
         const present = this.isPresentInMeeting();
         if (!(
             present &&
-            (this.isSelfVotingAllowedDespiteDelegation() || !(this.getDelegationSettingEnabled() && delegate))
+            (this.isSelfVotingAllowedDespiteDelegation() || !(this.getDelegationSettingEnabled() && delegate?.length))
         )) {
             return [];
         }
@@ -388,8 +387,6 @@ interface IUserRelations {
     organization: ViewOrganization;
     meeting_users: ViewMeetingUser[];
     committee_managements: ViewCommittee[];
-    options: ViewPollOption[];
-    votes: ViewPollBallot[];
     gender?: ViewGender;
     history_positions: ViewHistoryPosition[];
 }

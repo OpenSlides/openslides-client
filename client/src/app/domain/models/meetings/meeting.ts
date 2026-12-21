@@ -145,7 +145,7 @@ export class Settings {
     public users_enable_presence_view!: boolean;
     public users_enable_vote_weight!: boolean;
     public users_enable_vote_delegations!: boolean;
-    public users_vote_delegations_max_amount: boolean;
+    public users_vote_delegations_max_amount: number;
     public users_allow_self_set_present!: boolean;
     public users_pdf_welcometitle!: string;
     public users_pdf_welcometext!: string;
@@ -221,14 +221,10 @@ export class Meeting extends BaseModel<Meeting> {
     public motion_state_ids!: Id[]; // (motion_state/meeting_id)[];
     public forwarded_motion_ids!: Id[];
     public poll_ids!: Id[]; // (poll/meeting_id)[];
-    public option_ids!: Id[]; // (option/meeting_id)[];
-    public vote_ids!: Id[]; // (vote/meeting_id)[];
     public assignment_ids!: Id[]; // (assignment/meeting_id)[];
     public assignment_candidate_ids!: Id[]; // (assignment_candidate/meeting_id)[];
     public chat_group_ids!: Id[]; // (chat_group/meeting_id)[];
     public chat_message_ids!: Id[]; // (chat_message/meeting_id)[];
-    public poll_candidate_list_ids!: Id[]; // (poll_candidate_list/meeting_id)[];
-    public poll_candidate_ids!: Id[]; // (poll_candidate/meeting_id)[];
     public user_ids!: Id[];
 
     // Other relations

@@ -44,7 +44,7 @@ export class TopicPollDialogComponent extends BasePollDialogComponent {
     public analogPollOptions = computed<{ key: string; title: string }[]>(() => {
         const options = [];
         if (this.pollForm().selectedMethod() === `approval`) {
-            options.push([{ key: `approval`, title: null }]);
+            options.push({ key: `approval`, title: null });
         } else {
             for (const option of this.options()) {
                 options.push({ key: `text-${djb2hash(option)}`, title: option });

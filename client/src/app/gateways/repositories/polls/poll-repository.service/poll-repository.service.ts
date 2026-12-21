@@ -10,7 +10,6 @@ import { map, Observable, of, switchMap } from 'rxjs';
 
 import { Identifiable } from '../../../../domain/interfaces/identifiable';
 import { BaseMeetingRelatedRepository } from '../../base-meeting-related-repository';
-import { PollAction } from './poll.action';
 
 @Service()
 export class PollRepositoryService extends BaseMeetingRelatedRepository<ViewPoll, Poll> {
@@ -133,19 +132,6 @@ export class PollRepositoryService extends BaseMeetingRelatedRepository<ViewPoll
             anonymize: actions.indexOf('anonymize') !== -1,
             publish: actions.indexOf('publish') !== -1
         });
-    }
-
-    public async updateOptionForPoll(poll: Poll, update: any): Promise<void> {
-        if (poll.visibility !== PollVisibility.Manually) {
-            throw new Error(`Cannot update an option for an electronic poll!`);
-        }
-        const payload = {
-            id: poll.id,
-            Y: update.Y,
-            N: update.N,
-            A: update.A
-        };
-        return this.sendActionToBackend(PollAction.UPDATE_OPTION, payload);
     }
 
     public async changePollState(poll: Identifiable, targetState: PollState): Promise<void> {

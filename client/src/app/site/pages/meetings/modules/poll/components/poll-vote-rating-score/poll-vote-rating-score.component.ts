@@ -7,7 +7,6 @@ import { MatInputModule } from '@angular/material/input';
 import { PromptService } from '@app/ui/modules/prompt-dialog';
 import { _, TranslatePipe, TranslateService } from '@ngx-translate/core';
 
-import { ViewPollBallot } from '../../../../pages/polls/view-models/poll-ballot';
 import { ViewPollConfigRatingScore } from '../../../../pages/polls/view-models/poll-config-rating-score';
 import { PollVoteBaseComponent } from '../poll-vote-base.component';
 import { PollVoteButtonComponent } from '../poll-vote-button/poll-vote-button.component';
@@ -80,8 +79,6 @@ export class PollVoteRatingScoreComponent extends PollVoteBaseComponent<ViewPoll
             });
         });
     });
-
-    public ballots = signal<ViewPollBallot[]>([]);
 
     public availableVotes = computed<number>(() => {
         if (this.voteForm.abstain().value()) {

@@ -141,8 +141,7 @@ export class PollBallotPdfService {
                 columns: [
                     {
                         width: `*`,
-                        text: option.getOptionTitleShort(),
-                        style: `poll_option_score`
+                        text: option.getOptionTitleShort()
                     },
                     {
                         width: 50,

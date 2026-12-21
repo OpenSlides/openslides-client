@@ -1,8 +1,6 @@
 import { PollConfigApproval } from '@app/domain/models/poll/poll-config-approval';
-import { ViewModelRelations } from '@app/site/base/base-view-model';
 import Big from 'big.js';
 
-import { ViewPollOption } from '../view-models/poll-option';
 import { BasePollConfigViewModel } from './base-poll-config-view-model';
 import { ApprovalPollResult } from './poll-result-approval';
 
@@ -61,7 +59,4 @@ export class ViewPollConfigApproval extends BasePollConfigViewModel<PollConfigAp
     }
 }
 
-interface IPollConfigApprovalRelations {
-    options: ViewPollOption[];
-}
-export interface ViewPollConfigApproval extends ViewModelRelations<IPollConfigApprovalRelations>, PollConfigApproval {}
+export interface ViewPollConfigApproval extends PollConfigApproval {}

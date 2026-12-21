@@ -5,7 +5,6 @@ import { MatIconModule } from '@angular/material/icon';
 import { PromptService } from '@app/ui/modules/prompt-dialog';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
-import { ViewPollBallot } from '../../../../pages/polls/view-models/poll-ballot';
 import { ViewPollConfigSelection } from '../../../../pages/polls/view-models/poll-config-selection';
 import { PollVoteBaseComponent } from '../poll-vote-base.component';
 import { PollVoteButtonComponent } from '../poll-vote-button/poll-vote-button.component';
@@ -26,7 +25,6 @@ import { PollVoteOptionComponent } from '../poll-vote-option/poll-vote-option.co
     changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class PollVoteSelectionComponent extends PollVoteBaseComponent<ViewPollConfigSelection> {
-    public ballots = signal<ViewPollBallot[]>([]);
     public selectedOptionIds = signal<Set<number>>(new Set());
 
     public isSingleSelect = computed<boolean>(() => {

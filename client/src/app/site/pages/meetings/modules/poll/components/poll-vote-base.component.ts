@@ -3,12 +3,10 @@ import { BaseViewModel } from '@app/site/base/base-view-model';
 import { ViewPoll } from '@app/site/pages/meetings/pages/polls/view-models';
 
 import { ViewPollOption } from '../../../pages/polls/view-models/poll-option';
-import { ViewUser } from '../../../view-models/view-user';
 
 @Directive()
 export abstract class PollVoteBaseComponent<T extends BaseViewModel> {
     public poll = input.required<ViewPoll>();
-    public user = input.required<ViewUser>();
     public loading = input<boolean>(false);
 
     public voted = output<unknown>();
@@ -18,7 +16,7 @@ export abstract class PollVoteBaseComponent<T extends BaseViewModel> {
     });
 
     public options = computed<ViewPollOption[]>(() => {
-        return (this.poll().options ?? []).sort((a, b) => (a.weight ?? 0) - (b.weight ?? 0));
+        return [...(this.poll().options ?? [])].sort((a, b) => (a.weight ?? 0) - (b.weight ?? 0));
     });
 
     public hasTextOptions = computed<boolean>(() => {

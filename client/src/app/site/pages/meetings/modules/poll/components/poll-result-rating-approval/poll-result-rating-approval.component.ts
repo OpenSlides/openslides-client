@@ -93,10 +93,6 @@ export class PollResultRatingApprovalComponent extends PollResultBaseComponent<
         return rows;
     });
 
-    public totalVoteSum = computed<number>(() => {
-        return this.config.value().totalVotes!;
-    });
-
     public validBallots = computed<number | null>(() => {
         if (this.onehundredPercentBase() === `cast` && !this.invalidBallots()) {
             return null;
@@ -153,7 +149,7 @@ export class PollResultRatingApprovalComponent extends PollResultBaseComponent<
         const baseAmount = this.config.value().onehundredPercentBaseNum;
         if (baseAmount !== null) {
             if (this.config.value().required_majority === PollRequiredMajority.AbsoluteMajority) {
-                return Math.ceil(baseAmount / 2 + 1);
+                return Math.ceil(baseAmount / 2 - (baseAmount % 2) + 1);
             } else if (this.config.value().required_majority === PollRequiredMajority.TwoThirdMajority) {
                 return Math.ceil((baseAmount * 2) / 3);
             }

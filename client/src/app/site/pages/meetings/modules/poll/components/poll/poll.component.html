@@ -115,7 +115,7 @@
 }
 
 @if (poll().canBeVotedFor()) {
-    @if (poll() && user()) {
+    @if (user()) {
         <!-- own voting -->
         @if (!user().isInActiveMeeting) {
             <div class="text-center">

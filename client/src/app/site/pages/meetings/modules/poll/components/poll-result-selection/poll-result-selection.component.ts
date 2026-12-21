@@ -1,5 +1,5 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { PollRequiredMajority, VOTE_MAJORITY } from '@app/domain/models/poll';
 import { collectionFromFqid } from '@app/infrastructure/utils/transform-functions';
@@ -71,8 +71,6 @@ export class PollResultSelectionComponent extends PollResultBaseComponent<
     ViewPollConfigSelection,
     SelectionPollResult
 > {
-    public shouldShowEntitled = signal<boolean>(false);
-
     public pollSettingsService = inject(MeetingPollSettingsService);
     public themeService = inject(ThemeService);
     public translate = inject(TranslateService);
@@ -160,10 +158,6 @@ export class PollResultSelectionComponent extends PollResultBaseComponent<
         }
 
         return this.config.value().display_chart === `pie`;
-    });
-
-    public totalVoteSum = computed<number>(() => {
-        return this.config.value().totalVotes!;
     });
 
     public validBallots = computed<number | null>(() => {

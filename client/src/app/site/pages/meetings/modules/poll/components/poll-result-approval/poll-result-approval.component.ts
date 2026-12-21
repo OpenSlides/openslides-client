@@ -1,5 +1,5 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { PollRequiredMajority, VOTE_MAJORITY } from '@app/domain/models/poll';
 import { ApprovalOnehundredPercentBase } from '@app/domain/models/poll/poll-config-approval';
 import { ThemeService } from '@app/site/services/theme.service';
@@ -42,8 +42,6 @@ interface ResultRow {
 export class PollResultApprovalComponent extends PollResultBaseComponent<ViewPollConfigApproval, ApprovalPollResult> {
     private translate = inject(TranslateService);
     private themeService = inject(ThemeService);
-
-    public shouldShowEntitled = signal<boolean>(false);
 
     public onehundredPercentBase = computed<ApprovalOnehundredPercentBase>(() => {
         return this.config.value().onehundred_percent_base;
@@ -147,10 +145,6 @@ export class PollResultApprovalComponent extends PollResultBaseComponent<ViewPol
         }
 
         return true;
-    });
-
-    public totalVoteSum = computed<number>(() => {
-        return this.config.value().totalVotes!;
     });
 
     public validBallots = computed<number | null>(() => {

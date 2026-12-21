@@ -4,7 +4,6 @@ import { Observable, switchMap } from 'rxjs';
 
 import { PollBallot } from '../../../../../../domain/models/poll/poll-ballot';
 import { BaseViewModel, ViewModelRelations } from '../../../../../base/base-view-model';
-import { HasMeeting } from '../../../view-models/has-meeting';
 import { ViewMeetingUser } from '../../../view-models/view-meeting-user';
 import { ViewUser } from '../../../view-models/view-user';
 import { ViewPollBallotUser } from './poll-ballot-user';
@@ -69,4 +68,4 @@ interface IViewPollBallotRelations {
     poll_ballot_user?: ViewPollBallotUser;
 }
 
-export interface ViewPollBallot extends HasMeeting, ViewModelRelations<IViewPollBallotRelations>, PollBallot {}
+export interface ViewPollBallot extends ViewModelRelations<IViewPollBallotRelations>, PollBallot {}

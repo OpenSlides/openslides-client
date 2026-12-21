@@ -4,7 +4,6 @@ import { ViewPoll } from '@app/site/pages/meetings/pages/polls/view-models';
 import { Observable, switchMap } from 'rxjs';
 
 import { BaseViewModel, ViewModelRelations } from '../../../../../base/base-view-model';
-import { HasMeeting } from '../../../view-models/has-meeting';
 import { ViewMeetingUser } from '../../../view-models/view-meeting-user';
 import { ViewUser } from '../../../view-models/view-user';
 import { ViewPollBallot } from '../view-models/poll-ballot';
@@ -41,5 +40,4 @@ interface IViewPollBallotUserRelations {
     represented_meeting_user?: ViewMeetingUser;
 }
 
-export interface ViewPollBallotUser
-    extends HasMeeting, ViewModelRelations<IViewPollBallotUserRelations>, PollBallotUser {}
+export interface ViewPollBallotUser extends ViewModelRelations<IViewPollBallotUserRelations>, PollBallotUser {}
