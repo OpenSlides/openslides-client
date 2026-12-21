@@ -28,7 +28,7 @@ export abstract class PollResultBaseComponent<T extends BasePollConfigViewModel,
      * Contains the poll options sorted by weight
      */
     public options = computed<ViewPollOption[]>(() => {
-        return (this.poll().options ?? []).sort((a, b) => (a.weight ?? 0) - (b.weight ?? 0));
+        return [...(this.poll().options ?? [])].sort((a, b) => (a.weight ?? 0) - (b.weight ?? 0));
     });
 
     protected formatResultDecimal(num: number): string {

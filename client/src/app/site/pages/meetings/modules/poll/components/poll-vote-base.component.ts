@@ -16,7 +16,7 @@ export abstract class PollVoteBaseComponent<T extends BaseViewModel> {
     });
 
     public options = computed<ViewPollOption[]>(() => {
-        return (this.poll().options ?? []).sort((a, b) => (a.weight ?? 0) - (b.weight ?? 0));
+        return [...(this.poll().options ?? [])].sort((a, b) => (a.weight ?? 0) - (b.weight ?? 0));
     });
 
     public hasTextOptions = computed<boolean>(() => {
