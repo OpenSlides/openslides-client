@@ -1,5 +1,5 @@
 import { KeyValuePipe } from '@angular/common';
-import { Component, computed, effect, inject, input, signal, viewChild } from '@angular/core';
+import { Component, computed, contentChild, effect, inject, input, signal, viewChild } from '@angular/core';
 import { form, FormField, FormRoot, required } from '@angular/forms/signals';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatDialog } from '@angular/material/dialog';
@@ -69,6 +69,11 @@ export class PollFormComponent extends BaseComponent {
     private ratingApprovalForm = viewChild(PollFormRatingApprovalComponent);
     private ratingScoreForm = viewChild(PollFormRatingScoreComponent);
 
+    private approvalFormContent = contentChild(PollFormApprovalComponent);
+    private selectionFormContent = contentChild(PollFormSelectionComponent);
+    private ratingApprovalFormContent = contentChild(PollFormRatingApprovalComponent);
+    private ratingScoreFormContent = contentChild(PollFormRatingScoreComponent);
+
     public readonly visibilityOptions = PollVisibility;
 
     public showNonNominalWarning = false;
@@ -127,13 +132,13 @@ export class PollFormComponent extends BaseComponent {
     public methodForm = computed(() => {
         switch (this.selectedMethod()) {
             case `approval`:
-                return this.approvalForm();
+                return this.approvalFormContent() ?? this.approvalForm();
             case `selection`:
-                return this.selectionForm();
+                return this.selectionFormContent() ?? this.selectionForm();
             case `rating_approval`:
-                return this.ratingApprovalForm();
+                return this.ratingApprovalFormContent() ?? this.ratingApprovalForm();
             case `rating_score`:
-                return this.ratingScoreForm();
+                return this.ratingScoreFormContent() ?? this.ratingScoreForm();
         }
 
         return null;

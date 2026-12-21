@@ -27,6 +27,7 @@ export class MotionPollService extends PollService {
             visibility: this.isElectronicVotingEnabled ? this.defaultPollVisibility() : PollVisibility.Manually,
             entitled_group_ids: Object.values(this.defaultGroupIds() ?? []),
             live_voting_enabled: this.defaultLiveVoting(),
+            method_preselection: this.defaultMethod() ?? `approval.yes_no`,
             config: {
                 allow_abstain: !!this.defaultMethod()?.endsWith(`yes_no_abstain`),
                 onehundred_percent_base: this.defaultPercentBase(),
