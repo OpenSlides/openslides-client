@@ -44,6 +44,9 @@
                 <mat-form-field>
                     <mat-label>{{ 'Max votes per option' | translate }}</mat-label>
                     <input matInput type="number" [formField]="form.max_votes_per_option" />
+                    @for (error of form.max_votes_per_option().errors(); track error) {
+                        <mat-error>{{ error.message | translate }}</mat-error>
+                    }
                 </mat-form-field>
             </div>
 

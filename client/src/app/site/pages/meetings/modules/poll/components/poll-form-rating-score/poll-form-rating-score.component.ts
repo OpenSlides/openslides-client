@@ -77,6 +77,21 @@ export class PollFormRatingScoreComponent extends PollFormBaseComponent<PollForm
                 : { kind: 'minGreaterThanMax', message: _('Amount must not exceed max amount of votes.') };
         });
 
+        min(s.max_votes_per_option, 0, { message: _('Amount needs to be at least 0.') });
+        validate(s.max_votes_per_option, ({ value, valueOf }) => {
+            const perOption = Number(value());
+            const maxSum = Number(valueOf(s.max_vote_sum));
+            if (perOption <= 0 || maxSum <= 0 || Number.isNaN(perOption) || Number.isNaN(maxSum)) {
+                return null;
+            }
+            return perOption <= maxSum
+                ? null
+                : {
+                      kind: 'maxVotesPerOptionExceedsMaxVoteSum',
+                      message: _('Amount must not exceed max amount of votes.')
+                  };
+        });
+
         required(s.max_options_amount, {
             message: _('This field is required.'),
             when: () => !!this.settings().enable_max_options_limit
