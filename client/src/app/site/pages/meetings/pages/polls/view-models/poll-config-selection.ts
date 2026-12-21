@@ -51,7 +51,7 @@ export class ViewPollConfigSelection extends BasePollConfigViewModel<PollConfigS
         }
 
         for (const key of Object.keys(result)) {
-            if (key === `invalid` || !isNaN(+result[key])) {
+            if (key === `invalid` || isNaN(+result[key])) {
                 continue;
             }
 
