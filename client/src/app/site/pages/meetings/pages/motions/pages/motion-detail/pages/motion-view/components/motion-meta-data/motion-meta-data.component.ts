@@ -165,8 +165,10 @@ export class MotionMetaDataComponent extends BaseMotionDetailChildComponent impl
             }
         }
         this.originTreeData.set(this.createForwardTree(futureList, pastList));
-        if (this.originTreeData().length > 0) {
+        if (this.originTreeData().length > 1) {
             this.currentOriginPage.set(this.originTreeData()[this.currentPageIndex]);
+        } else {
+            this.activeOriginMotions.forEach(motion => this.toggleOriginMotion({ checked: false }, motion.id));
         }
     }
 
@@ -238,6 +240,10 @@ export class MotionMetaDataComponent extends BaseMotionDetailChildComponent impl
                     this.displayFutureForward.set(v);
                     this.refreshOriginMotions();
                 }),
+            this.meetingSettingsService
+                .get(`motions_enable_origin_motion_display`)
+                .pipe(map(v => !!v))
+                .subscribe((v: boolean) => {}),
             this.motion.all_derived_motions$.subscribe(_ => this.refreshOriginMotions())
         );
     }
@@ -331,6 +337,7 @@ export class MotionMetaDataComponent extends BaseMotionDetailChildComponent impl
     }
 
     public toggleOriginMotion(e: { checked: boolean }, id: Id): void {
+        this.originMotionStatus[id] = e.checked;
         if (e.checked) {
             this.enableOriginMotion.emit(id);
         } else {
