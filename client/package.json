@@ -20,6 +20,7 @@
     "test-live": "npm run test -- --watch=true --browsers=Chromium",
     "lint": "ng lint",
     "lint-write": "ng lint --fix",
+    "typecheck": "tsc -p tsconfig.typecheck.json",
     "extract": "ngx-translate-extract -i ./src -o ./src/assets/i18n/template-en.pot --clean --sort --format pot",
     "cleanup": "npm run prettify-write && npm run lint-write",
     "prettify-check": "prettier --list-different \"src/{app,environments}/**/*{.js,.json,.css,.scss}\" cli/*{.ts,.json} \"tests/**/*.ts\"",

@@ -122,6 +122,14 @@ jobs:
         run: npm run prettify-check
         working-directory: client/
 
+      - name: Build motion diff
+        run: npm ci && npm run build
+        working-directory: packages/openslides-motion-diff/
+
+      - name: Check whole-project types
+        run: npm run typecheck
+        working-directory: client/
+
       - name: Check generated models are up to date
         run: npm run generate-models && git diff --exit-code -- src/app/domain/models
         working-directory: client/
@@ -131,10 +139,6 @@ jobs:
         working-directory: client/
 
       - uses: browser-actions/setup-chrome@v2
-
-      - name: Build motion diff
-        run: npm ci && npm run build
-        working-directory: packages/openslides-motion-diff/
 
       - name: Build and run karma tests
         run: npm run test-silently -- --browsers=ChromiumHeadlessNoSandbox
