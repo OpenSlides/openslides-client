@@ -21,14 +21,17 @@ const config: PlaywrightTestConfig = {
          */
         timeout: 5000
     },
-    /* Run tests in files in parallel */
-    fullyParallel: true,
+    /* Run test files in parallel, but keep the tests inside a file serial.
+       Some specs mutate global state (e.g. login.spec.ts toggles the SAML
+       setting), so their setup and teardown must not interleave. */
+    fullyParallel: false,
     /* Fail the build on CI if you accidentally left test.only in the source code. */
     forbidOnly: !!process.env.CI,
     /* Retry on CI only */
     retries: process.env.CI ? 2 : 0,
-    /* Opt out of parallel tests on CI. */
-    workers: process.env.CI ? 1 : undefined,
+    /* On CI the OpenSlides stack shares the runner with the browsers,
+       so leave one vCPU free (ubuntu-latest has 4). */
+    workers: process.env.CI ? 3 : undefined,
     /* Reporter to use. See https://playwright.dev/docs/test-reporters */
     reporter: 'html',
     /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */

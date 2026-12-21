@@ -37,14 +37,33 @@ jobs:
         with:
           path: "./openslides-client"
 
-      - name: Use example data instead of initial data
-        working-directory: "./openslides-backend/data/"
-        run: cp example-data.json initial-data.json
-
       - name: Setup Docker Buildx
         uses: docker/setup-buildx-action@v4
         with:
           version: latest
+
+      # Build the Playwright test image while the OpenSlides stack is built
+      # below, so the (large) base image download overlaps with that build.
+      - name: Build Playwright test image in background
+        working-directory: "./openslides-client"
+        run: |
+          rm -f /tmp/playwright-build.log /tmp/playwright-build.status
+          nohup sh -c 'docker compose -f client/tests/docker-compose.test.yml build > /tmp/playwright-build.log 2>&1; echo $? > /tmp/playwright-build.status' >/dev/null 2>&1 &
+          echo $! > /tmp/playwright-build.pid
+
+      - name: Use example data instead of initial data
+        working-directory: "./openslides-backend/data/"
+        run: cp example-data.json initial-data.json
+
+      - name: Cache Go build
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/go-build
+            ~/go/pkg/mod
+          key: ${{ runner.os }}-go-${{ hashFiles('openslides-cli/go.sum') }}
+          restore-keys: |
+            ${{ runner.os }}-go-
 
       - name: Build openslides binary
         run: |
@@ -68,7 +87,25 @@ jobs:
 
       - name: Start tests
         working-directory: "./openslides-client"
-        run: make run-playwright
+        run: |
+          # Wait for the background Playwright image build started above.
+          # It runs concurrently with the OpenSlides stack build, so by now it
+          # is usually already finished. Cap the wait so a stuck build fails.
+          STATUS_FILE=/tmp/playwright-build.status
+          for _ in $(seq 1 180); do
+              [ -f "$STATUS_FILE" ] && break
+              sleep 5
+          done
+          if [ ! -f "$STATUS_FILE" ]; then
+              echo "::error::Playwright image build did not finish in time"
+              exit 1
+          fi
+          if [ "$(cat "$STATUS_FILE")" != "0" ]; then
+              echo "::error::Playwright image build failed"
+              cat /tmp/playwright-build.log
+              exit 1
+          fi
+          make run-playwright
 
       - name: Upload playwright logs
         uses: actions/upload-artifact@v7
