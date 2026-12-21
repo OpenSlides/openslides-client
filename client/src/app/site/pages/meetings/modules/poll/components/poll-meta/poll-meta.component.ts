@@ -34,15 +34,27 @@ export class PollMetaComponent {
     });
 
     public hasGlobalOptionEnabled = computed<boolean>(() => {
-        return this.config.value().allow_nota || this.poll().allow_empty;
+        const cfg = this.config.value();
+        if (!cfg) {
+            return false;
+        }
+        return cfg.allow_nota || this.poll().allow_empty;
     });
 
     public generalApprovalAllowed = computed<boolean>(() => {
-        return this.config.value().allow_nota && this.config.value().strike_out;
+        const cfg = this.config.value();
+        if (!cfg) {
+            return false;
+        }
+        return cfg.allow_nota && cfg.strike_out;
     });
 
     public generalRejectionAllowed = computed<boolean>(() => {
-        return this.config.value().allow_nota && !this.config.value().strike_out;
+        const cfg = this.config.value();
+        if (!cfg) {
+            return false;
+        }
+        return cfg.allow_nota && !cfg.strike_out;
     });
 
     public generalAbstainAllowed = computed<boolean>(() => {
@@ -50,7 +62,11 @@ export class PollMetaComponent {
     });
 
     public isListPoll = computed<boolean>(() => {
-        return this.config.value().collection === PollConfigApproval.COLLECTION && !!this.poll().options?.length;
+        const cfg = this.config.value();
+        if (!cfg) {
+            return false;
+        }
+        return cfg.collection === PollConfigApproval.COLLECTION && !!this.poll().options?.length;
     });
 
     public isPersonPoll = computed<boolean>(() => {
