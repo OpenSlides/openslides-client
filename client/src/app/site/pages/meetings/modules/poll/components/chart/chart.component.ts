@@ -71,7 +71,7 @@ export class ChartComponent {
                 newCircleColors?.length &&
                 newCircleColors[0].backgroundColor &&
                 newCircleColors[0].backgroundColor.length &&
-                JSON.stringify(newCircleColors) !== JSON.stringify(this.circleColors)
+                JSON.stringify(newCircleColors) !== JSON.stringify(this.circleColors())
             ) {
                 colors = newCircleColors;
             }
