@@ -299,7 +299,8 @@ export class ViewUser extends BaseViewModel<User> /* implements Searchable */ {
     }
 
     public get isVoteRightDelegated(): boolean {
-        return !!this.vote_delegated_to_ids(this.getEnsuredActiveMeetingId());
+        const delegations = this.vote_delegated_to_ids(this.getEnsuredActiveMeetingId());
+        return !!delegations && !!delegations.length;
     }
 
     public get voteWeight(): number {
@@ -324,7 +325,7 @@ export class ViewUser extends BaseViewModel<User> /* implements Searchable */ {
         const present = this.isPresentInMeeting();
         if (!(
             present &&
-            (this.isSelfVotingAllowedDespiteDelegation() || !(this.getDelegationSettingEnabled() && delegate))
+            (this.isSelfVotingAllowedDespiteDelegation() || !(this.getDelegationSettingEnabled() && delegate?.length))
         )) {
             return [];
         }
