@@ -13,7 +13,6 @@ import { ViewPollConfigApproval } from '../../../../pages/polls/view-models/poll
 import { ViewPollConfigRatingApproval } from '../../../../pages/polls/view-models/poll-config-rating-approval';
 import { ViewPollConfigRatingScore } from '../../../../pages/polls/view-models/poll-config-rating-score';
 import { ViewPollConfigSelection } from '../../../../pages/polls/view-models/poll-config-selection';
-import { ViewPollConfigStvScottish } from '../../../../pages/polls/view-models/poll-config-stv-scottish';
 import { ViewPollOption } from '../../../../pages/polls/view-models/poll-option';
 
 @Component({
@@ -27,11 +26,7 @@ export class PollMetaComponent {
     public poll = input.required<ViewPoll>();
 
     public config = rxResource<
-        ViewPollConfigApproval &
-            ViewPollConfigRatingApproval &
-            ViewPollConfigRatingScore &
-            ViewPollConfigSelection &
-            ViewPollConfigStvScottish,
+        ViewPollConfigApproval & ViewPollConfigRatingApproval & ViewPollConfigRatingScore & ViewPollConfigSelection,
         ViewPoll
     >({
         params: () => this.poll(),

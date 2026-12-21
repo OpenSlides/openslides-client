@@ -1,10 +1,8 @@
 import { PollConfigSelection } from '@app/domain/models/poll/poll-config-selection';
 import { isFqid } from '@app/infrastructure/utils/transform-functions';
-import { ViewModelRelations } from '@app/site/base/base-view-model';
 import Big from 'big.js';
 
 import { HasPoll } from '../view-models/has-polls';
-import { ViewPollOption } from '../view-models/poll-option';
 import { SelectionPollResult } from '../view-models/poll-result-selection';
 import { BasePollConfigViewModel } from './base-poll-config-view-model';
 
@@ -106,8 +104,4 @@ export class ViewPollConfigSelection extends BasePollConfigViewModel<PollConfigS
     }
 }
 
-interface IPollConfigSelectionRelations {
-    options: ViewPollOption[];
-}
-export interface ViewPollConfigSelection
-    extends ViewModelRelations<IPollConfigSelectionRelations>, PollConfigSelection, HasPoll {}
+export interface ViewPollConfigSelection extends PollConfigSelection, HasPoll {}

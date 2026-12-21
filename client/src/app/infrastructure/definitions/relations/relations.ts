@@ -67,7 +67,6 @@ import { ViewPollConfigApproval } from '../../../site/pages/meetings/pages/polls
 import { ViewPollConfigRatingApproval } from '../../../site/pages/meetings/pages/polls/view-models/poll-config-rating-approval';
 import { ViewPollConfigRatingScore } from '../../../site/pages/meetings/pages/polls/view-models/poll-config-rating-score';
 import { ViewPollConfigSelection } from '../../../site/pages/meetings/pages/polls/view-models/poll-config-selection';
-import { ViewPollConfigStvScottish } from '../../../site/pages/meetings/pages/polls/view-models/poll-config-stv-scottish';
 import { ViewPollOption } from '../../../site/pages/meetings/pages/polls/view-models/poll-option';
 import { ViewProjection } from '../../../site/pages/meetings/pages/projectors/view-models/view-projection';
 import { ViewProjector } from '../../../site/pages/meetings/pages/projectors/view-models/view-projector';
@@ -650,13 +649,6 @@ export const RELATIONS: Relation[] = [
     }),
     ...makeM2O({
         OViewModel: ViewMeeting,
-        MViewModel: ViewPollBallot,
-        OField: `votes`,
-        MField: `meeting`,
-        isFullList: true
-    }),
-    ...makeM2O({
-        OViewModel: ViewMeeting,
         MViewModel: ViewAssignment,
         OField: `assignments`,
         MField: `meeting`,
@@ -1026,19 +1018,6 @@ export const RELATIONS: Relation[] = [
             ViewPollConfigSelection,
             ViewPollConfigRatingApproval,
             ViewPollConfigRatingScore,
-            ViewPollConfigStvScottish,
-            ViewPollConfigApproval
-        ],
-        viewModelField: `config`,
-        possibleViewModelsField: `poll`
-    }),
-    ...makeGenericO2O<ViewPoll, HasPoll>({
-        viewModel: ViewPoll,
-        possibleViewModels: [
-            ViewPollConfigSelection,
-            ViewPollConfigRatingApproval,
-            ViewPollConfigRatingScore,
-            ViewPollConfigStvScottish,
             ViewPollConfigApproval
         ],
         viewModelField: `config`,

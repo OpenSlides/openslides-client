@@ -1,9 +1,7 @@
 import { PollConfigRatingScore } from '@app/domain/models/poll/poll-config-rating-score';
-import { ViewModelRelations } from '@app/site/base/base-view-model';
 import Big from 'big.js';
 
 import { HasPoll } from '../view-models/has-polls';
-import { ViewPollOption } from '../view-models/poll-option';
 import { RatingScorePollResult } from '../view-models/poll-result-rating-score';
 import { BasePollConfigViewModel } from './base-poll-config-view-model';
 
@@ -68,8 +66,4 @@ export class ViewPollConfigRatingScore extends BasePollConfigViewModel<PollConfi
     }
 }
 
-interface IPollConfigRatingScoreRelations {
-    options: ViewPollOption[];
-}
-export interface ViewPollConfigRatingScore
-    extends ViewModelRelations<IPollConfigRatingScoreRelations>, PollConfigRatingScore, HasPoll {}
+export interface ViewPollConfigRatingScore extends PollConfigRatingScore, HasPoll {}

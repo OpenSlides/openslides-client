@@ -1,5 +1,4 @@
 import { Fqid, Id } from '../../definitions/key-types';
-import { HasMeetingId } from '../../interfaces/has-meeting-id';
 import { BaseModel } from '../base/base-model';
 
 export class PollOption extends BaseModel<PollOption> {
@@ -23,5 +22,3 @@ export class PollOption extends BaseModel<PollOption> {
         `content_object_id`
     ];
 }
-
-export interface PollOption extends HasMeetingId {}

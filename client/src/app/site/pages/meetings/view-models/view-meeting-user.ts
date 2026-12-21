@@ -12,7 +12,6 @@ import { ViewMotionSupporter } from '../pages/motions/modules/supporters/view-mo
 import { ViewMotionWorkingGroupSpeaker } from '../pages/motions/modules/working-group-speakers/view-models/view-motion-working-group-speaker';
 import { ViewGroup } from '../pages/participants/modules/groups/view-models/view-group';
 import { ViewStructureLevel } from '../pages/participants/pages/structure-levels/view-models/view-structure-level';
-import { ViewPollBallot } from '../pages/polls/view-models/poll-ballot';
 import { ViewPollBallotUser } from '../pages/polls/view-models/poll-ballot-user';
 import { ViewPollEntitledUser } from '../pages/polls/view-models/poll-entitled-user';
 import { ViewPollOption } from '../pages/polls/view-models/poll-option';
@@ -35,7 +34,6 @@ export class ViewMeetingUser extends BaseViewModel<MeetingUser> {
     }
 }
 interface IMeetingUserRelations {
-    ballots: ViewPollBallot;
     user: ViewUser;
     groups: ViewGroup[];
     meeting: ViewMeeting;

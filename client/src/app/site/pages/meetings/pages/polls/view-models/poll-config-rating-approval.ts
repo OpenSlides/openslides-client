@@ -1,10 +1,8 @@
 import { Identifiable } from '@app/domain/interfaces';
 import { PollConfigRatingApproval } from '@app/domain/models/poll/poll-config-rating-approval';
-import { ViewModelRelations } from '@app/site/base/base-view-model';
 import Big from 'big.js';
 
 import { HasPoll } from '../view-models/has-polls';
-import { ViewPollOption } from '../view-models/poll-option';
 import { RatingApprovalPollResult } from '../view-models/poll-result-rating-approval';
 import { BasePollConfigViewModel } from './base-poll-config-view-model';
 
@@ -92,8 +90,4 @@ export class ViewPollConfigRatingApproval extends BasePollConfigViewModel<
     }
 }
 
-interface IPollConfigRatingApprovalRelations {
-    options: ViewPollOption[];
-}
-export interface ViewPollConfigRatingApproval
-    extends ViewModelRelations<IPollConfigRatingApprovalRelations>, PollConfigRatingApproval, HasPoll {}
+export interface ViewPollConfigRatingApproval extends PollConfigRatingApproval, HasPoll {}

@@ -93,10 +93,6 @@ export class PollResultRatingApprovalComponent extends PollResultBaseComponent<
         return rows;
     });
 
-    public totalVoteSum = computed<number>(() => {
-        return this.config.value().totalVotes!;
-    });
-
     public validBallots = computed<number | null>(() => {
         if (this.onehundredPercentBase() === `cast` && !this.invalidBallots()) {
             return null;
