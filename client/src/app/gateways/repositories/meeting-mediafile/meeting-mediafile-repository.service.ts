@@ -32,12 +32,8 @@ export class MeetingMediafileRepositoryService extends BaseRepository<ViewMeetin
     public override deleteModels(ids: Id[]): void {
         for (const id of ids) {
             const viewModel = this.viewModelStore[id];
-            if (viewModel.mediafile_id && viewModel.meeting_id) {
-                try {
-                    this.mediafileMap.get(viewModel.meeting_id).set(viewModel.meeting_id, id);
-                } catch (_e) {
-                    // meeting was not loaded
-                }
+            if (viewModel?.mediafile_id && viewModel.meeting_id) {
+                this.mediafileMap.get(viewModel.meeting_id)?.delete(viewModel.mediafile_id);
             }
         }
         super.deleteModels(ids);
