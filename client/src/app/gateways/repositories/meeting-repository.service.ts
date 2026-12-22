@@ -69,6 +69,7 @@ export class MeetingRepositoryService extends BaseRepository<ViewMeeting, Meetin
             `group_ids`,
             `language`,
             `locked_from_inside`,
+            `enable_idm_matching`,
             `enable_anonymous`,
             `time_zone`
         ]);
@@ -251,6 +252,11 @@ export class MeetingRepositoryService extends BaseRepository<ViewMeeting, Meetin
     public async unarchive(...meetings: ViewMeeting[]): Promise<void> {
         const payload: any[] = meetings.map(meeting => ({ id: meeting.id }));
         return this.sendBulkActionToBackend(MeetingAction.UNARCHIVE, payload);
+    }
+
+    public async setIdmSetting(idm: any, ...meetings: ViewMeeting[]): Promise<void> {
+        const payload: any[] = meetings.map(meeting => ({ id: meeting.id, ...idm }));
+        return this.sendBulkActionToBackend(MeetingAction.UPDATE, payload);
     }
 
     protected override createViewModel(model: Meeting): ViewMeeting {

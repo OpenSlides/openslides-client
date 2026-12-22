@@ -9,6 +9,7 @@ import { ViewCommittee } from '../pages/committees/view-models/view-committee';
 import { ViewTheme } from '../pages/designs/view-models/view-theme';
 import { ViewOrganizationTag } from '../pages/organization-tags/view-models/view-organization-tag';
 import { ViewResource } from '../pages/resources/view-models/view-resource';
+import { ViewIdmMapper } from './view-idm-mapper';
 
 export class ViewOrganization extends BaseViewModel<Organization> {
     public static COLLECTION = Organization.COLLECTION;
@@ -29,6 +30,7 @@ interface IOrganizationRelations {
     themes: ViewTheme[];
     users: ViewUser[];
     genders: ViewGender[];
+    idm_mappers: ViewIdmMapper[];
     published_mediafiles: ViewMediafile[];
 }
 export interface ViewOrganization extends Organization, ViewModelRelations<IOrganizationRelations> {}

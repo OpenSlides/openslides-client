@@ -9,6 +9,8 @@ import {
     deleteMeetings,
     updateOrganization
 } from './helpers/request';
+import { AccountButton } from './page-objects/components/account-button';
+import { LoginPage } from './page-objects/login';
 
 test.describe(`Testing the internal sign in process with saml enabled`, () => {
     const DELEGATE_NAME = `a`;
@@ -49,33 +51,30 @@ test.describe(`Testing the internal sign in process with saml enabled`, () => {
     });
 
     test(`signs in as superadmin`, async ({ page }) => {
-        await page.goto(`/login`);
+        const loginPage = new LoginPage(page);
+        await loginPage.goto();
         await expect(page).toHaveURL(`/login`);
-        await page.getByText(`Internal login`).click();
-        await page.getByLabel(`Username`).fill(`admin`);
-        await page.getByLabel(`Password`).fill(`admin`);
-        await page.getByRole(`button`, { name: `Login`, exact: true }).click();
+        await loginPage.expandInternalLogin();
+        await loginPage.signIn(`admin`, `admin`);
         await expect(page).not.toHaveURL(`/login`);
     });
 
     test(`signs in as meeting admin`, async ({ page }) => {
-        await page.goto(`/login`);
+        const loginPage = new LoginPage(page);
+        await loginPage.goto();
         await expect(page).toHaveURL(`/login`);
-        await page.getByText(`Internal login`).click();
-        await page.getByLabel(`Username`).fill(username);
-        await page.getByLabel(`Password`).fill(username);
-        await page.getByRole(`button`, { name: `Login`, exact: true }).click();
+        await loginPage.expandInternalLogin();
+        await loginPage.signIn(username, username);
         await expect(page).not.toHaveURL(`/login`);
         await expect(page).toHaveURL(`/${meetingId}`);
     });
 
     test(`signs in as delegate`, async ({ page }) => {
-        await page.goto(`/login`);
+        const loginPage = new LoginPage(page);
+        await loginPage.goto();
         await expect(page).toHaveURL(`/login`);
-        await page.getByText(`Internal login`).click();
-        await page.getByLabel(`Username`).fill(DELEGATE_NAME);
-        await page.getByLabel(`Password`).fill(DELEGATE_NAME);
-        await page.getByRole(`button`, { name: `Login`, exact: true }).click();
+        await loginPage.expandInternalLogin();
+        await loginPage.signIn(DELEGATE_NAME, DELEGATE_NAME);
         await expect(page).not.toHaveURL(`/login`);
         await expect(page).toHaveURL(`/${DEFAULT_MEETING_ID}`);
     });
@@ -120,30 +119,27 @@ test.describe(`Testing the sign in and out process`, () => {
     });
 
     test(`signs in as superadmin`, async ({ page }) => {
-        await page.goto(`/login`);
+        const loginPage = new LoginPage(page);
+        await loginPage.goto();
         await expect(page).toHaveURL(`/login`);
-        await page.getByLabel(`Username`).fill(`admin`);
-        await page.getByLabel(`Password`).fill(`admin`);
-        await page.getByRole(`button`, { name: `Login` }).click();
+        await loginPage.signIn(`admin`, `admin`);
         await expect(page).not.toHaveURL(`/login`);
     });
 
     test(`signs in as meeting admin`, async ({ page }) => {
-        await page.goto(`/login`);
+        const loginPage = new LoginPage(page);
+        await loginPage.goto();
         await expect(page).toHaveURL(`/login`);
-        await page.getByLabel(`Username`).fill(username);
-        await page.getByLabel(`Password`).fill(username);
-        await page.getByRole(`button`, { name: `Login` }).click();
+        await loginPage.signIn(username, username);
         await expect(page).not.toHaveURL(`/login`);
         await expect(page).toHaveURL(`/${meetingId}`);
     });
 
     test(`signs in as delegate`, async ({ page }) => {
-        await page.goto(`/login`);
+        const loginPage = new LoginPage(page);
+        await loginPage.goto();
         await expect(page).toHaveURL(`/login`);
-        await page.getByLabel(`Username`).fill(DELEGATE_NAME);
-        await page.getByLabel(`Password`).fill(DELEGATE_NAME);
-        await page.getByRole(`button`, { name: `Login` }).click();
+        await loginPage.signIn(DELEGATE_NAME, DELEGATE_NAME);
         await expect(page).not.toHaveURL(`/login`);
         await expect(page).toHaveURL(`/${DEFAULT_MEETING_ID}`);
     });
@@ -152,8 +148,7 @@ test.describe(`Testing the sign in and out process`, () => {
         await login(context);
         await page.goto(`/`);
         await expect(page).not.toHaveURL(`/login`);
-        await page.locator(`os-account-button > button`).click();
-        await page.getByText(`Logout`).first().click();
+        await new AccountButton(page).logout();
         await expect(page).toHaveURL(`/login`);
     });
 
@@ -161,29 +156,27 @@ test.describe(`Testing the sign in and out process`, () => {
         await login(context, DELEGATE_NAME);
         await page.goto(`/${DEFAULT_MEETING_ID}`);
         await expect(page).not.toHaveURL(`/login`);
-        await page.locator(`os-account-button > button`).click();
-        await page.getByText(`Logout`).first().click();
+        await new AccountButton(page).logout();
         await expect(page).toHaveURL(`/login`);
     });
 
     test(`sign in after logout`, async ({ page }) => {
+        const loginPage = new LoginPage(page);
+        const accountButton = new AccountButton(page);
         const loginDelegate = async () => {
-            await page.goto(`/login`);
+            await loginPage.goto();
             await expect(page).toHaveURL(`/login`);
-            await page.getByLabel(`Username`).fill(DELEGATE_NAME);
-            await page.getByLabel(`Password`).fill(DELEGATE_NAME);
-            await page.getByRole(`button`, { name: `Login` }).click();
+            await loginPage.signIn(DELEGATE_NAME, DELEGATE_NAME);
         };
-        loginDelegate();
+        await loginDelegate();
         await expect(page).not.toHaveURL(`/login`);
         await expect(page).not.toHaveURL(`/${DEFAULT_MEETING_ID}/login`);
         await expect(page).toHaveURL(`/${DEFAULT_MEETING_ID}`);
 
-        await page.locator(`os-account-button > button`).click();
-        await page.getByText(`Logout`).first().click();
+        await accountButton.logout();
         await expect(page).toHaveURL(`/login`);
 
-        loginDelegate();
+        await loginDelegate();
         await expect(page).not.toHaveURL(`/login`);
         await expect(page).not.toHaveURL(`/${DEFAULT_MEETING_ID}/login`);
         await expect(page).toHaveURL(`/${DEFAULT_MEETING_ID}`);

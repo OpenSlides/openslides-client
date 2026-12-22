@@ -23,12 +23,16 @@
             <form class="committee-form" [formGroup]="committeeForm" (ngSubmit)="onSubmit()">
                 <mat-form-field>
                     <mat-label>{{ 'Title' | translate }}</mat-label>
-                    <input data-cy="committeeName" formControlName="name" matInput osAutofocus required />
+                    <input formControlName="name" matInput osAutofocus required />
                     <mat-error>{{ 'The title is required' | translate }}</mat-error>
                 </mat-form-field>
                 <mat-form-field>
                     <mat-label>{{ 'Description' | translate }}</mat-label>
-                    <input data-cy="committeeDescription" formControlName="description" matInput />
+                    <input formControlName="description" matInput />
+                </mat-form-field>
+                <mat-form-field>
+                    <mat-label>{{ 'Committee Key' | translate }}</mat-label>
+                    <input formControlName="identity_key" matInput />
                 </mat-form-field>
                 <mat-form-field>
                     <mat-label>{{ 'Tags' | translate }}</mat-label>

@@ -1,0 +1,23 @@
+@use 'src/assets/styles/mixins/button.scss';
+
+.mat-mdc-card-header {
+    font-size: 16px;
+    font-weight: 400;
+    padding-top: 6px;
+    padding-right: 0;
+
+    .title-container {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        .action-row {
+            display: flex;
+        }
+    }
+}
+
+.mat-mdc-card-content {
+    padding-top: 16px;
+}

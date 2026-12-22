@@ -17,15 +17,15 @@
                     }
                 } @else {
                     <!-- Exit / Back button -->
-                    <button data-cy="headbarBackButton" mat-icon-button (click)="onBackButton()">
+                    <button mat-icon-button [attr.aria-label]="'Back' | translate" (click)="onBackButton()">
                         <mat-icon>arrow_back</mat-icon>
                     </button>
                 }
             } @else {
                 <!-- Cancel edit button -->
                 <button
-                    data-cy="headbarCloseButton"
                     mat-icon-button
+                    [attr.aria-label]="'Close' | translate"
                     (click)="isCancelEditUsed ? sendCancelEditEvent() : sendMainEvent()"
                 >
                     <mat-icon>close</mat-icon>
@@ -54,8 +54,8 @@
             <!-- Main action button - desktop -->
             @if (hasMainButton && !editMode && !vp.isMobile && !multiSelectMode) {
                 <button
-                    data-cy="headbarMainButton"
                     mat-icon-button
+                    [attr.aria-label]="mainActionTooltip | translate"
                     [disabled]="!isMainButtonEnabled"
                     [matTooltip]="mainActionTooltip | translate"
                     [matTooltipShowDelay]="500"
@@ -72,7 +72,7 @@
                 </div>
             } @else {
                 @if (editMode) {
-                    <button data-cy="headbarSaveButton" mat-button [disabled]="!isSaveButtonEnabled" (click)="save()">
+                    <button mat-button [disabled]="!isSaveButtonEnabled" (click)="save()">
                         <strong class="upper">{{ saveText | translate }}</strong>
                     </button>
                 }

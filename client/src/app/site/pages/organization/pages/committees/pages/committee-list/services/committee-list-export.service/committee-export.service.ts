@@ -19,6 +19,9 @@ export class CommitteeExportService {
                 property: `description`
             },
             {
+                property: `identity_key`
+            },
+            {
                 label: `organization_tags`,
                 map: model => model.organization_tags.map(tag => tag.name).join(`,`)
             },

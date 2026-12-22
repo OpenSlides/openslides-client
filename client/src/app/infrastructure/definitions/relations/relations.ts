@@ -26,6 +26,9 @@ import { ViewPollCandidateList } from '@app/site/pages/meetings/pages/polls/view
 import { ViewMeetingUser } from '@app/site/pages/meetings/view-models/view-meeting-user';
 import { ViewGender } from '@app/site/pages/organization/pages/accounts/pages/gender/view-models/view-gender';
 import { ViewResource } from '@app/site/pages/organization/pages/resources/view-models';
+import { ViewIdmCondition } from '@app/site/pages/organization/view-models/view-idm-condition';
+import { ViewIdmMapper } from '@app/site/pages/organization/view-models/view-idm-mapper';
+import { ViewIdmMapping } from '@app/site/pages/organization/view-models/view-idm-mapping';
 
 import { BaseViewModel, ViewModelConstructor } from '../../../site/base/base-view-model';
 import { HasListOfSpeakers } from '../../../site/pages/meetings/pages/agenda/modules/list-of-speakers/view-models/has-list-of-speakers';
@@ -177,6 +180,26 @@ export const RELATIONS: Relation[] = [
         OField: `genders`,
         MField: `organization`,
         isFullList: true
+    }),
+    ...makeM2O({
+        OViewModel: ViewOrganization,
+        MViewModel: ViewIdmMapper,
+        OField: `idm_mappers`,
+        MField: `organization`,
+        isFullList: true
+    }),
+    // ########## IDM
+    ...makeM2O({
+        OViewModel: ViewIdmMapper,
+        MViewModel: ViewIdmCondition,
+        OField: `conditions`,
+        MField: `mapper`
+    }),
+    ...makeM2O({
+        OViewModel: ViewIdmMapper,
+        MViewModel: ViewIdmMapping,
+        OField: `mappings`,
+        MField: `mapper`
     }),
     // ########## Organization tags
     ...makeGenericM2M<ViewOrganizationTag, HasOrganizationTags>({

@@ -1,0 +1,28 @@
+<mat-card class="os-card os-mat-card-header">
+    <mat-card-header class="background-accent mapper-header">
+        <div class="title-container">
+            <mat-card-title>
+                <span>{{ 'Identity Mapper' | translate }}</span>
+            </mat-card-title>
+            <div class="action-row">
+                <button mat-icon-button type="button" [aria-label]="'Add' | translate" (click)="openMapperDialog()">
+                    <mat-icon>add</mat-icon>
+                </button>
+            </div>
+        </div>
+    </mat-card-header>
+
+    <mat-card-content>
+        <os-editable-list
+            [autoDelete]="false"
+            [displayFn]="getMapperTitle"
+            [items]="mappers()"
+            [showAddInput]="false"
+            [showEdit]="true"
+            [trackByFn]="trackMapperById"
+            (deleteItem)="onDelete($event)"
+            (editItem)="openMapperDialog($event)"
+            (sorted)="onSort($event)"
+        />
+    </mat-card-content>
+</mat-card>

@@ -12,6 +12,7 @@ import { DirectivesModule } from '@app/ui/directives';
 import { HeadBarModule } from '@app/ui/modules/head-bar';
 import { SearchSelectorModule } from '@app/ui/modules/search-selector';
 
+import { IdentityMapperComponent } from './components/identity-mapper/identity-mapper.component';
 import { OrganizationSettingsComponent } from './components/organization-settings/organization-settings.component';
 import { SettingsDetailRoutingModule } from './settings-detail-routing.module';
 
@@ -31,7 +32,8 @@ import { SettingsDetailRoutingModule } from './settings-detail-routing.module';
         MatAutocompleteModule,
         OpenSlidesTranslationModule,
         DirectivesModule,
-        SearchSelectorModule
+        SearchSelectorModule,
+        IdentityMapperComponent
     ]
 })
 export class SettingsDetailModule {}

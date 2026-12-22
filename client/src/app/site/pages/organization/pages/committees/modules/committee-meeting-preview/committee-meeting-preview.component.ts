@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, Input, OnDestroy, OnInit, ViewEncapsulation } from '@angular/core';
 import { CML, OML } from '@app/domain/definitions/organization-permission';
+import { MeetingRepositoryService } from '@app/gateways/repositories/meeting-repository.service';
 import { MeetingControllerService } from '@app/site/pages/meetings/services/meeting-controller.service';
 import { ViewMeeting } from '@app/site/pages/meetings/view-models/view-meeting';
 import { ORGANIZATION_ID } from '@app/site/pages/organization/services/organization.service';
@@ -79,6 +80,7 @@ export class CommitteeMeetingPreviewComponent implements OnDestroy, OnInit {
 
     public operator = inject(OperatorService);
     private meetingRepo = inject(MeetingControllerService);
+    private meetingRepoService = inject(MeetingRepositoryService);
     private meetingService = inject(MeetingService);
     private promptService = inject(PromptService);
     private translate = inject(TranslateService);
@@ -182,5 +184,12 @@ export class CommitteeMeetingPreviewComponent implements OnDestroy, OnInit {
 
     public exportMeeting(): void {
         this.meetingService.exportMeeting(this.meeting);
+    }
+
+    public async setIdmSetting(meeting: ViewMeeting): Promise<void> {
+        const payload = {
+            enable_idm_matching: !meeting.enable_idm_matching
+        };
+        await this.meetingRepo.setIdmSetting(payload, meeting);
     }
 }

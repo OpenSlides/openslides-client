@@ -64,18 +64,12 @@
     <form [formGroup]="loginForm" [ngClass]="{ 'login-container': showExtra }" (ngSubmit)="formLogin()">
         <mat-form-field>
             <mat-label>{{ 'Username' | translate }}</mat-label>
-            <input data-cy="loginUsernameInput" formControlName="username" matInput osAutofocus required />
+            <input formControlName="username" matInput osAutofocus required />
         </mat-form-field>
         <br />
         <mat-form-field>
             <mat-label>{{ 'Password' | translate }}</mat-label>
-            <input
-                data-cy="loginPasswordInput"
-                formControlName="password"
-                matInput
-                required
-                [type]="!hide ? 'password' : 'text'"
-            />
+            <input formControlName="password" matInput required [type]="!hide ? 'password' : 'text'" />
             <mat-icon color="primary" matSuffix (click)="hide = !hide">
                 {{ hide ? 'visibility_off' : 'visibility_on' }}
             </mat-icon>
@@ -83,11 +77,9 @@
         <mat-error>{{ loginErrorMsg | translate }}</mat-error>
 
         <!-- login button -->
-        <br />
         <button
             class="login-button"
             color="primary"
-            data-cy="loginButton"
             mat-raised-button
             type="submit"
             [disabled]="loginForm.invalid || isWaitingOnLogin"
