@@ -193,6 +193,11 @@ export const meetingSettings: SettingsGroup[] = fillInSettingsDefaults([
                     {
                         key: `external_id`,
                         label: _(`External ID`)
+                    },
+                    {
+                        key: `enable_idm_matching`,
+                        label: _(`Activate automatic SSO mapping`),
+                        type: `boolean`
                     }
                 ]
             },
@@ -881,6 +886,11 @@ export const meetingSettings: SettingsGroup[] = fillInSettingsDefaults([
             {
                 label: _(`Forwarding`),
                 settings: [
+                    {
+                        key: `motions_enable_consultation_sequence`,
+                        label: _(`Activate consultation sequence`),
+                        type: `boolean`
+                    },
                     {
                         key: `motions_enable_origin_motion_display`,
                         label: _(`Allow backtracking of forwarded motions`),

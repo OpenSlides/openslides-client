@@ -15,7 +15,7 @@
             </button>
         }
         @if (isOrgaAdmin()) {
-            <button data-cy="committeeMenuTrigger" mat-icon-button type="button" [matMenuTriggerFor]="committeeMenu">
+            <button mat-icon-button type="button" [matMenuTriggerFor]="committeeMenu">
                 <mat-icon>more_vert</mat-icon>
             </button>
         }
@@ -61,13 +61,19 @@
             <div class="committee-description">
                 {{ committee.description }}
             </div>
+            <!-- identity_key -->
+            @if (committee.identity_key) {
+                <os-committee-meta-info icon="fingerprint" [title]="'Committee Key' | translate">
+                    <div>{{ committee.identity_key }}</div>
+                </os-committee-meta-info>
+            }
             <!-- forward motions to -->
             @if (committee.forward_to_committee_ids?.length > 0 && isOrgaAdmin()) {
                 <os-committee-meta-info icon="file_upload" [title]="'Forward motions to' | translate">
                     <ul class="content-list expandable-list" [class.expanded]="forwardingExpanded">
                         @for (
                             forwarding of sortCommitteesByName(committee.forward_to_committee_ids);
-                            track forwarding
+                            track forwarding.id
                         ) {
                             <li>
                                 @if (canAccessCommittee(forwarding)) {
@@ -103,7 +109,7 @@
                     <ul class="content-list expandable-list" [class.expanded]="receiveExpanded">
                         @for (
                             receive of sortCommitteesByName(committee.receive_forwardings_from_committee_ids);
-                            track receive
+                            track receive.id
                         ) {
                             <li>
                                 @if (canAccessCommittee(receive)) {
@@ -257,7 +263,7 @@
                                         </mat-card-content>
                                     </mat-card>
                                 }
-                                @for (meeting of getMeetingsSorted(committee); track meeting) {
+                                @for (meeting of getMeetingsSorted(committee); track meeting.id) {
                                     <os-committee-meeting-preview
                                         class="meeting-preview-card"
                                         [committee]="committee"
@@ -279,7 +285,6 @@
         @if (currentCommitteeObservable | async; as committee) {
             <a
                 *osOmlPerms="OML.can_manage_organization; allowCommitteeAdmin: true"
-                data-cy="committeeEditAnchor"
                 mat-menu-item
                 [queryParams]="{ committeeId: committeeId }"
                 [routerLink]="['/', 'committees', 'edit-committee']"

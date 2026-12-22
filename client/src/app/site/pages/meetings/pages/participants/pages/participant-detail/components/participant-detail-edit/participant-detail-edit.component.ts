@@ -87,9 +87,7 @@ export class ParticipantDetailEditComponent extends BaseMeetingComponent impleme
     public get shouldEnableFormControlFn(): (controlName: string) => boolean {
         return controlName => {
             const canUpdateUsers = this.isAllowed(`update`);
-            if (this._isUserEditable && controlName !== `default_password`) {
-                return true;
-            } else if (this._isDefaultPasswordEditable && controlName === `default_password`) {
+            if (this._isUserEditable) {
                 return true;
             } else if (canUpdateUsers) {
                 return controlName === `is_present`
@@ -182,7 +180,6 @@ export class ParticipantDetailEditComponent extends BaseMeetingComponent impleme
     private _isVoteWeightEnabled = false;
     private _isVoteDelegationEnabled = false;
     private _isElectronicVotingEnabled = false;
-    private _isDefaultPasswordEditable = false;
     private _isUserEditable = false;
 
     public constructor(
@@ -396,8 +393,7 @@ export class ParticipantDetailEditComponent extends BaseMeetingComponent impleme
     }
 
     private async updateEditable(): Promise<void> {
-        const allowedFields = await this.userService.isEditable(this._userId, [`first_name`, `default_password`]);
+        const allowedFields = await this.userService.isEditable(this._userId, [`first_name`]);
         this._isUserEditable = allowedFields.includes(`first_name`);
-        this._isDefaultPasswordEditable = allowedFields.includes(`default_password`);
     }
 }

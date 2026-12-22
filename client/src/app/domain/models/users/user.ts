@@ -27,14 +27,12 @@ export class User extends BaseDecimalModel<User> {
     public readonly last_name!: string;
     public readonly is_active!: boolean;
     public readonly is_physical_person!: boolean;
-    public readonly default_password!: string;
     public readonly can_change_own_password!: boolean;
     public readonly email!: string;
     public readonly last_email_sent!: number; // comes in seconds
     public readonly last_login!: number; // comes in seconds
     public readonly default_vote_weight!: number;
     public readonly is_demo_user!: boolean;
-    public readonly saml_id!: string;
     public readonly member_number!: string;
     public readonly external!: boolean;
 
@@ -70,14 +68,12 @@ export class User extends BaseDecimalModel<User> {
         `id`,
         `username`,
         `member_number`,
-        `saml_id`,
         `pronoun`,
         `title`,
         `first_name`,
         `last_name`,
         `is_active`,
         `is_physical_person`,
-        `default_password`,
         `can_change_own_password`,
         `email`,
         `default_vote_weight`,

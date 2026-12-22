@@ -1,4 +1,5 @@
 import { Locator, Page } from '@playwright/test';
+import { HeadBar } from '../../components/head-bar';
 import { MeetingHomePage } from './detail';
 
 export class MeetingHomeEditPage {
@@ -10,10 +11,11 @@ export class MeetingHomeEditPage {
 
     public constructor(page: Page) {
         this.page = page;
+        const headBar = new HeadBar(page);
         this.frontPageTitleInput = page.locator(`[formcontrolname=welcome_title]`);
         this.welcomeTextEditor = page.locator(`.editor-content .tiptap`);
-        this.saveButton = page.locator(`[data-cy=headbarSaveButton]`);
-        this.closeButton = page.locator(`[data-cy=headbarCloseButton]`);
+        this.saveButton = headBar.saveButton;
+        this.closeButton = headBar.closeButton;
     }
 
     async goto(meetingId: number) {

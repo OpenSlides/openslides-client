@@ -4,7 +4,6 @@ export interface UserExport {
     last_name?: string;
     is_active?: string | boolean;
     is_physical_person?: string | boolean;
-    default_password?: string;
     email?: string;
     username?: string;
     gender?: string;

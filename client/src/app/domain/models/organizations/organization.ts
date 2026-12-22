@@ -3,6 +3,19 @@ import { UnsafeHtml } from '@app/domain/definitions/key-types';
 import { Id } from '../../definitions/key-types';
 import { BaseModel } from '../base/base-model';
 
+interface SamlAttrSetting {
+    saml_id: string;
+    title: string;
+    first_name: string;
+    last_name: string;
+    email: string;
+    gender: string;
+    pronoun: string;
+    is_active: string;
+    is_physical_person: string;
+    member_number: string;
+}
+
 export class OrganizationAction {
     public static readonly UPDATE = `organization.update`;
 }
@@ -34,7 +47,10 @@ export class OrganizationSetting {
 
     public saml_enabled!: boolean; // default: false
     public saml_login_button_text!: string;
-    public saml_attr_mapping!: unknown;
+    public idm_identity_key: string;
+    public idm_committee_management_key!: string;
+    public idm_organization_management_key!: string;
+    public saml_attr_mapping!: SamlAttrSetting;
     public saml_metadata_idp!: string;
     public saml_metadata_sp!: string;
     public saml_private_key!: string;
@@ -56,6 +72,7 @@ export class Organization extends BaseModel<Organization> {
     public template_meeting_ids!: Id[]; // (meeting/template_for_organization_id)[];
     public mediafile_ids!: Id[];
     public gender_ids!: Id[]; // (gender/organization_id);
+    public idm_mapper_ids!: Id[]; // (idm_mapper/organization_id)[];
     public published_mediafile_ids!: Id[];
     public time_zone!: string;
 
@@ -89,6 +106,10 @@ export class Organization extends BaseModel<Organization> {
         `saml_metadata_idp`,
         `saml_metadata_sp`,
         `saml_private_key`,
+        `idm_identity_key`,
+        `idm_organization_management_key`,
+        `idm_committee_management_key`,
+        `idm_mapper_ids`,
         `committee_ids`,
         `active_meeting_ids`,
         `archived_meeting_ids`,

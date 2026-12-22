@@ -1,4 +1,4 @@
-FROM node:24.19-alpine AS base
+FROM node:24.21-alpine AS base
 
 ## Setup
 ARG CONTEXT
@@ -46,7 +46,7 @@ RUN [ -n "$VERSION" ] && echo "$VERSION ($(date +%Y-%m-%d))" >src/assets/version
 RUN npm run build
 
 # Prod wants nginx as base image for some reason
-FROM nginx:1.28.2 AS prod
+FROM nginx:1.30.7 AS prod
 
 ## Setup
 ARG CONTEXT

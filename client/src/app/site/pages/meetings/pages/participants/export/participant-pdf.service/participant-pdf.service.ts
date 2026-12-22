@@ -90,10 +90,6 @@ export class ParticipantPdfService {
                 style: `userDataTopic`
             },
             {
-                text: user.default_password || `-`,
-                style: `userDataValue`
-            },
-            {
                 text: `URL:`,
                 style: `userDataTopic`
             },

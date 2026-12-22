@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { login, logout } from '../helpers/auth';
 import { createAccount, deleteAccounts, os4request } from '../helpers/request';
+import { HeadBar } from '../page-objects/components/head-bar';
 import { ListComponent } from '../page-objects/components/list-component';
 
 test.describe('Testing accounts', () => {
@@ -32,11 +33,11 @@ test.describe('Testing accounts', () => {
         await login(context);
         await page.goto(`/accounts`);
         const listComponent = new ListComponent(page);
-        await listComponent.getRowByText(account.name).scrollIntoViewIfNeeded();
+        await listComponent.searchFor(account.name);
         await listComponent.getRowByText(account.name).click();
         await expect(page).toHaveURL(`/accounts/${account.id}`);
         await expect(page.locator(`body`)).toContainText(account.name);
-        await page.locator('[data-cy=headbarBackButton]').click();
+        await new HeadBar(page).backButton.click();
         await expect(page).toHaveURL(`/accounts`);
         await logout(context);
     });
@@ -44,12 +45,12 @@ test.describe('Testing accounts', () => {
     test('creates a account', async ({ context, page }) => {
         await login(context);
         await page.goto('/accounts');
-        await page.locator('[data-cy=headbarMainButton]').click();
+        await new HeadBar(page).mainButton(`New account`).click();
         await expect(page).toHaveURL(`/accounts/create`);
         const username = `Create-User_${Date.now().toString()}`;
         await page.locator('[formcontrolname=username]').fill(username);
 
-        await page.locator('[data-cy=headbarSaveButton]').click();
+        await new HeadBar(page).saveButton.click();
 
         await expect(page).not.toHaveURL(`/accounts/create`);
         await expect(page.locator(`body`)).toContainText(username);
@@ -63,12 +64,13 @@ test.describe('Testing accounts', () => {
         await login(context);
         await page.goto('/accounts');
         const listComponent = new ListComponent(page);
+        await listComponent.searchFor(account.name);
         await listComponent.openRowMenu(listComponent.getRowByText(account.name));
         await page.locator(`a[href="/accounts/${account.id}/edit"]`).click();
         await expect(page).toHaveURL(`/accounts/${account.id}/edit`);
         const pronoun = 'Test';
         await page.locator('[formcontrolname=pronoun]').fill(pronoun);
-        await page.locator('[data-cy=headbarSaveButton]').click();
+        await new HeadBar(page).saveButton.click();
         await expect(page).not.toHaveURL(`/accounts/${account.id}/edit`);
         await expect(page.locator(`body`)).toContainText(`(${pronoun})`);
         await logout(context);
@@ -77,6 +79,7 @@ test.describe('Testing accounts', () => {
     test('receives a account name change', async ({ context, page }) => {
         await login(context);
         await page.goto('/accounts');
+        await new ListComponent(page).searchFor(account.name);
         await page.locator(`a[href="/accounts/${account.id}"]`).click();
         await expect(page.locator(`body`)).toContainText(account.name);
         const updatedName = 'Updated Name';
@@ -94,9 +97,10 @@ test.describe('Testing accounts', () => {
         await page.goto('/accounts');
         const delAccount = await createAccount(context, `TestDeleteAccount_${Date.now().toString()}`);
         const listComponent = new ListComponent(page);
+        await listComponent.searchFor(delAccount.name);
         await listComponent.openRowMenu(listComponent.getRowByText(delAccount.name));
-        await page.locator('.mat-mdc-menu-content button', { hasText: `Delete` }).first().click();
-        await page.locator('os-user-delete-dialog button', { hasText: `Yes, delete` }).first().click();
+        await listComponent.clickMenuItem(`Delete`);
+        await page.locator('os-user-delete-dialog').getByRole('button', { name: `Yes, delete` }).click();
         await expect(listComponent.getRowByText(delAccount.name)).toBeHidden();
         await logout(context);
     });

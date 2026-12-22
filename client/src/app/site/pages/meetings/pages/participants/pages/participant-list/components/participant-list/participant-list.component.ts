@@ -283,7 +283,7 @@ export class ParticipantListComponent extends BaseMeetingListViewComponent<ViewU
     public canChangePassword(user: ViewUser): boolean {
         const userOML = user?.organization_management_level;
         const sufficientOML = userOML ? this.operator.hasOrganizationPermissions(userOML as OML) : true;
-        return !user?.saml_id && this.userService.isAllowed(`changePassword`, false) && sufficientOML;
+        return this.userService.isAllowed(`changePassword`, false) && sufficientOML;
     }
 
     public canEditOwnDelegation(user: ViewUser): boolean {
